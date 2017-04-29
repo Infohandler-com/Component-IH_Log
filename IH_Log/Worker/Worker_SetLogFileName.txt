@@ -1,0 +1,23 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Worker_SetLogFileName (applicationLogFileName)
+  // Worker_SetLogFileName (text)
+  // 
+  // DESCRIPTION
+  //   Sets the file name that is used for the main application log.
+  //   Providing a blank name returns the file name back to default.
+  //
+C_TEXT($1)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/27/2017)
+  // ----------------------------------------------------
+
+ASSERT(Count parameters=1)
+
+Worker_Init 
+
+If ($1="")
+WP_LOGAPP_LogFileName:="Application Log.txt"
+Else 
+WP_LOGAPP_LogFileName:=$1
+End if 

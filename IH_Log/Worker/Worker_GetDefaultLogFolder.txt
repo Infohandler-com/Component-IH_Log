@@ -1,0 +1,21 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Worker_GetDefaultLogFolder () : defaultLogFolder
+  // Worker_GetDefaultLogFolder () : text
+  // 
+  // DESCRIPTION
+  //   
+  //
+C_TEXT($0;$vt_defaultLogFolder)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/27/2017)
+  // ----------------------------------------------------
+
+If (Application type#4D Remote mode)
+$vt_defaultLogFolder:=File_GetFolderName (Structure file(*))
+Else 
+$vt_defaultLogFolder:=File_GetFolderName (Application file)
+End if 
+$vt_defaultLogFolder:=$vt_defaultLogFolder+"Logs"+Folder separator
+
+$0:=$vt_defaultLogFolder

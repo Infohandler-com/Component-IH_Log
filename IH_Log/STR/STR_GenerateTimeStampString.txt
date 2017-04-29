@@ -1,0 +1,25 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // STR_GenerateTimeStampString (date; time) : TimeStampString
+  // STR_GenerateTimeStampString (date; time) : text
+  // 
+  // DESCRIPTION
+  //   Generates a time stampstring.
+  //   Example "04/26/2017 17:54:49"
+  //
+C_DATE($1;$vd_date)
+C_TIME($2;$vh_time)
+C_TEXT($0;$vt_timeStampString)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/26/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=2))
+$vd_date:=$1
+$vh_time:=$2
+
+$vt_timeStampString:=Date2String ($vd_date;"MM/DD/YYYY ")
+$vt_timeStampString:=$vt_timeStampString+String($vh_time;HH MM SS)
+End if 
+
+$0:=$vt_timeStampString

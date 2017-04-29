@@ -1,0 +1,35 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Utility_OnWindows () : isWindows
+  // Utility_OnWindows () : boolean
+  //
+  // DESCRIPTION
+  //   Are we running on Windows?
+  //
+C_BOOLEAN($0;$b_onWindows)  // Are we running on Windows?
+  //---------------------------------------------------
+  // HISTORY
+  //   Created by: Jeremy Sullivan HD Industries, Inc (http://www.hdind.com) (7/26/2001)
+  //   Mod: DB (03/09/2017) - No longer user interprocess var
+  //---------------------------------------------------
+
+$0:=False
+
+C_BOOLEAN(_SYS_OnWindowCheckDone)
+C_BOOLEAN(_SYS_OnWindows)
+If (Not(_SYS_OnWindowCheckDone))
+_SYS_OnWindowCheckDone:=True
+
+C_LONGINT($l_platform;$l_system;$l_machine)
+
+$b_onWindows:=False
+$l_platform:=0
+$l_system:=0
+$l_machine:=0
+
+PLATFORM PROPERTIES($l_platform;$l_system;$l_machine)
+$b_onWindows:=($l_platform=Windows)
+
+_SYS_OnWindows:=$b_onWindows
+End if 
+
+$0:=_SYS_OnWindows

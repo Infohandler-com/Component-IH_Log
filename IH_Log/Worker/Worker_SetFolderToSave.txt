@@ -1,0 +1,26 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Worker_SetFolderToSave (folderPath)
+  // Worker_SetFolderToSave (text)
+  // 
+  // DESCRIPTION
+  //   Sets the folder that the logs files are saved to.
+  //   Passing an empty string will reset it back to default.
+  //
+C_TEXT($1;$vt_folderPath)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/27/2017)
+  // ----------------------------------------------------
+
+ASSERT(Count parameters=1)
+$vt_folderPath:=$1
+
+Worker_Init 
+
+If ($vt_folderPath="")
+WP_LOGAPP_RootFolder:=Worker_GetDefaultLogFolder 
+Else 
+WP_LOGAPP_RootFolder:=$1
+End if 
+
+Folder_VerifyExistance ($1)

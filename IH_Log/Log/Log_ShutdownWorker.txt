@@ -1,0 +1,15 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log_ShutdownWorker ()
+  // 
+  // DESCRIPTION
+  //   Sends a message to the logging process to shutdown.
+  //   Should only be used when the host DB is wanting to 
+  //   quit. THe "Log_isWorkerShutdown" method can be used
+  //   to test when the working process has closed.
+  //
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/28/2017)
+  // ----------------------------------------------------
+
+CALL WORKER(Worker_GetProcessName ;"Worker_Shutdown")

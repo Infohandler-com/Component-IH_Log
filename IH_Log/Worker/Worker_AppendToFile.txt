@@ -1,0 +1,61 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Worker_AppendToFile (logLevel; text2Append)
+  // Worker_AppendToFile (text; text)
+  // 
+  // DESCRIPTION
+  //   Appends the provided text to the specified app log.
+  //
+C_DATE($1;$vd_date)
+C_TIME($2;$vh_time)
+C_LONGINT($3;$vl_processNo)
+C_TEXT($4;$vt_logType)
+C_TEXT($5;$vt_text2Append)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/26/2017)
+  // ----------------------------------------------------
+
+If (isLogWorkerProcess )
+If (Asserted(Count parameters=5))
+$vd_date:=$1
+$vh_time:=$2
+$vl_processNo:=$3
+$vt_logType:=$4
+$vt_text2Append:=$5
+
+C_LONGINT($vl_logLevel)
+$vl_logLevel:=STR_GetLogLevelFromLogType ($vt_logType)
+
+If (Asserted($vl_logLevel>0))
+Worker_Init 
+
+If ($vl_logLevel>=WP_LOGAPP_LoggingLevel)
+  // Prepend the date/time and process no if indicated
+C_TEXT($vt_preText)
+Case of 
+: (WP_INC_DateTimeStamp & WP_INC_ProcessNo)
+$vt_preText:=STR_GenerateTimeStampString ($vd_date;$vh_time)
+$vt_preText:=$vt_preText+" [p"+String($vl_processNo;"000")+"] "
+
+: (WP_INC_DateTimeStamp)
+$vt_preText:=STR_GenerateTimeStampString ($vd_date;$vh_time)+" "
+
+: (WP_INC_ProcessNo)
+$vt_preText:="[p"+String($vl_processNo;"000")+"] "
+
+Else 
+$vt_preText:=""
+End case 
+$vt_text2Append:=$vt_preText+$vt_logType+": "+$vt_text2Append+Char(Carriage return)
+
+C_BOOLEAN($OK)
+$OK:=Worker__AppendToTextFile (WP_LOGAPP_RootFolder+WP_LOGAPP_LogFileName;$vt_text2Append)
+
+If ($vl_logLevel=100)
+$OK:=Worker__AppendToTextFile (WP_LOGAPP_RootFolder+WP_LOGAPP_CriticalLogFileName;$vt_text2Append)
+End if 
+
+End if 
+End if 
+End if 
+End if 

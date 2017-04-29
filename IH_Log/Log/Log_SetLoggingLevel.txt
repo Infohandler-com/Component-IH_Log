@@ -1,0 +1,21 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log_SetLoggingLevel (logType; text2Append)
+  // Log_SetLoggingLevel (text; text)
+  // 
+  // DESCRIPTION
+  //   Sets the logging level that will be used to determine
+  //   which lock messages will be saved to the log file.
+  //
+C_TEXT($1)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/26/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=1))
+If (Asserted(STR_IsOneOf ($1;"INFO";"WARN";"ERR")))
+
+CALL WORKER(Worker_GetProcessName ;"Worker_SetLoggingLevel";$1)
+
+End if 
+End if 

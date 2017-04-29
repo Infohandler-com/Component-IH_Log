@@ -1,0 +1,20 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // ----------------------------------------------------
+  // METHOD: Utility_OnMac
+  // 
+  // DESCRIPTION
+  //   true if we are on a mac.
+  //
+  // PARAMETERS:
+  //   none
+  // RETURNS:
+C_BOOLEAN($0)
+  // ----------------------------------------------------
+  // CALLED BY
+  //   
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (10/25/07)
+  // ----------------------------------------------------
+
+$0:=Not(Utility_OnWindows )

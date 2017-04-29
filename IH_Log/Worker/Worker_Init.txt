@@ -1,0 +1,33 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Worker_Init ()
+  // 
+  // DESCRIPTION
+  //   Handles the initalization of any process vars for
+  //   the log worker process.
+  //
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/26/2017)
+  // ----------------------------------------------------
+
+If (isLogWorkerProcess )
+C_BOOLEAN(WP_LOG_isInitd)
+If (Not(WP_LOG_isInitd))
+WP_LOG_isInitd:=True
+
+C_TEXT(WP_LOGAPP_RootFolder)
+WP_LOGAPP_RootFolder:=Worker_GetDefaultLogFolder   // Reset to default
+
+C_LONGINT(WP_LOGAPP_LoggingLevel)
+WP_LOGAPP_LoggingLevel:=0  // Capture everything
+
+C_TEXT(WP_LOGAPP_LogFileName;WP_LOGAPP_CriticalLogFileName)
+WP_LOGAPP_LogFileName:="Application Log.txt"
+WP_LOGAPP_CriticalLogFileName:="Application Log - Critical Errors.txt"
+
+C_BOOLEAN(WP_INC_DateTimeStamp)
+C_BOOLEAN(WP_INC_ProcessNo)
+WP_INC_DateTimeStamp:=True
+WP_INC_ProcessNo:=True
+End if 
+End if 

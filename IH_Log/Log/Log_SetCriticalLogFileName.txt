@@ -1,0 +1,18 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log_SetCriticalLogFileName (criticalErrorLogFileName)
+  // Log_SetCriticalLogFileName (text)
+  // 
+  // DESCRIPTION
+  //   Sets the file name that is used for the critical error log.
+  //   Providing a blank name returns the file name back to default.
+  //
+C_TEXT($1)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/28/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=1))
+CALL WORKER(Worker_GetProcessName ;"Worker_SetCriticalLogFileName";$1)
+End if 
+

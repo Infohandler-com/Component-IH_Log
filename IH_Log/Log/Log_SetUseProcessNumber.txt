@@ -1,0 +1,16 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log_SetUseProcessNumber (useDateTimeStamp)
+  // Log_SetUseProcessNumber (boolean)
+  // 
+  // DESCRIPTION
+  //   If True, the log app messages will include the process number.
+  //
+C_BOOLEAN($1)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/26/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=1))
+CALL WORKER(Worker_GetProcessName ;"Worker_SetUseProcessNumber";$1)
+End if 

@@ -1,0 +1,135 @@
+﻿  //%attributes = {"invisible":true,"lang":"en"} comment added and reserved by 4D.
+
+
+  //isLogWorkerProcess
+C_BOOLEAN(isLogWorkerProcess ;$0)
+
+  //Log__AppendToFile
+C_TEXT(Log__AppendToFile ;$1)
+C_TEXT(Log__AppendToFile ;$2)
+
+  //STR_IsOneOf
+C_BOOLEAN(STR_IsOneOf ;$0)
+C_TEXT(STR_IsOneOf ;${2})
+C_TEXT(STR_IsOneOf ;$1)
+
+  //Worker_GetProcessName
+C_TEXT(Worker_GetProcessName ;$0)
+
+  //Worker_AppendToFile
+C_DATE(Worker_AppendToFile ;$1)
+C_TIME(Worker_AppendToFile ;$2)
+C_LONGINT(Worker_AppendToFile ;$3)
+C_TEXT(Worker_AppendToFile ;$4)
+C_TEXT(Worker_AppendToFile ;$5)
+
+  //STR_GetLogLevelFromLogType
+C_LONGINT(STR_GetLogLevelFromLogType ;$0)
+C_TEXT(STR_GetLogLevelFromLogType ;$1)
+C_LONGINT(STR_GetLogLevelFromLogType ;$2)
+
+  //STR_GenerateTimeStampString
+C_TEXT(STR_GenerateTimeStampString ;$0)
+C_DATE(STR_GenerateTimeStampString ;$1)
+C_TIME(STR_GenerateTimeStampString ;$2)
+
+  //Date2String
+C_TEXT(Date2String ;$0)
+C_DATE(Date2String ;$1)
+C_TEXT(Date2String ;$2)
+
+  //File_GetFolderName
+C_TEXT(File_GetFolderName ;$0)
+C_TEXT(File_GetFolderName ;$1)
+
+  //Array_ConvertFromTextDelimited
+C_POINTER(Array_ConvertFromTextDelimited ;$1)
+C_TEXT(Array_ConvertFromTextDelimited ;$2)
+C_TEXT(Array_ConvertFromTextDelimited ;$3)
+
+  //Array_Empty
+C_POINTER(Array_Empty ;$1)
+
+  //File_DoesExist
+C_BOOLEAN(File_DoesExist ;$0)
+C_TEXT(File_DoesExist ;$1)
+
+  //Folder_ParentName
+C_TEXT(Folder_ParentName ;$0)
+C_TEXT(Folder_ParentName ;$1)
+C_TEXT(Folder_ParentName ;$2)
+
+  //Folder_VerifyExistance
+C_TEXT(Folder_VerifyExistance ;$1)
+
+  //Folder_DoesExist
+C_BOOLEAN(Folder_DoesExist ;$0)
+C_TEXT(Folder_DoesExist ;$1)
+
+  //Utility_OnWindows
+C_BOOLEAN(Utility_OnWindows ;$0)
+
+  //Utility_OnMac
+C_BOOLEAN(Utility_OnMac ;$0)
+
+  //Worker__AppendToTextFile
+C_BOOLEAN(Worker__AppendToTextFile ;$0)
+C_TEXT(Worker__AppendToTextFile ;$1)
+C_TEXT(Worker__AppendToTextFile ;$2)
+
+  //Log_SetFolderToSave
+C_TEXT(Log_SetFolderToSave ;$1)
+
+  //Worker_SetFolderToSave
+C_TEXT(Worker_SetFolderToSave ;$1)
+
+  //Worker_GetDefaultLogFolder
+C_TEXT(Worker_GetDefaultLogFolder ;$0)
+
+  //Log_SetLoggingLevel
+C_TEXT(Log_SetLoggingLevel ;$1)
+
+  //Worker_SetLoggingLevel
+C_TEXT(Worker_SetLoggingLevel ;$1)
+
+  //Log_isWorkerShutdown
+C_BOOLEAN(Log_isWorkerShutdown ;$0)
+
+  //Log_INFO
+C_TEXT(Log_INFO ;$1)
+
+  //Log_WARN
+C_TEXT(Log_WARN ;$1)
+
+  //Log_INFO_FORCED
+C_TEXT(Log_INFO_FORCED ;$1)
+
+  //Log_ERR
+C_TEXT(Log_ERR ;$1)
+
+  //Log_ERR_CRITICAL
+C_TEXT(Log_ERR_CRITICAL ;$1)
+
+  //Worker_SetUseDateTimeStamp
+C_BOOLEAN(Worker_SetUseDateTimeStamp ;$1)
+
+  //Worker_SetUseProcessNumber
+C_BOOLEAN(Worker_SetUseProcessNumber ;$1)
+
+  //Log_SetUseDateTimeStamp
+C_BOOLEAN(Log_SetUseDateTimeStamp ;$1)
+
+  //Log_SetUseProcessNumber
+C_BOOLEAN(Log_SetUseProcessNumber ;$1)
+
+  //Log_SetLogFileName
+C_TEXT(Log_SetLogFileName ;$1)
+
+  //Worker_SetLogFileName
+C_TEXT(Worker_SetLogFileName ;$1)
+
+  //Log_SetCriticalLogFileName
+C_TEXT(Log_SetCriticalLogFileName ;$1)
+
+  //Worker_SetCriticalLogFileName
+C_TEXT(Worker_SetCriticalLogFileName ;$1)

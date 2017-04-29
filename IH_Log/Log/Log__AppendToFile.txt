@@ -1,0 +1,21 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log__AppendToFile (logType; text2Append)
+  // Log__AppendToFile (text; text)
+  // 
+  // DESCRIPTION
+  //   Appends the provided text to the specified app log.
+  //
+C_TEXT($1)
+C_TEXT($2)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/26/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=2))
+If (Asserted(STR_IsOneOf ($1;"INFO";"WARN";"FORCED";"ERR";"CRITICALERR")))
+
+CALL WORKER(Worker_GetProcessName ;"Worker_AppendToFile";Current date;Current time;Current process;$1;$2)
+
+End if 
+End if 

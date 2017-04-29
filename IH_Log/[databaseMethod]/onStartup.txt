@@ -1,0 +1,7 @@
+﻿  //%attributes = {"lang":"en"} comment added and reserved by 4D.
+
+ARRAY TEXT($at_components;0)
+COMPONENT LIST($at_components)
+If (Find in array($at_components;"Code Analysis")>0)
+CA_ShowQuickLauncher 
+End if 

@@ -1,0 +1,16 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Worker_Shutdown ()
+  // 
+  // DESCRIPTION
+  //   Shuts down the worker process.
+  //
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/28/2017)
+  // ----------------------------------------------------
+
+If (isLogWorkerProcess )
+
+KILL WORKER(Current process)
+
+End if 

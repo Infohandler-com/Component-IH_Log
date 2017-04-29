@@ -1,0 +1,25 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log_SetFolderToSave (folderPath)
+  // Log_SetFolderToSave (text)
+  // 
+  // DESCRIPTION
+  //   Sets the folder that the logs files are saved to.
+  //   Passing an empty string will reset it back to default.
+  //
+C_TEXT($1;$vt_folderPath)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/27/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=1))
+$vt_folderPath:=$1
+
+If ($vt_folderPath#"")
+ASSERT($vt_folderPath=("@"+Folder separator);"Expecting a path that ends with the folder separator char. ADDED ONE.")
+$vt_folderPath:=$vt_folderPath+Folder separator
+End if 
+
+CALL WORKER(Worker_GetProcessName ;"Worker_SetFolderToSave";$1)
+
+End if 

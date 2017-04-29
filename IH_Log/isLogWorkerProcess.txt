@@ -1,0 +1,19 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // isLogWorkerProcess () : isLogWorker
+  // isLogWorkerProcess () : boolean
+  // 
+  // DESCRIPTION
+  //   Returns true if the current process is the log worker
+  //   process.
+  //
+C_BOOLEAN($0)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/26/2017)
+  // ----------------------------------------------------
+
+If (Process number(Worker_GetProcessName )=Current process)
+$0:=True
+Else 
+$0:=False
+End if 
