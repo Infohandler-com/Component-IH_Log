@@ -1,0 +1,17 @@
+﻿  //%attributes = {"lang":"en"} comment added and reserved by 4D.
+
+C_TEXT(TextVar)
+
+Case of 
+: (Form event=On Load)
+LogDisplay__SetupMenuBar 
+HIGHLIGHT TEXT(TextVar;0;0)
+
+: (Form event=On Activate)
+HIGHLIGHT TEXT(TextVar;0;0)
+LogDisplay__SetupMenuBar 
+
+: (Form event=On Unload)
+Log__SetAppLog_WinRef (0)  // clear the window
+
+End case 

@@ -1,0 +1,17 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log_OpenDisplayWindow ()
+  // 
+  // DESCRIPTION
+  //   Opens the main log window.
+  //
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/29/2017)
+  // ----------------------------------------------------
+
+If (Process number("Log_AppLog")<1)
+C_LONGINT($vl_procID)
+$vl_procID:=New process("LogDisplay_OpenWindow";0;"Log_AppLog";"Application Log")
+
+DELAY PROCESS(Current process;30)  // delay 1/2 second to give the log window a chance to open
+End if 

@@ -1,0 +1,27 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"incapable","lang":"en"} comment added and reserved by 4D.
+  // LogDisplay__AddToBodyText (label)
+  // LogDisplay__AddToBodyText (label)
+  // 
+  // DESCRIPTION
+  //   Adds to the body text on the window.
+  //
+C_TEXT($1)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/29/2017)
+  // ----------------------------------------------------
+
+C_TEXT(TextVar)
+ASSERT(Count parameters=1)
+
+  //C_LONGINT($vl_start;$vl_end)
+  //GET HIGHLIGHT(TextVar;$vl_start;$vl_end)
+  //$vl_start:=$vl_start+Length($1)
+  //$vl_end:=$vl_end+Length($1)
+
+  //$vp_textVar->:=$1+$vp_textVar->
+TextVar:=$1+TextVar
+
+  //If ($vl_start#$vl_end)
+  //HIGHLIGHT TEXT(TextVar;$vl_start;$vl_end)
+  //End if 

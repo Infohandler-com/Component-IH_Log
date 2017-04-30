@@ -1,0 +1,24 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"incapable","lang":"en"} comment added and reserved by 4D.
+  // LogDisplay_OpenWindow (FormLabel)
+  // 
+  // DESCRIPTION
+  //   Opens the main log window.
+  //   Called by the "Log_OpenDisplayWindow" method.
+  //
+C_TEXT($1)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/29/2017)
+  // ----------------------------------------------------
+
+C_LONGINT($winRef)
+$winRef:=Open form window("LogDisplayer";Plain form window)
+Log__SetAppLog_WinRef ($winRef)
+
+If (Asserted(Count parameters=1))
+CALL FORM($winRef;"LogDisplay__SetFormLabel";$1)
+Else 
+CALL FORM($winRef;"LogDisplay__SetFormLabel";"Log Window")
+End if 
+
+DIALOG("LogDisplayer")

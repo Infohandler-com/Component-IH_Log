@@ -1,0 +1,14 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log_ShowLogOnDisk (parm1; parm2; ...) : result
+  // Log_ShowLogOnDisk (parm1; parm2; ...) : result
+  // 
+  // DESCRIPTION
+  //   Request the worker process do a Show On Disk of the
+  //   main app log file.
+  //
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/29/2017)
+  // ----------------------------------------------------
+
+CALL WORKER(Worker_GetProcessName ;"Worker_ShowAppLogOnDisk")

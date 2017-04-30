@@ -1,9 +1,10 @@
 ﻿  //%attributes = {"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
 
+
 $vs:=Milliseconds
-Log_SetUseDateTimeStamp (True)
-Log_SetUseProcessNumber (True)
-Log_SetFolderToSave (Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator)
+  //Log_SetUseDateTimeStamp (True)
+  //Log_SetUseProcessNumber (True)
+  //Log_SetFolderToSave (Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator)
 Log_SetLogFileName ("EEM Log.txt")
 Log_SetCriticalLogFileName ("EEM Log - ERRORS.txt")
 
@@ -11,10 +12,15 @@ Log_INFO ("some test text1")
 Log_WARN ("some test text2")
 Log_INFO ("some test text3")
 
+Log_OpenDisplayWindow 
 
   //Log_SetLoggingLevel ("INFO")
 Log_INFO_FORCED ("some test text4")
 
+For ($i;1;20)
+Log_INFO ("**** LOOP "+String($i))
+DELAY PROCESS(Current process;120)
+End for 
 Log_INFO ("some test text4")
 Log_WARN ("some test text5")
 Log_ERR ("some error test text6")

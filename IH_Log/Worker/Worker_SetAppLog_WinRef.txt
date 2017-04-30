@@ -1,0 +1,18 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Worker_SetLogFileName (applicationLogFileName)
+  // Worker_SetLogFileName (text)
+  // 
+  // DESCRIPTION
+  //   Stores the winRef for the main appLog dialog.
+  //
+C_LONGINT($1)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/27/2017)
+  // ----------------------------------------------------
+
+ASSERT(Count parameters=1)
+
+Worker_Init 
+
+WP_LOGAPP_WinRef:=$1

@@ -15,6 +15,9 @@ C_BOOLEAN(WP_LOG_isInitd)
 If (Not(WP_LOG_isInitd))
 WP_LOG_isInitd:=True
 
+C_LONGINT(WP_LOGAPP_WinRef)
+WP_LOGAPP_WinRef:=0
+
 C_TEXT(WP_LOGAPP_RootFolder)
 WP_LOGAPP_RootFolder:=Worker_GetDefaultLogFolder   // Reset to default
 

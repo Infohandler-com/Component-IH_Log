@@ -1,0 +1,6 @@
+﻿  //%attributes = {"lang":"en"} comment added and reserved by 4D.
+
+  //C_POINTER($vp_textVar)
+  //$vp_textVar:=OBJECT Get pointer(Object named;"TextVar")
+  //$vp_textVar->:=STR_GenerateTimeStampString (Current date;Current time)+": Log Cleared..."
+TextVar:=STR_GenerateTimeStampString (Current date;Current time)+": Log Cleared..."

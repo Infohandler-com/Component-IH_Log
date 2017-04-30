@@ -133,3 +133,21 @@ C_TEXT(Log_SetCriticalLogFileName ;$1)
 
   //Worker_SetCriticalLogFileName
 C_TEXT(Worker_SetCriticalLogFileName ;$1)
+
+  //LogDisplay__SetFormLabel
+C_TEXT(LogDisplay__SetFormLabel ;$1)
+
+  //LogDisplay__AddToBodyText
+C_TEXT(LogDisplay__AddToBodyText ;$1)
+
+  //Worker_SetAppLog_WinRef
+C_LONGINT(Worker_SetAppLog_WinRef ;$1)
+
+  //Log__SetAppLog_WinRef
+C_LONGINT(Log__SetAppLog_WinRef ;$1)
+
+  //LogDisplay_OpenWindow
+C_TEXT(LogDisplay_OpenWindow ;$1)
+
+  //File_ShowFileOnDisk
+C_TEXT(File_ShowFileOnDisk ;$1)

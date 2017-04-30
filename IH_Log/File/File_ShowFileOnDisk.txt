@@ -1,0 +1,18 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"incapable","lang":"en"} comment added and reserved by 4D.
+  // File_ShowFileOnDisk (filePath)
+  // File_ShowFileOnDisk (text)
+  // 
+  // DESCRIPTION
+  //   Does a "SHOW ON DISK" of the filePath.
+  //
+C_TEXT($1)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/29/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=1))
+If (File_DoesExist ($1))
+SHOW ON DISK($1)
+End if 
+End if 
