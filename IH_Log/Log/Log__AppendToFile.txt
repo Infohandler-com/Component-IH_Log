@@ -1,21 +1,25 @@
 ﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // Log__AppendToFile (logType; text2Append)
-  // Log__AppendToFile (text; text)
+  // Log__AppendToFile (logType; text2Append; component)
+  // Log__AppendToFile (text; text; text)
   // 
   // DESCRIPTION
   //   Appends the provided text to the specified app log.
   //
 C_TEXT($1)
 C_TEXT($2)
+C_TEXT($3)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/26/2017)
   // ----------------------------------------------------
 
-If (Asserted(Count parameters=2))
-If (Asserted(STR_IsOneOf ($1;"INFO";"WARN";"FORCED";"ERR";"CRITICALERR")))
+If (Asserted(Count parameters>=2)) & (Asserted(Count parameters<=3))
+If (Asserted(STR_IsOneOf ($1;"INFO";"WARN";"FORCED";"ERR";"CRITICALERR";"DEBUG")))
 
+If (Count parameters=2)
 CALL WORKER(Worker_GetProcessName ;"Worker_AppendToFile";Current date;Current time;Current process;$1;$2)
-
+Else 
+CALL WORKER(Worker_GetProcessName ;"Worker_AppendToFile";Current date;Current time;Current process;$1;$2+" ("+$3+")")
+End if 
 End if 
 End if 

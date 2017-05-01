@@ -2,32 +2,43 @@
 
 
 $vs:=Milliseconds
-  //Log_SetUseDateTimeStamp (True)
-  //Log_SetUseProcessNumber (True)
-  //Log_SetFolderToSave (Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator)
+Log_SetUseDateTimeStamp (True)
+Log_SetUseProcessNumber (True)
+Log_SetFolderToSave (Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator)
 Log_SetLogFileName ("EEM Log.txt")
 Log_SetCriticalLogFileName ("EEM Log - ERRORS.txt")
 
-Log_INFO ("some test text1")
-Log_WARN ("some test text2")
-Log_INFO ("some test text3")
+  //Log_INFO ("some test text1";"component1")
+  //Log_WARN ("some test text2")
+  //Log_INFO ("some test text3")
 
 Log_OpenDisplayWindow 
 
-  //Log_SetLoggingLevel ("INFO")
-Log_INFO_FORCED ("some test text4")
+  //Logging_isInDebugMode
 
-For ($i;1;20)
-Log_INFO ("**** LOOP "+String($i))
-DELAY PROCESS(Current process;120)
-End for 
+LOG_DEBUG ("Line 1")
+Log_SetDebugMode (True)
+LOG_DEBUG ("Line 2")
+Log_SetDebugMode (False)
+LOG_DEBUG ("Line 3")
+
+Log_ERR ("-----------------------------")
+Log_SetLoggingLevel ("INFO")
 Log_INFO ("some test text4")
-Log_WARN ("some test text5")
-Log_ERR ("some error test text6")
-Log_ERR_CRITICAL ("some critical error test text6")
+Log_INFO_FORCED ("some test text4")
+Log_WARN ("some test text4")
 
-  //Log_SetLoggingLevel ("INFO")
-Log_INFO ("some test text6")
+  //For ($i;1;20)
+  //Log_INFO ("**** LOOP "+String($i))
+  //DELAY PROCESS(Current process;120)
+  //End for 
+  //Log_INFO ("some test text4")
+  //Log_WARN ("some test text5")
+  //Log_ERR ("some error test text6")
+  //Log_ERR_CRITICAL ("some critical error test text6")
+
+  //  //Log_SetLoggingLevel ("INFO")
+  //Log_INFO ("some test text6")
 
   //Log_ShutdownWorker 
 

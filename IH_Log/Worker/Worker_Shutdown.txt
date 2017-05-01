@@ -11,6 +11,10 @@
 
 If (isLogWorkerProcess )
 
+If (WP_LOGAPP_WinRef#0)
+CALL FORM(WP_LOGAPP_WinRef;"LogDisplay__ForceCloseWindow")
+End if 
+
 KILL WORKER(Current process)
 
 End if 

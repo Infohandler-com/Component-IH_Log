@@ -28,12 +28,11 @@ $vl_logLevel:=2
 : ($vt_logType="ERR")
 $vl_logLevel:=3
 
-: ($vt_logType="FORCED")
+: ($vt_logType="FORCED") | ($vt_logType="DEBUG")
 $vl_logLevel:=99
 
 : ($vt_logType="CRITICALERR")
 $vl_logLevel:=100
-
 
 Else 
 $vl_logLevel:=-1

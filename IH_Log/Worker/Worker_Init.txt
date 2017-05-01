@@ -8,6 +8,7 @@
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/26/2017)
+  //   Mod: DB (05/01/2017) - Identify the windowRef of log display if already open
   // ----------------------------------------------------
 
 If (isLogWorkerProcess )
@@ -15,8 +16,8 @@ C_BOOLEAN(WP_LOG_isInitd)
 If (Not(WP_LOG_isInitd))
 WP_LOG_isInitd:=True
 
-C_LONGINT(WP_LOGAPP_WinRef)
-WP_LOGAPP_WinRef:=0
+C_BOOLEAN(WP_LOGAPP_EnableDebugMode)
+WP_LOGAPP_EnableDebugMode:=False
 
 C_TEXT(WP_LOGAPP_RootFolder)
 WP_LOGAPP_RootFolder:=Worker_GetDefaultLogFolder   // Reset to default
@@ -32,5 +33,17 @@ C_BOOLEAN(WP_INC_DateTimeStamp)
 C_BOOLEAN(WP_INC_ProcessNo)
 WP_INC_DateTimeStamp:=True
 WP_INC_ProcessNo:=True
+
+C_LONGINT(WP_LOGAPP_WinRef)
+WP_LOGAPP_WinRef:=0
+  //If (Process number("Log_AppLog")>0)  // Display window proess is open, try to find the window
+  //ARRAY LONGINT($alWindowRefIDs;0)
+  //WINDOW LIST($alWindowRefIDs)
+  //For ($i;1;Size of array($alWindowRefIDs))
+  //If (Window process($alWindowRefIDs{$i})=Process number("Log_AppLog"))
+  //WP_LOGAPP_WinRef:=$alWindowRefIDs{$i}
+  //End if 
+  //End for 
+  //End if 
 End if 
 End if 

@@ -1,0 +1,14 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"incapable","lang":"en"} comment added and reserved by 4D.
+  // LogDisplay__ForceCloseWindow (parm1; parm2; ...) : result
+  // LogDisplay__ForceCloseWindow (parm1; parm2; ...) : result
+  // 
+  // DESCRIPTION
+  //   
+  //
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (05/01/2017)
+  // ----------------------------------------------------
+
+DELAY PROCESS(Current process;10)  // Slight delay
+CALL PROCESS(Current process)  // Force an "On Outside Call" form event

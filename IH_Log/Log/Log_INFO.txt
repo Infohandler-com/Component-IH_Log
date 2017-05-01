@@ -1,16 +1,21 @@
 ﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // Log_INFO (infoText2Append)
-  // Log_INFO (text)
+  // Log_INFO (infoText2Append; component)
+  // Log_INFO (text; text)
   // 
   // DESCRIPTION
   //   Appends the supplied text as INFO information.
   //
 C_TEXT($1)
+C_TEXT($2)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/28/2017)
   // ----------------------------------------------------
 
-If (Asserted(Count parameters=1))
+If (Asserted(Count parameters>=1)) & (Asserted(Count parameters<=2))
+If (Count parameters=1)
 Log__AppendToFile ("INFO";$1)
+Else 
+Log__AppendToFile ("INFO";$1;$2)
+End if 
 End if 

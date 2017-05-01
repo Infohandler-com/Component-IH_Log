@@ -1,6 +1,6 @@
 ﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // Log_INFO_FORCED (infoText2Append)
-  // Log_INFO_FORCED (text)
+  // Log_INFO_FORCED (infoText2Append; component)
+  // Log_INFO_FORCED (text; text)
   // 
   // DESCRIPTION
   //   Appends the supplied text as INFO information.
@@ -8,11 +8,16 @@
   //   regardless of the logging level.
   //
 C_TEXT($1)
+C_TEXT($2)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/28/2017)
   // ----------------------------------------------------
 
-If (Asserted(Count parameters=1))
+If (Asserted(Count parameters>=1)) & (Asserted(Count parameters<=2))
+If (Count parameters=1)
 Log__AppendToFile ("FORCED";$1)
+Else 
+Log__AppendToFile ("FORCED";$1;$2)
+End if 
 End if 

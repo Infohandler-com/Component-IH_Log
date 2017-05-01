@@ -23,6 +23,7 @@ $vl_processNo:=$3
 $vt_logType:=$4
 $vt_text2Append:=$5
 
+If (($vt_logType#"DEBUG") | WP_LOGAPP_EnableDebugMode)
 C_LONGINT($vl_logLevel)
 $vl_logLevel:=STR_GetLogLevelFromLogType ($vt_logType)
 
@@ -59,6 +60,7 @@ If ($vl_logLevel=100)
 $OK:=Worker__AppendToTextFile (WP_LOGAPP_RootFolder+WP_LOGAPP_CriticalLogFileName;$vt_text2Append)
 End if 
 
+End if 
 End if 
 End if 
 End if 

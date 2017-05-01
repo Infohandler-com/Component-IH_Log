@@ -7,6 +7,7 @@ C_BOOLEAN(isLogWorkerProcess ;$0)
   //Log__AppendToFile
 C_TEXT(Log__AppendToFile ;$1)
 C_TEXT(Log__AppendToFile ;$2)
+C_TEXT(Log__AppendToFile ;$3)
 
   //STR_IsOneOf
 C_BOOLEAN(STR_IsOneOf ;$0)
@@ -97,18 +98,23 @@ C_BOOLEAN(Log_isWorkerShutdown ;$0)
 
   //Log_INFO
 C_TEXT(Log_INFO ;$1)
+C_TEXT(Log_INFO ;$2)
 
   //Log_WARN
 C_TEXT(Log_WARN ;$1)
+C_TEXT(Log_WARN ;$2)
 
   //Log_INFO_FORCED
 C_TEXT(Log_INFO_FORCED ;$1)
+C_TEXT(Log_INFO_FORCED ;$2)
 
   //Log_ERR
 C_TEXT(Log_ERR ;$1)
+C_TEXT(Log_ERR ;$2)
 
   //Log_ERR_CRITICAL
 C_TEXT(Log_ERR_CRITICAL ;$1)
+C_TEXT(Log_ERR_CRITICAL ;$2)
 
   //Worker_SetUseDateTimeStamp
 C_BOOLEAN(Worker_SetUseDateTimeStamp ;$1)
@@ -140,14 +146,24 @@ C_TEXT(LogDisplay__SetFormLabel ;$1)
   //LogDisplay__AddToBodyText
 C_TEXT(LogDisplay__AddToBodyText ;$1)
 
+  //LogDisplay_OpenWindow
+C_TEXT(LogDisplay_OpenWindow ;$1)
+
   //Worker_SetAppLog_WinRef
 C_LONGINT(Worker_SetAppLog_WinRef ;$1)
 
   //Log__SetAppLog_WinRef
 C_LONGINT(Log__SetAppLog_WinRef ;$1)
 
-  //LogDisplay_OpenWindow
-C_TEXT(LogDisplay_OpenWindow ;$1)
-
   //File_ShowFileOnDisk
 C_TEXT(File_ShowFileOnDisk ;$1)
+
+  //LOG_DEBUG
+C_TEXT(LOG_DEBUG ;$1)
+C_TEXT(LOG_DEBUG ;$2)
+
+  //Log_SetDebugMode
+C_BOOLEAN(Log_SetDebugMode ;$1)
+
+  //Worker_SetDebugMode
+C_BOOLEAN(Worker_SetDebugMode ;$1)
