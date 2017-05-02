@@ -16,11 +16,13 @@ Log_OpenDisplayWindow
 
   //Logging_isInDebugMode
 
-LOG_DEBUG ("Line 1")
+Log_DEV 
+
+Log_DEBUG ("Line 1")
 Log_SetDebugMode (True)
-LOG_DEBUG ("Line 2")
+Log_DEBUG ("Line 2")
 Log_SetDebugMode (False)
-LOG_DEBUG ("Line 3")
+Log_DEBUG ("Line 3")
 
 Log_ERR ("-----------------------------")
 Log_SetLoggingLevel ("INFO")

@@ -167,3 +167,7 @@ C_BOOLEAN(Log_SetDebugMode ;$1)
 
   //Worker_SetDebugMode
 C_BOOLEAN(Worker_SetDebugMode ;$1)
+
+  //Log_DEV
+C_TEXT(Log_DEV ;$1)
+C_TEXT(Log_DEV ;$2)

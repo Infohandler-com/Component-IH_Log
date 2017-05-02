@@ -1,0 +1,25 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log_DEV (debugText2Append; component)
+  // Log_DEV (text; text)
+  // 
+  // DESCRIPTION
+  //   Appends the supplied text as DEV information.
+  //   The information will only output if the host app is
+  //   running uncompiled.
+  //
+C_TEXT($1)
+C_TEXT($2)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/28/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters>=1)) & (Asserted(Count parameters<=2))
+If (Not(Is compiled mode(*)))
+If (Count parameters=1)
+Log__AppendToFile ("DEV";$1)
+Else 
+Log__AppendToFile ("DEV";$1;$2)
+End if 
+End if 
+End if 

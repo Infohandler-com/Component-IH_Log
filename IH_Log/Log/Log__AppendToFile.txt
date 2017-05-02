@@ -14,8 +14,7 @@ C_TEXT($3)
   // ----------------------------------------------------
 
 If (Asserted(Count parameters>=2)) & (Asserted(Count parameters<=3))
-If (Asserted(STR_IsOneOf ($1;"INFO";"WARN";"FORCED";"ERR";"CRITICALERR";"DEBUG")))
-
+If (Asserted(STR_IsOneOf ($1;"INFO";"WARN";"FORCED";"ERR";"CRITICALERR";"DEBUG";"DEV")))
 If (Count parameters=2)
 CALL WORKER(Worker_GetProcessName ;"Worker_AppendToFile";Current date;Current time;Current process;$1;$2)
 Else 
