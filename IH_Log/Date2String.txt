@@ -29,6 +29,8 @@ If (False)
 End if 
   //#Start method
 
+ASSERT(Count parameters=2)
+
 C_DATE($1;$date2Convert)
 C_TEXT($2;$0;$dateString)
 C_LONGINT($Day;$Month;$Year;$WeekDay)

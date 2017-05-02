@@ -1,19 +1,24 @@
 ﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // Worker_SetFolderToSave (folderPath)
-  // Worker_SetFolderToSave (text)
+  // Worker_SetFolderToSave (folderPath; dynamicFolderPath)
+  // Worker_SetFolderToSave (text; text)
   // 
   // DESCRIPTION
   //   Sets the folder that the logs files are saved to.
   //   Passing an empty string will reset it back to default.
   //
-C_TEXT($1;$vt_folderPath)
+  //   Templated names are supported. The dynamicFolderPath is 
+  //   passed through Date2String on output.
+  //
+C_TEXT($1;$vt_folderRootPath)
+C_TEXT($2;$vt_dynamicFolderPath)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/27/2017)
   // ----------------------------------------------------
 
-ASSERT(Count parameters=1)
+ASSERT(Count parameters=2)
 $vt_folderPath:=$1
+$vt_dynamicFolderPath:=$2
 
 Worker_Init 
 
@@ -23,4 +28,12 @@ Else
 WP_LOGAPP_RootFolder:=$1
 End if 
 
+If ($vt_dynamicFolderPath#"")
+WP_LOGAPP_DynamicFolderPart:=$vt_dynamicFolderPath
+Else 
+WP_LOGAPP_DynamicFolderPart:=""
+End if 
+
+If (Current process#1)
 Folder_VerifyExistance ($1)
+End if 

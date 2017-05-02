@@ -19,8 +19,9 @@ WP_LOG_isInitd:=True
 C_BOOLEAN(WP_LOGAPP_EnableDebugMode)
 WP_LOGAPP_EnableDebugMode:=False
 
-C_TEXT(WP_LOGAPP_RootFolder)
+C_TEXT(WP_LOGAPP_RootFolder;WP_LOGAPP_DynamicFolderPart)
 WP_LOGAPP_RootFolder:=Worker_GetDefaultLogFolder   // Reset to default
+WP_LOGAPP_DynamicFolderPart:=""
 
 C_LONGINT(WP_LOGAPP_LoggingLevel)
 WP_LOGAPP_LoggingLevel:=0  // Capture everything

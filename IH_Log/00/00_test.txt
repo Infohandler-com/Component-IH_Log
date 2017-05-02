@@ -1,11 +1,10 @@
 ﻿  //%attributes = {"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
 
-
 $vs:=Milliseconds
 Log_SetUseDateTimeStamp (True)
 Log_SetUseProcessNumber (True)
-Log_SetFolderToSave (Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator)
-Log_SetLogFileName ("EEM Log.txt")
+Log_SetFolderToSave (Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator;"yyyy-mm"+Folder separator)
+Log_SetLogFileName ("yyyy-mm-dd EEM Log.txt")
 Log_SetCriticalLogFileName ("EEM Log - ERRORS.txt")
 
   //Log_INFO ("some test text1";"component1")
@@ -16,7 +15,7 @@ Log_OpenDisplayWindow
 
   //Logging_isInDebugMode
 
-Log_DEV 
+Log_DEV ("test")
 
 Log_DEBUG ("Line 1")
 Log_SetDebugMode (True)

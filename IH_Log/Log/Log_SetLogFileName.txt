@@ -6,6 +6,9 @@
   //   Sets the file name that is used for the main application log.
   //   Providing a blank name returns the file name back to default.
   //
+  //   Templated names are supported. The file name is passed through
+  //   Date2String on output.
+  //
 C_TEXT($1)
   // ----------------------------------------------------
   // HISTORY
@@ -14,4 +17,6 @@ C_TEXT($1)
 
 If (Asserted(Count parameters=1))
 CALL WORKER(Worker_GetProcessName ;"Worker_SetLogFileName";$1)
+  //CALL WORKER(1;"Worker_SetLogFileName";$1)  // do this to support the ability to "get" the info
 End if 
+

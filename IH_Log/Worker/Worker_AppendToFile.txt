@@ -50,14 +50,14 @@ End case
 $vt_text2Append:=$vt_preText+$vt_logType+": "+$vt_text2Append+Char(Carriage return)
 
 C_BOOLEAN($OK)
-$OK:=Worker__AppendToTextFile (WP_LOGAPP_RootFolder+WP_LOGAPP_LogFileName;$vt_text2Append)
+$OK:=Worker__AppendToTextFile (WP_LOGAPP_RootFolder+Date2String (Current date;WP_LOGAPP_DynamicFolderPart+WP_LOGAPP_LogFileName);$vt_text2Append)
 
 If (WP_LOGAPP_WinRef#0)
 CALL FORM(WP_LOGAPP_WinRef;"LogDisplay__AddToBodyText";$vt_text2Append)
 End if 
 
 If ($vl_logLevel=100)
-$OK:=Worker__AppendToTextFile (WP_LOGAPP_RootFolder+WP_LOGAPP_CriticalLogFileName;$vt_text2Append)
+$OK:=Worker__AppendToTextFile (WP_LOGAPP_RootFolder+Date2String (Current date;WP_LOGAPP_DynamicFolderPart+WP_LOGAPP_CriticalLogFileName);$vt_text2Append)
 End if 
 
 End if 
