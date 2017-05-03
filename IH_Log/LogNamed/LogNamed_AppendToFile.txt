@@ -1,0 +1,17 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // LogNamed_AppendToFile (logName; text2Append)
+  // LogNamed_AppendToFile (text; text)
+  // 
+  // DESCRIPTION
+  //   Appends the provided text to the specified app log.
+  //
+C_TEXT($1)
+C_TEXT($2)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (05/03/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=2))
+Log__AppendToFile ("";$1;$2)
+End if 

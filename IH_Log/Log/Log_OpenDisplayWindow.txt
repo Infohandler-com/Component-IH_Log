@@ -11,7 +11,7 @@
 
 If (Process number("Log_AppLog")<1)
 C_LONGINT($vl_procID)
-$vl_procID:=New process("LogDisplay_OpenWindow";0;"Log_AppLog";"Application Log")
+$vl_procID:=New process("LogDisplay_OpenWindow";0;"Log_AppLog";"Application Log Viewer")
 
 DELAY PROCESS(Current process;30)  // delay 1/2 second to give the log window a chance to open
 End if 

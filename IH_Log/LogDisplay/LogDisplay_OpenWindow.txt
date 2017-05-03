@@ -16,9 +16,9 @@ $winRef:=Open form window("LogDisplayer";Plain form window)
 Log__SetAppLog_WinRef ($winRef)
 
 If (Asserted(Count parameters=1))
-CALL FORM($winRef;"LogDisplay__SetFormLabel";$1)
+SET WINDOW TITLE($1;$winRef)
 Else 
-CALL FORM($winRef;"LogDisplay__SetFormLabel";"Log Window")
+SET WINDOW TITLE("Log Window";$winRef)
 End if 
 
 DIALOG("LogDisplayer")

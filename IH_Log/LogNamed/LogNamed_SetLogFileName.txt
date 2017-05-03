@@ -1,0 +1,27 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // LogNamed_SetLogFileName (logName; applicationLogFileName)
+  // LogNamed_SetLogFileName (text; text)
+  // 
+  // DESCRIPTION
+  //   Sets the file name that is used for the named log.
+  //   Providing a blank name returns the file name back to default.
+  //
+  //   Templated names are supported. The file name is passed through
+  //   Date2String on output.
+  //
+C_TEXT($1;$vt_logName)
+C_TEXT($2)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/28/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=2))
+$vt_logName:=$1
+
+If (Asserted($vt_logName#"AppLog"))
+CALL WORKER(Worker_GetProcessName ;"Worker_SetLogFileName";$vt_logName;$2)
+  //CALL WORKER(1;"Worker_SetLogFileName";$1)  // do this to support the ability to "get" the info
+End if 
+End if 
+

@@ -1,16 +1,19 @@
 ﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // Log_ShowLogOnDisk (parm1; parm2; ...) : result
-  // Log_ShowLogOnDisk (parm1; parm2; ...) : result
+  // Worker_ShowAppLogOnDisk () 
   // 
   // DESCRIPTION
   //   Request the worker process do a Show On Disk of the
   //   main app log file.
   //
+C_TEXT($1;$vt_logName)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/29/2017)
   // ----------------------------------------------------
 
+ASSERT(Count parameters=1)
+$vt_logName:=$1
+
 Worker_Init 
 
-CALL WORKER(1;"File_ShowFileOnDisk";WP_LOGAPP_RootFolder+WP_LOGAPP_LogFileName)
+CALL WORKER(1;"File_ShowFileOnDisk";Worker__GetLogFilePathByName ($vt_logName;Current date))

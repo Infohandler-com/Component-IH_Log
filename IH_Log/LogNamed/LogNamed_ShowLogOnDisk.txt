@@ -1,0 +1,17 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // LogNamed_ShowLogOnDisk (logName)
+  // LogNamed_ShowLogOnDisk (text)
+  // 
+  // DESCRIPTION
+  //   Request the worker process do a Show On Disk of the
+  //   specified log file.
+  //
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/29/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=1))
+$vt_logName:=$1
+CALL WORKER(Worker_GetProcessName ;"Worker_ShowAppLogOnDisk";$vt_logName)
+End if 

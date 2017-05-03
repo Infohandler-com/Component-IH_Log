@@ -1,5 +1,17 @@
 ﻿  //%attributes = {"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
 
+LogNamed_SetLogFileName ("test1";"yyyy-mm-dd Test1 Log.txt")
+LogNamed_SetFolderToSave ("test1";Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator;"yyyy-mm"+Folder separator)
+LogNamed_SetFolderToSave ("test2";Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator;"yyyy-mm"+Folder separator)
+LogNamed_SetLogFileName ("test2";"yyyy-mm-dd Test2 Log.txt")
+LogNamed_AppendToFile ("test1";"Some Message for test #1")
+LogNamed_AppendToFile ("test2";"Some Message for test #2")
+  //LogNamed_ShowLogOnDisk ("test2")
+  //Log_ShowLogOnDisk 
+
+  //LogNamed_ShowLogOnDisk 
+  //LogNamed_INFO
+
 $vs:=Milliseconds
 Log_SetUseDateTimeStamp (True)
 Log_SetUseProcessNumber (True)

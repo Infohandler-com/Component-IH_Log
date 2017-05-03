@@ -1,24 +1,29 @@
 ﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // Log__AppendToFile (logType; text2Append; component)
-  // Log__AppendToFile (text; text; text)
+  // Log__AppendToFile (logType; logName; text2Append{; component})
+  // Log__AppendToFile (text; text; text{; text})
   // 
   // DESCRIPTION
   //   Appends the provided text to the specified app log.
   //
-C_TEXT($1)
-C_TEXT($2)
-C_TEXT($3)
+C_TEXT($1;$vt_logType)
+C_TEXT($2;$vt_logName)
+C_TEXT($3;$vt_msg)
+C_TEXT($4)  // OPTIONAL
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/26/2017)
   // ----------------------------------------------------
 
-If (Asserted(Count parameters>=2)) & (Asserted(Count parameters<=3))
-If (Asserted(STR_IsOneOf ($1;"INFO";"WARN";"FORCED";"ERR";"CRITICALERR";"DEBUG";"DEV")))
-If (Count parameters=2)
-CALL WORKER(Worker_GetProcessName ;"Worker_AppendToFile";Current date;Current time;Current process;$1;$2)
+If (Asserted(Count parameters>=3)) & (Asserted(Count parameters<=4))
+$vt_logType:=$1
+$vt_logName:=$2
+If (Count parameters=3)
+$vt_msg:=$3
 Else 
-CALL WORKER(Worker_GetProcessName ;"Worker_AppendToFile";Current date;Current time;Current process;$1;$2+" ("+$3+")")
+$vt_msg:=$3+" ("+$4+")"
 End if 
+
+If (Asserted(STR_IsOneOf ($vt_logType;"";"INFO";"WARN";"FORCED";"ERR";"CRITICALERR";"DEBUG";"DEV")))
+CALL WORKER(Worker_GetProcessName ;"Worker_AppendToFile";$vt_logName;Current date;Current time;Current process;$vt_logType;$vt_msg)
 End if 
 End if 

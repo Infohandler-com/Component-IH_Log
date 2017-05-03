@@ -21,7 +21,7 @@ $vl_logLevel:=STR_GetLogLevelFromLogType ($vt_loggingLevel)
 If (Asserted($vl_logLevel>0))
 Worker_Init 
 
-Worker_AppendToFile (Current date;Current time;Current process;"FORCED";"Logging Level set to \""+$vt_loggingLevel+"\".")
+Worker_AppendToFile ("AppLog";Current date;Current time;Current process;"FORCED";"Logging Level set to \""+$vt_loggingLevel+"\".")
 WP_LOGAPP_LoggingLevel:=$vl_logLevel
 End if 
 End if 

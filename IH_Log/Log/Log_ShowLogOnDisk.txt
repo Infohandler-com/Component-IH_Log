@@ -11,4 +11,4 @@
   //   Created by: DB (04/29/2017)
   // ----------------------------------------------------
 
-CALL WORKER(Worker_GetProcessName ;"Worker_ShowAppLogOnDisk")
+CALL WORKER(Worker_GetProcessName ;"Worker_ShowAppLogOnDisk";"AppLog")

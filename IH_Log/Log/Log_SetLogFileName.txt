@@ -16,7 +16,7 @@ C_TEXT($1)
   // ----------------------------------------------------
 
 If (Asserted(Count parameters=1))
-CALL WORKER(Worker_GetProcessName ;"Worker_SetLogFileName";$1)
+CALL WORKER(Worker_GetProcessName ;"Worker_SetLogFileName";"AppLog";$1)
   //CALL WORKER(1;"Worker_SetLogFileName";$1)  // do this to support the ability to "get" the info
 End if 
 

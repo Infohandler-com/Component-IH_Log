@@ -1,6 +1,6 @@
 ﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // Worker_SetFolderToSave (folderPath; dynamicFolderPath)
-  // Worker_SetFolderToSave (text; text)
+  // Worker_SetFolderToSave (logName; folderPath; dynamicFolderPath)
+  // Worker_SetFolderToSave (text; text; text)
   // 
   // DESCRIPTION
   //   Sets the folder that the logs files are saved to.
@@ -9,31 +9,31 @@
   //   Templated names are supported. The dynamicFolderPath is 
   //   passed through Date2String on output.
   //
-C_TEXT($1;$vt_folderRootPath)
-C_TEXT($2;$vt_dynamicFolderPath)
+C_TEXT($1;$vt_logName)
+C_TEXT($2;$vt_folderRootPath)
+C_TEXT($3;$vt_dynamicFolderPath)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/27/2017)
   // ----------------------------------------------------
 
-ASSERT(Count parameters=2)
-$vt_folderPath:=$1
-$vt_dynamicFolderPath:=$2
+ASSERT(Count parameters=3)
+$vt_logName:=$1
+$vt_folderPath:=$2
+$vt_dynamicFolderPath:=$3
 
 Worker_Init 
 
 If ($vt_folderPath="")
-WP_LOGAPP_RootFolder:=Worker_GetDefaultLogFolder 
-Else 
-WP_LOGAPP_RootFolder:=$1
+$vt_folderPath:=Worker_GetDefaultLogFolder 
 End if 
 
-If ($vt_dynamicFolderPath#"")
-WP_LOGAPP_DynamicFolderPart:=$vt_dynamicFolderPath
+C_OBJECT(WP_FileObj;$appLogDetails)
+If (OB Is defined(WP_FileObj;$vt_logName))
+$appLogDetails:=OB Get(WP_FileObj;$vt_logName;Is object)
 Else 
-WP_LOGAPP_DynamicFolderPart:=""
+OB SET($appLogDetails;"fileName";$vt_logName+" Log.txt")
+OB SET(WP_FileObj;$vt_logName;$appLogDetails)
 End if 
-
-If (Current process#1)
-Folder_VerifyExistance ($1)
-End if 
+OB SET($appLogDetails;"rootFolderPath";$vt_folderPath)
+OB SET($appLogDetails;"dynamicFolderPath";$vt_dynamicFolderPath)

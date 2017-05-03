@@ -1,27 +1,31 @@
 ﻿  //%attributes = {"invisible":true,"preemptive":"incapable","lang":"en"} comment added and reserved by 4D.
-  // LogDisplay__AddToBodyText (label)
-  // LogDisplay__AddToBodyText (label)
+  // LogDisplay__AddToBodyText (logName; label)
+  // LogDisplay__AddToBodyText (logName; label)
   // 
   // DESCRIPTION
   //   Adds to the body text on the window.
   //
-C_TEXT($1)
+C_TEXT($1;$vt_logName)
+C_TEXT($2)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/29/2017)
   // ----------------------------------------------------
 
 C_TEXT(TextVar)
-ASSERT(Count parameters=1)
+ASSERT(Count parameters=2)
+$vt_logName:=$2
 
-  //C_LONGINT($vl_start;$vl_end)
-  //GET HIGHLIGHT(TextVar;$vl_start;$vl_end)
-  //$vl_start:=$vl_start+Length($1)
-  //$vl_end:=$vl_end+Length($1)
+If (Find in array(at_LogNameTabControl;$1)<0)
+APPEND TO ARRAY(at_LogNameTabControl;$1)
+APPEND TO ARRAY(at_LogNameContent;"")
+End if 
 
-  //$vp_textVar->:=$1+$vp_textVar->
-TextVar:=$1+TextVar
+C_LONGINT($pos)
+$pos:=Find in array(at_LogNameTabControl;$1)
+at_LogNameContent{$pos}:=$2+at_LogNameContent{$pos}
 
-  //If ($vl_start#$vl_end)
-  //HIGHLIGHT TEXT(TextVar;$vl_start;$vl_end)
-  //End if 
+  // Is the current log being "viewed"
+If ($1=at_LogNameTabControl{at_LogNameTabControl})
+TextVar:=at_LogNameContent{$pos}
+End if 

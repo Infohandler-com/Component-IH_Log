@@ -19,6 +19,9 @@ If (Asserted(Count parameters=1))
 $vt_logType:=$1
 
 Case of 
+: ($vt_logType="")
+$vl_logLevel:=1000
+
 : ($vt_logType="INFO")
 $vl_logLevel:=1
 

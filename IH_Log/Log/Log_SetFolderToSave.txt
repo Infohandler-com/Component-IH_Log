@@ -32,7 +32,7 @@ ASSERT($vt_dynamicFolderPath=("@"+Folder separator);"Expecting a path that ends 
 $vt_dynamicFolderPath:=$vt_dynamicFolderPath+Folder separator
 End if 
 
-CALL WORKER(Worker_GetProcessName ;"Worker_SetFolderToSave";$vt_folderRootPath;$vt_dynamicFolderPath)
+CALL WORKER(Worker_GetProcessName ;"Worker_SetFolderToSave";"AppLog";$vt_folderRootPath;$vt_dynamicFolderPath)
   //CALL WORKER(1;"Worker_SetFolderToSave";$1)  // do this to support the ability to "get" the info
 
 End if 

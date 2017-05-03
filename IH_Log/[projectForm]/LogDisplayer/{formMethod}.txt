@@ -5,10 +5,15 @@ C_TEXT(TextVar)
 Case of 
 : (Form event=On Load)
 LogDisplay__SetupMenuBar 
-HIGHLIGHT TEXT(TextVar;0;0)
+
+  // Setup the tab control
+ARRAY TEXT(at_LogNameTabControl;0)
+ARRAY TEXT(at_LogNameContent;0)
+APPEND TO ARRAY(at_LogNameTabControl;"AppLog")
+APPEND TO ARRAY(at_LogNameContent;"")
+at_LogNameTabControl:=1
 
 : (Form event=On Activate)
-HIGHLIGHT TEXT(TextVar;0;0)
 LogDisplay__SetupMenuBar 
 
 : (Form event=On Outside Call)

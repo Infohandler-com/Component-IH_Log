@@ -14,8 +14,8 @@ C_TEXT($2)
 
 If (Asserted(Count parameters>=1)) & (Asserted(Count parameters<=2))
 If (Count parameters=1)
-Log__AppendToFile ("WARN";$1)
+Log__AppendToFile ("WARN";"AppLog";$1)
 Else 
-Log__AppendToFile ("WARN";$1;$2)
+Log__AppendToFile ("WARN";"AppLog";$1;$2)
 End if 
 End if 
