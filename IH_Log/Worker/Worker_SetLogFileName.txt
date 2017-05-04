@@ -27,7 +27,7 @@ C_OBJECT(WP_FileObj;$appLogDetails)
 If (OB Is defined(WP_FileObj;$vt_logName))
 $appLogDetails:=OB Get(WP_FileObj;$vt_logName;Is object)
 Else 
-OB SET($appLogDetails;"rootFolderPath";Worker_GetDefaultLogFolder )
+OB SET($appLogDetails;"rootFolderPath";"")
 OB SET($appLogDetails;"dynamicFolderPath";"")
 OB SET(WP_FileObj;$vt_logName;$appLogDetails)
 End if 

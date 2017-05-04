@@ -24,11 +24,8 @@ $vt_dynamicFolderPath:=$3
 
 Worker_Init 
 
-If ($vt_folderPath="")
-$vt_folderPath:=Worker_GetDefaultLogFolder 
-End if 
-
 C_OBJECT(WP_FileObj;$appLogDetails)
+If ($vt_logName#"")
 If (OB Is defined(WP_FileObj;$vt_logName))
 $appLogDetails:=OB Get(WP_FileObj;$vt_logName;Is object)
 Else 
@@ -37,3 +34,12 @@ OB SET(WP_FileObj;$vt_logName;$appLogDetails)
 End if 
 OB SET($appLogDetails;"rootFolderPath";$vt_folderPath)
 OB SET($appLogDetails;"dynamicFolderPath";$vt_dynamicFolderPath)
+
+Else 
+If ($vt_folderPath="")
+$vt_folderPath:=Worker_GetDefaultLogFolder 
+End if 
+
+OB SET(WP_FileObj;"defaultFolderPath";$vt_folderPath)
+OB SET(WP_FileObj;"defaultDynamicFolderPath";$vt_dynamicFolderPath)
+End if 

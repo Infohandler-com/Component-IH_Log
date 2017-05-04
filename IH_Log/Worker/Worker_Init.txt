@@ -20,10 +20,12 @@ C_BOOLEAN(WP_LOGAPP_EnableDebugMode)
 WP_LOGAPP_EnableDebugMode:=False
 
 C_OBJECT(WP_FileObj;$appLogDetails)
-OB SET($appLogDetails;"rootFolderPath";Worker_GetDefaultLogFolder )
+OB SET($appLogDetails;"rootFolderPath";"")  // if empty, goes to default
 OB SET($appLogDetails;"dynamicFolderPath";"")
 OB SET($appLogDetails;"fileName";"AppLog Log.txt")
 OB SET(WP_FileObj;"AppLog";$appLogDetails)
+OB SET(WP_FileObj;"defaultFolderPath";Worker_GetDefaultLogFolder )
+OB SET(WP_FileObj;"defaultDynamicFolderPath";"")
 
 C_TEXT(WP_LOGAPP_CriticalLogFileName)
 WP_LOGAPP_CriticalLogFileName:="AppLog Log - Critical Errors.txt"
