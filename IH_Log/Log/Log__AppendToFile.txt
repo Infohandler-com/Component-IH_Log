@@ -9,21 +9,42 @@ C_TEXT($1;$vt_logType)
 C_TEXT($2;$vt_logName)
 C_TEXT($3;$vt_msg)
 C_TEXT($4)  // OPTIONAL
+C_TEXT($5;$cmd1)  // special commands
+C_TEXT($6;$cmd2)  // special commands
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/26/2017)
   // ----------------------------------------------------
 
-If (Asserted(Count parameters>=3)) & (Asserted(Count parameters<=4))
+If (Asserted(Count parameters>=3)) & (Asserted(Count parameters<=6))
 $vt_logType:=$1
 $vt_logName:=$2
-If (Count parameters=3)
+Case of 
+: (Count parameters=3)
+$vt_msg:=$3
+$cmd1:=""
+$cmd2:=""
+
+: (Count parameters=4)
+$vt_msg:=$3+" ("+$4+")"
+$cmd1:=""
+$cmd2:=""
+
+Else 
+If ($4="")
 $vt_msg:=$3
 Else 
 $vt_msg:=$3+" ("+$4+")"
 End if 
+$cmd1:=$5
+If (Count parameters=6)
+$cmd2:=$6
+End if 
+
+End case 
+
 
 If (Asserted(STR_IsOneOf ($vt_logType;"";"INFO";"WARN";"FORCED";"ERR";"CRITICALERR";"DEBUG";"DEV")))
-CALL WORKER(Worker_GetProcessName ;"Worker_AppendToFile";$vt_logName;Current date;Current time;Current process;$vt_logType;$vt_msg)
+CALL WORKER(Worker_GetProcessName ;"Worker_AppendToFile";$vt_logName;Current date;Current time;Current process;$vt_logType;$vt_msg;$cmd1;$cmd2)
 End if 
 End if 

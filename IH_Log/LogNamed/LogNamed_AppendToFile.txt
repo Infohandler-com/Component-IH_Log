@@ -1,17 +1,29 @@
 ﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // LogNamed_AppendToFile (logName; text2Append)
-  // LogNamed_AppendToFile (text; text)
+  // LogNamed_AppendToFile (logName; text2Append{; cmd1{; cmd2}})
+  // LogNamed_AppendToFile (text; text{; text{; text}})
   // 
   // DESCRIPTION
   //   Appends the provided text to the specified app log.
+  //   Special Cmds can be one of the following:
+  //   - noTimeStamp
+  //   - noProc#
   //
 C_TEXT($1)
 C_TEXT($2)
+C_TEXT($3;$cmd1)  // special commands
+C_TEXT($4;$cmd2)  // special commands
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (05/03/2017)
   // ----------------------------------------------------
 
-If (Asserted(Count parameters=2))
-Log__AppendToFile ("";$1;$2)
+If (Asserted(Count parameters>=2)) & (Asserted(Count parameters<=4))
+If (Count parameters>=3)
+$cmd1:=$3
+End if 
+If (Count parameters>=4)
+$cmd2:=$4
+End if 
+
+Log__AppendToFile ("";$1;$2;"";$cmd1;$cmd2)
 End if 

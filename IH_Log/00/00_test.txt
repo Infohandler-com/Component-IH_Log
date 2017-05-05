@@ -12,6 +12,11 @@ LogNamed_AppendToFile ("test2";"Some Message for test #2")
   //LogNamed_ShowLogOnDisk ("test2")
   //Log_ShowLogOnDisk 
 
+LogNamed_AppendToFile ("test2";"Some Message #2 for test #2; no TS/Proc#";"noTimeStamp";"noProc#")
+LogNamed_AppendToFile ("test2";"Some Message #3 for test #2; no TS/Proc#";"noProc#";"noTimeStamp")
+LogNamed_AppendToFile ("test2";"Some Message #3 for test #2; no TS";"noTimeStamp")
+LogNamed_AppendToFile ("test2";"Some Message #3 for test #2; no Proc#";"noProc#")
+
   //LogNamed_ShowLogOnDisk 
   //LogNamed_INFO
 
