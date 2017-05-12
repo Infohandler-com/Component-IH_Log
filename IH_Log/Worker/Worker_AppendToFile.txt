@@ -13,13 +13,14 @@ C_TEXT($5;$vt_logType)
 C_TEXT($6;$vt_text2Append)
 C_TEXT($7;$cmd1)  // special commands
 C_TEXT($8;$cmd2)  // special commands
+C_TEXT($9;$cmd3)  // special commands
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/26/2017)
   // ----------------------------------------------------
 
 If (isLogWorkerProcess )
-If (Asserted(Count parameters=8))
+If (Asserted(Count parameters=9))
 $vt_logName:=$1
 $vd_date:=$2
 $vh_time:=$3
@@ -28,6 +29,7 @@ $vt_logType:=$5
 $vt_text2Append:=$6
 $cmd1:=$7
 $cmd2:=$8
+$cmd3:=$9
 
 If (($vt_logType#"DEBUG") | WP_LOGAPP_EnableDebugMode)
 C_LONGINT($vl_logLevel)
@@ -37,14 +39,18 @@ If (Asserted($vl_logLevel>0))
 Worker_Init 
 
 If ($vl_logLevel>=WP_LOGAPP_LoggingLevel)
-C_BOOLEAN($incTS;$incProcNo)
+C_BOOLEAN($incTS;$incProcNo;$suppressDisplay)
 $incTS:=WP_INC_DateTimeStamp
 $incProcNo:=WP_INC_ProcessNo
-If (STR_IsOneOf ("noTimeStamp";$cmd1;$cmd2))
+$suppressDisplay:=False
+If (STR_IsOneOf ("noTimeStamp";$cmd1;$cmd2;$cmd3))
 $incTS:=False
 End if 
-If (STR_IsOneOf ("noProc#";$cmd1;$cmd2))
+If (STR_IsOneOf ("noProc#";$cmd1;$cmd2;$cmd3))
 $incProcNo:=False
+End if 
+If (STR_IsOneOf ("beQuiet";$cmd1;$cmd2;$cmd3))
+$suppressDisplay:=True
 End if 
 
   // Prepend the date/time and process no if indicated
@@ -63,7 +69,11 @@ $vt_preText:="[p"+String($vl_processNo;"000")+"]: "
 Else 
 $vt_preText:=""
 End case 
-$vt_text2Append:=$vt_preText+$vt_logType+$vt_text2Append+Char(Carriage return)
+
+If (Not(STR_IsOneOf ($vt_logType;"";"INFO";"FORCED")))
+$vt_preText:=$vt_preText+"["+$vt_logType+"] "
+End if 
+$vt_text2Append:=$vt_preText+$vt_text2Append+Char(Carriage return)
 
 C_TEXT($vt_pathToLogFile)
 $vt_pathToLogFile:=Worker__GetLogFilePathByName ($vt_logName;$vd_date)
@@ -71,7 +81,7 @@ $vt_pathToLogFile:=Worker__GetLogFilePathByName ($vt_logName;$vd_date)
 C_BOOLEAN($OK)
 $OK:=Worker__AppendToTextFile ($vt_pathToLogFile;$vt_text2Append)
 
-If (WP_LOGAPP_WinRef#0)
+If (WP_LOGAPP_WinRef#0) & (Not($suppressDisplay))
 CALL FORM(WP_LOGAPP_WinRef;"LogDisplay__AddToBodyText";$vt_logName;$vt_text2Append)
 End if 
 

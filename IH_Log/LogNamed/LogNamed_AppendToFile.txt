@@ -12,18 +12,22 @@ C_TEXT($1)
 C_TEXT($2)
 C_TEXT($3;$cmd1)  // special commands
 C_TEXT($4;$cmd2)  // special commands
+C_TEXT($5;$cmd3)  // special commands
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (05/03/2017)
   // ----------------------------------------------------
 
-If (Asserted(Count parameters>=2)) & (Asserted(Count parameters<=4))
+If (Asserted(Count parameters>=2)) & (Asserted(Count parameters<=5))
 If (Count parameters>=3)
 $cmd1:=$3
 End if 
 If (Count parameters>=4)
 $cmd2:=$4
 End if 
+If (Count parameters>=5)
+$cmd2:=$5
+End if 
 
-Log__AppendToFile ("";$1;$2;"";$cmd1;$cmd2)
+Log__AppendToFile ("";$1;$2;"";$cmd1;$cmd2;$cmd3)
 End if 

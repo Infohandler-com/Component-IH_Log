@@ -9,6 +9,9 @@ LogNamed_SetFolderToSave ("test2";$vt_rootFolder;"yyyy-mm (test2)"+Folder separa
 LogNamed_SetLogFileName ("test2";"yyyy-mm-dd Test2 Log.txt")
 LogNamed_AppendToFile ("test1";"Some Message for test #1")
 LogNamed_AppendToFile ("test2";"Some Message for test #2")
+
+LogNamed_AppendToFile ("test3";"Some Message for test #3";"noTimeStamp";"noProc#")
+LogNamed_AppendToFile ("test3";"Some Message for test #3 - 2nd one";"noTimeStamp";"noProc#")
   //LogNamed_ShowLogOnDisk ("test2")
   //Log_ShowLogOnDisk 
 

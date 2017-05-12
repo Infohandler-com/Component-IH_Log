@@ -39,7 +39,7 @@ $vt_filePath:=$vt_filePath+Date2String ($vd_date;OB Get($appLogDetails;"dynamicF
 End if 
 
 Else 
-$vt_filePath:=OB Get(WP_FileObj;"defaultFolderPath")+Date2String ($vd_date;OB Get($appLogDetails;"defaultDynamicFolderPath"))
+$vt_filePath:=OB Get(WP_FileObj;"defaultFolderPath")+Date2String ($vd_date;OB Get(WP_FileObj;"defaultDynamicFolderPath"))
 If ($vt_criticalErrFileName="")
 $vt_filePath:=$vt_filePath+$vt_logName+" Log.txt"
 Else 
