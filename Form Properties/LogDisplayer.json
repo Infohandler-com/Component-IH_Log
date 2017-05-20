@@ -1,0 +1,91 @@
+﻿{
+	"FormProperties": {
+		"Name": "LogDisplayer",
+		"PageCount": 0,
+		"Size": {
+			"Width": 0,
+			"Height": 0
+		},
+		"FixedSize": {
+			"Width": "No",
+			"Height": "No"
+		},
+		"FormVerticalResizing": {
+			"CanResize": true,
+			"min": 400,
+			"max": 32767
+		},
+		"FormHorizontalResizing": {
+			"CanResize": true,
+			"min": 400,
+			"max": 32767
+		}
+	},
+	"PageProperties": [
+		{
+			"PageNo": 0,
+			"Objects": [
+				{
+					"ObjectName": "at_LogNameTabControl",
+					"VariableName": "at_LogNameTabControl",
+					"BoundingRect": {
+						"Top": 6,
+						"Left": -12,
+						"Bottom": 304,
+						"Right": 409
+					},
+					"Visible": true,
+					"Enterable": true,
+					"SizingOptions": {
+						"Horizontal": 1,
+						"Vertical": 1
+					},
+					"Alignment": {
+						"Horizontal": "Align default",
+						"Vertical": "Align default"
+					},
+					"ColorRGB": {
+						"Foreground": "00000000",
+						"Background": "00000000",
+						"Alt Background": "00000000"
+					},
+					"Font": {
+						"Name": ".SF NS Text",
+						"Size": 13,
+						"Style": 0
+					}
+				},
+				{
+					"ObjectName": "Button",
+					"BoundingRect": {
+						"Top": 3,
+						"Left": 409,
+						"Bottom": 24,
+						"Right": 488
+					},
+					"Visible": true,
+					"Enterable": true,
+					"SizingOptions": {
+						"Horizontal": 2,
+						"Vertical": 0
+					},
+					"Title": "Cmd-W",
+					"Alignment": {
+						"Horizontal": "Align default",
+						"Vertical": "Align default"
+					},
+					"ColorRGB": {
+						"Foreground": "00000000",
+						"Background": "00000000",
+						"Alt Background": "00000000"
+					},
+					"Font": {
+						"Name": ".SF NS Text",
+						"Size": 13,
+						"Style": 0
+					}
+				}
+			]
+		}
+	]
+}

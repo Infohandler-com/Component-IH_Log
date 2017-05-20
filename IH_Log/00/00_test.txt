@@ -1,4 +1,5 @@
 ﻿  //%attributes = {"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+Log_OpenDisplayWindow 
 
 $vt_rootFolder:=Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator
 LogNamed_SetDefaultFolderToSave ($vt_rootFolder;"yyyy-mm"+Folder separator)
