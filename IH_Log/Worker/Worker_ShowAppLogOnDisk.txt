@@ -15,5 +15,6 @@ ASSERT(Count parameters=1)
 $vt_logName:=$1
 
 Worker_Init 
+Worker_FlushCache   // force the disk write
 
 CALL WORKER(1;"File_ShowFileOnDisk";Worker__GetLogFilePathByName ($vt_logName;Current date))

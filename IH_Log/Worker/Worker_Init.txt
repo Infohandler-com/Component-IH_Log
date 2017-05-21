@@ -16,6 +16,10 @@ C_BOOLEAN(WP_LOG_isInitd)
 If (Not(WP_LOG_isInitd))
 WP_LOG_isInitd:=True
 
+C_LONGINT(WP_Cache_count)
+ARRAY TEXT(WP_Cache_filePaths;0)
+ARRAY TEXT(WP_Cache_logText;0)
+
 C_BOOLEAN(WP_LOGAPP_EnableDebugMode)
 WP_LOGAPP_EnableDebugMode:=False
 

@@ -1,20 +1,22 @@
 ﻿  //%attributes = {"invisible":true,"preemptive":"incapable","lang":"en"} comment added and reserved by 4D.
-  // LogDisplay__AddToBodyText (logName; label)
-  // LogDisplay__AddToBodyText (logName; label)
+  // LogDisplay__AddToBodyText (logName; label; numItemsInLogCache)
+  // LogDisplay__AddToBodyText (logName; label; numItemsInLogCache)
   // 
   // DESCRIPTION
   //   Adds to the body text on the window.
   //
 C_TEXT($1;$vt_logName)
 C_TEXT($2)
+C_LONGINT($3;WP_Cache_count)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/29/2017)
   // ----------------------------------------------------
 
 C_TEXT(TextVar)
-ASSERT(Count parameters=2)
+ASSERT(Count parameters=3)
 $vt_logName:=$2
+WP_Cache_count:=$3
 
 If (Find in array(at_LogNameTabControl;$1)<0)
 APPEND TO ARRAY(at_LogNameTabControl;$1)

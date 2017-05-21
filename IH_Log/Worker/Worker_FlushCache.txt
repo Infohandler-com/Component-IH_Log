@@ -1,0 +1,23 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Worker_FlushCache () 
+  // 
+  // DESCRIPTION
+  //   Writes any cached log text to disk
+  //
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (05/21/2017)
+  // ----------------------------------------------------
+
+Worker_Init 
+
+If (WP_Cache_count>0)
+For ($i;1;Size of array(WP_Cache_filePaths))
+Worker__AppendToTextFile (WP_Cache_filePaths{$i};WP_Cache_logText{$i})
+End for 
+
+  // Reset the cache
+DELETE FROM ARRAY(WP_Cache_filePaths;1;Size of array(WP_Cache_filePaths))
+DELETE FROM ARRAY(WP_Cache_logText;1;Size of array(WP_Cache_logText))
+WP_Cache_count:=0
+End if 

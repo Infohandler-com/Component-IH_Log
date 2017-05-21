@@ -13,5 +13,6 @@
 
 If (Asserted(Count parameters=1))
 $vt_logName:=$1
+
 CALL WORKER(Worker_GetProcessName ;"Worker_ShowAppLogOnDisk";$vt_logName)
 End if 

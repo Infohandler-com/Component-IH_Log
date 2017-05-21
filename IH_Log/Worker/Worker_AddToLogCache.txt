@@ -1,0 +1,31 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Worker_AddToLogCache (filePath; text2Append)
+  // Worker_AddToLogCache (text; text) 
+  // 
+  // DESCRIPTION
+  //   Appends the information to the cache of items to write to disk.
+  //
+C_TEXT($1;$vt_filePath)
+C_TEXT($2;$vt_text2Append)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/27/2017)
+  // ----------------------------------------------------
+
+ASSERT(Count parameters=2)
+$vt_filePath:=$1
+$vt_text2Append:=$2
+
+Worker_Init 
+WP_Cache_count:=WP_Cache_count+1
+
+C_LONGINT($pos)
+$pos:=Find in array(WP_Cache_filePaths;$vt_filePath)
+If ($pos>0)
+WP_Cache_logText{$pos}:=WP_Cache_logText{$pos}+$vt_text2Append
+Else 
+APPEND TO ARRAY(WP_Cache_filePaths;$vt_filePath)
+APPEND TO ARRAY(WP_Cache_logText;$vt_text2Append)
+$pos:=Size of array(WP_Cache_filePaths)
+End if 
+
