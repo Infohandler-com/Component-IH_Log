@@ -30,6 +30,6 @@ Log__SetAppLog_WinRef (0)  // clear the window
 : (Form event=On Timer)
 If (WP_Cache_count>0)
 WP_Cache_count:=0
-CALL WORKER(Worker_GetProcessName ;"Worker_FlushCache")
+Log_FlushCache 
 End if 
 End case 

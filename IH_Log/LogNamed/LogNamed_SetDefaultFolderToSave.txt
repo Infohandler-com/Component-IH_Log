@@ -22,6 +22,10 @@ If (Count parameters=2)
 $vt_dynamicFolderPath:=$2
 End if 
 
+If ($vt_dynamicFolderPath#"") & ($vt_dynamicFolderPath#"@ ")  // is there a trailing space?
+$vt_dynamicFolderPath:=$vt_dynamicFolderPath+" "  // add a space so there is a gap between this and the log file name
+End if 
+
 If ($vt_folderRootPath#("@"+Folder separator))
 ASSERT($vt_folderRootPath=("@"+Folder separator);"Expecting a path that ends with the folder separator char. ADDED ONE.")
 $vt_folderRootPath:=$vt_folderRootPath+Folder separator

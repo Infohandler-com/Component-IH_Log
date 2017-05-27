@@ -1,0 +1,10 @@
+﻿  //%attributes = {"lang":"en"} comment added and reserved by 4D.
+
+If (Not(Is compiled mode))
+ARRAY TEXT($at_MethodNames;0)
+METHOD GET NAMES($at_MethodNames)
+If (Find in array($at_MethodNames;"CodeAnalysis_GetAssetInfo")>0)
+ALERT("The \"CodeAnalysis_GetAssetInfo\" method exists in the structure. It needs to be removed.")
+ABORT
+End if 
+End if 
