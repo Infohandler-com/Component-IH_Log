@@ -1,8 +1,14 @@
 ﻿  //%attributes = {"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
 Log_OpenDisplayWindow 
 
-$vt_rootFolder:=Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator
-LogNamed_SetDefaultFolderToSave ($vt_rootFolder;"yyyy-mm"+Folder separator)
+  // Set a defaul that is not inside the component dbase folder
+C_TEXT($vt_rootFolder)
+$vt_rootFolder:=Folder_ParentName (Structure file)
+If ($vt_rootFolder=("@.4dbase"+Folder separator))
+$vt_rootFolder:=Folder_ParentName ($vt_rootFolder)
+End if 
+$vt_rootFolder:=$vt_rootFolder+"IH_Log logs"+Folder separator
+LogNamed_SetDefaultFolderToSave ($vt_rootFolder;"yyyy-mm-dd"+Folder separator)
 
 LogNamed_SetLogFileName ("test1";"yyyy-mm-dd Test1 Log.txt")
   //LogNamed_SetFolderToSave ("test1";$vt_rootFolder;"yyyy-mm"+Folder separator)

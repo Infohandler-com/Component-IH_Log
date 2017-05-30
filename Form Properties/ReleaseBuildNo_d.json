@@ -1,0 +1,116 @@
+﻿{
+	"FormProperties": {
+		"Name": "ReleaseBuildNo_d",
+		"PageCount": 0,
+		"Size": {
+			"Width": 0,
+			"Height": 0
+		},
+		"FixedSize": {
+			"Width": "No",
+			"Height": "No"
+		},
+		"FormVerticalResizing": {
+			"CanResize": false
+		},
+		"FormHorizontalResizing": {
+			"CanResize": false
+		}
+	},
+	"PageProperties": [
+		{
+			"PageNo": 0,
+			"Objects": [
+				{
+					"ObjectName": "Group Box",
+					"BoundingRect": {
+						"Top": 49,
+						"Left": 15,
+						"Bottom": 154,
+						"Right": 225
+					},
+					"Visible": true,
+					"Enterable": false,
+					"SizingOptions": {
+						"Horizontal": 0,
+						"Vertical": 0
+					},
+					"Title": "Release",
+					"Alignment": {
+						"Horizontal": "Align default",
+						"Vertical": "Align default"
+					},
+					"ColorRGB": {
+						"Foreground": "00000000",
+						"Background": "00FFFFFF",
+						"Alt Background": "00000000"
+					},
+					"Font": {
+						"Name": "Lucida Grande Bold",
+						"Size": 13,
+						"Style": 1
+					}
+				},
+				{
+					"ObjectName": "Group Box1",
+					"BoundingRect": {
+						"Top": 49,
+						"Left": 238,
+						"Bottom": 154,
+						"Right": 408
+					},
+					"Visible": true,
+					"Enterable": false,
+					"SizingOptions": {
+						"Horizontal": 0,
+						"Vertical": 0
+					},
+					"Title": "Build No",
+					"Alignment": {
+						"Horizontal": "Align default",
+						"Vertical": "Align default"
+					},
+					"ColorRGB": {
+						"Foreground": "00000000",
+						"Background": "00FFFFFF",
+						"Alt Background": "00000000"
+					},
+					"Font": {
+						"Name": "Lucida Grande Bold",
+						"Size": 13,
+						"Style": 1
+					}
+				},
+				{
+					"ObjectName": "Rectangle",
+					"BoundingRect": {
+						"Top": 0,
+						"Left": 0,
+						"Bottom": 38,
+						"Right": 420
+					},
+					"Visible": true,
+					"Enterable": false,
+					"SizingOptions": {
+						"Horizontal": 0,
+						"Vertical": 0
+					},
+					"Alignment": {
+						"Horizontal": "Align default",
+						"Vertical": "Align default"
+					},
+					"ColorRGB": {
+						"Foreground": "00808080",
+						"Background": "00808080",
+						"Alt Background": "00000000"
+					},
+					"Font": {
+						"Name": "",
+						"Size": 0,
+						"Style": 0
+					}
+				}
+			]
+		}
+	]
+}

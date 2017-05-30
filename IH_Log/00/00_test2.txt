@@ -1,10 +1,4 @@
 ﻿  //%attributes = {"lang":"en"} comment added and reserved by 4D.
-$vt_rootFolder:=Folder_ParentName (Structure file)
-
-LogNamed_SetDefaultFolderToSave ($vt_rootFolder;"yyyy-mm-dd"+Folder separator)
-LogNamed_SetDefaultFolderToSave ($vt_rootFolder;"yyyy-mm-dd")
-
-ABORT
 
   //   Mod: DB (05/01/2017) - Shut down the logging process
 Log_ShutdownWorker 

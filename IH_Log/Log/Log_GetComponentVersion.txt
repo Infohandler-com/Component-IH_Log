@@ -1,0 +1,13 @@
+﻿  //%attributes = {"lang":"en"} comment added and reserved by 4D.
+  // Log_GetComponentVersion () : versionStr
+  // Log_GetComponentVersion () : text
+  // 
+  // DESCRIPTION
+  //   Returns the version # of the component.
+  //
+C_TEXT($0)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (05/29/2017)
+  // ----------------------------------------------------
+
