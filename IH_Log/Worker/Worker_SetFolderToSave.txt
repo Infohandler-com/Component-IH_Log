@@ -22,10 +22,6 @@ $vt_logName:=$1
 $vt_folderPath:=$2
 $vt_dynamicFolderPath:=$3
 
-If ($vt_dynamicFolderPath#"") & ($vt_dynamicFolderPath#"@ ")  // is there a trailing space?
-$vt_dynamicFolderPath:=$vt_dynamicFolderPath+" "  // add a space so there is a gap between this and the log file name
-End if 
-
 Worker_Init 
 
 C_OBJECT(WP_FileObj;$appLogDetails)

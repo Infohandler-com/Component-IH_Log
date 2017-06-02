@@ -28,7 +28,6 @@ $vt_rootFolder:=$vt_rootFolder+"IH_Log logs"+Folder separator
 LogNamed_SetDefaultFolderToSave ($vt_rootFolder;"yyyy-mm-dd"+Folder separator)
 
 
-
 C_LONGINT($Window_lref)
 $Window_lref:=Open form window("ReleaseBuildNo_d";Regular window;420;250)
 BRING TO FRONT($Window_lref)

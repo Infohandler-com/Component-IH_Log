@@ -1,5 +1,12 @@
 ﻿  //%attributes = {"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
 Log_OpenDisplayWindow 
+Log_INFO ("Test")
+Log_FlushCache 
+Log_ShowLogOnDisk 
+
+
+ABORT
+Log_OpenDisplayWindow 
 
   // Set a defaul that is not inside the component dbase folder
 C_TEXT($vt_rootFolder)
