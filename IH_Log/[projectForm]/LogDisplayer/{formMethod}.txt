@@ -1,6 +1,7 @@
 ﻿  //%attributes = {"lang":"en"} comment added and reserved by 4D.
 
 C_TEXT(TextVar)
+C_LONGINT(WP_Cache_count)
 
 Case of 
 : (Form event=On Load)
