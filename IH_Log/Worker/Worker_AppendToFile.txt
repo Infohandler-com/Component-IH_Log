@@ -80,7 +80,7 @@ $vt_pathToLogFile:=Worker__GetLogFilePathByName ($vt_logName;$vd_date)
 
 C_BOOLEAN($OK)
 Worker_AddToLogCache ($vt_pathToLogFile;$vt_text2Append)
-If (WP_Cache_count>100)
+If (WP_Cache_count>WP_Cache_maxNumLines)
 Worker_FlushCache 
 End if 
 
