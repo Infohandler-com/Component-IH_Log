@@ -21,6 +21,7 @@ WP_Cache_count:=$3
 If (Find in array(at_LogNameTabControl;$1)<0)
 APPEND TO ARRAY(at_LogNameTabControl;$1)
 APPEND TO ARRAY(at_LogNameContent;"")
+LogDisplay__RefreshLogCountStr 
 End if 
 
 C_LONGINT($pos)

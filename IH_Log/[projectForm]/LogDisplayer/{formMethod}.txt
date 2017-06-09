@@ -13,8 +13,10 @@ ARRAY TEXT(at_LogNameContent;0)
 APPEND TO ARRAY(at_LogNameTabControl;"AppLog")
 APPEND TO ARRAY(at_LogNameContent;"")
 at_LogNameTabControl:=1
+LogDisplay__RefreshLogCountStr 
 
 SET TIMER(60*60)  // Every minute, flushed any logged items
+
 
 
 : (Form event=On Activate)

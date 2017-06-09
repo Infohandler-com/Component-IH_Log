@@ -1,0 +1,25 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"incapable","lang":"en"} comment added and reserved by 4D.
+  // LogDisplay__RefreshLogCountStr ()
+  // 
+  // DESCRIPTION
+  //   Refresh the log count on the log display dialog
+  //
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (06/09/2017)
+  // ----------------------------------------------------
+
+
+C_POINTER($vp_logCountStr)
+$vp_logCountStr:=OBJECT Get data source(*;"numLogsStr")
+
+Case of 
+: (Size of array(at_LogNameTabControl)=0)
+$vp_logCountStr->:="no log"
+
+: (Size of array(at_LogNameTabControl)=1)
+$vp_logCountStr->:="1 log"
+
+Else 
+$vp_logCountStr->:=String(Size of array(at_LogNameTabControl))+" logs"
+End case 
