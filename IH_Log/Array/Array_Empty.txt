@@ -1,17 +1,11 @@
 ﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // Method: Array_Empty (array of values)
-  // Method: Array_Empty (pointer to array)
+  // Array_Empty (array of values)
+  // Array_Empty (pointer to array)
   // 
   // DESCRIPTION
   //   Removes any and all elements in the array
   //
-  // PARAMETERS:
 C_POINTER($1;$arrayPtr)
-  // RETURNS:
-  //   none
-  // ----------------------------------------------------
-  // CALLED BY
-  //   
   // ----------------------------------------------------
   // HISTORY
   //    Created by: DB (09/19/04)

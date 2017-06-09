@@ -1,8 +1,0 @@
-﻿  //%attributes = {"lang":"en"} comment added and reserved by 4D.
-
-  //   Mod: DB (05/01/2017) - Shut down the logging process
-Log_ShutdownWorker 
-While (Not(Log_isWorkerShutdown ))
-DELAY PROCESS(Current process;1)
-End while 
-
