@@ -1,4 +1,9 @@
 ﻿  //%attributes = {"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+Log_SetMaxLinesToCache (0)
+
+Log_INFO ("Test")
+
+
 Log_OpenDisplayWindow 
 Log_INFO ("Test")
 Log_SetMaxLinesToCache (1)

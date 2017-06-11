@@ -35,14 +35,23 @@ $vt_filePath:=$vt_filePath+Date2String ($vd_date;OB Get(WP_FileObj;"defaultDynam
 End if 
 End if 
 
+If (OB Get($appLogDetails;"dynamicFolderPath")#"")
+$vt_filePath:=$vt_filePath+Date2String ($vd_date;OB Get($appLogDetails;"dynamicFolderPath"))
+End if 
+
 If ($vt_criticalErrFileName="")
-$vt_filePath:=$vt_filePath+Date2String ($vd_date;OB Get($appLogDetails;"dynamicFolderPath")+OB Get($appLogDetails;"fileName"))
+$vt_filePath:=$vt_filePath+OB Get($appLogDetails;"fileName")
 Else 
-$vt_filePath:=$vt_filePath+Date2String ($vd_date;OB Get($appLogDetails;"dynamicFolderPath")+$vt_criticalErrFileName)
+$vt_filePath:=$vt_filePath+$vt_criticalErrFileName
 End if 
 
 Else 
-$vt_filePath:=OB Get(WP_FileObj;"defaultFolderPath")+Date2String ($vd_date;OB Get(WP_FileObj;"defaultDynamicFolderPath"))
+$vt_filePath:=OB Get(WP_FileObj;"defaultFolderPath")
+
+If (OB Get(WP_FileObj;"defaultDynamicFolderPath")#"")
+$vt_filePath:=$vt_filePath+Date2String ($vd_date;OB Get(WP_FileObj;"defaultDynamicFolderPath"))
+End if 
+
 If ($vt_criticalErrFileName="")
 $vt_filePath:=$vt_filePath+$vt_logName+" Log.txt"
 Else 
