@@ -49,6 +49,10 @@ End if
 
 End case 
 
+C_TEXT(WP_UserNameForProcess)
+If (WP_UserNameForProcess#"")
+$vt_msg:="["+WP_UserNameForProcess+"] "+$vt_msg
+End if 
 
 If (Asserted(STR_IsOneOf ($vt_logType;"";"INFO";"WARN";"FORCED";"ERR";"CRITICALERR";"DEBUG";"DEV")))
 CALL WORKER(Worker_GetProcessName ;"Worker_AppendToFile";$vt_logName;Current date;Current time;Current process;$vt_logType;$vt_msg;$cmd1;$cmd2;$cmd3)

@@ -1,0 +1,17 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log_SetUserNameForProcess (userNameForProcess)
+  // Log_SetUserNameForProcess (text)
+  // 
+  // DESCRIPTION
+  //   Sets the user name that will appear at the beginning
+  //   of each logged line.
+  //
+C_TEXT($1;WP_UserNameForProcess)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (08/12/2017)
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=1))
+WP_UserNameForProcess:=$1
+End if 

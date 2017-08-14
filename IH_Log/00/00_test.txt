@@ -6,9 +6,11 @@ Log_INFO ("Test")
 
 Log_OpenDisplayWindow 
 Log_INFO ("Test")
+Log_SetUserNameForProcess ("dbeaubien")
 Log_SetMaxLinesToCache (1)
 Log_INFO ("Test")
 Log_INFO ("Test")
+Log_SetUserNameForProcess ("Dani")
 Log_SetMaxLinesToCache (2)
 Log_INFO ("Test")
 Log_INFO ("Test")

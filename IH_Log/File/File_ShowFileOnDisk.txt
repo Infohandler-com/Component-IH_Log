@@ -14,5 +14,7 @@ C_TEXT($1)
 If (Asserted(Count parameters=1))
 If (File_DoesExist ($1))
 SHOW ON DISK($1)
+Else 
+ALERT("Not able to locate the log file:\r"+$1)
 End if 
 End if 
