@@ -17,4 +17,4 @@ $vt_logName:=$1
 Worker_Init 
 Worker_FlushCache   // force the disk write
 
-CALL WORKER(1;"File_ShowFileOnDisk";Worker__GetLogFilePathByName ($vt_logName;Current date))
+CALL FORM(WP_LOGAPP_WinRef;"File_ShowFileOnDisk";Worker__GetLogFilePathByName ($vt_logName;Current date))
