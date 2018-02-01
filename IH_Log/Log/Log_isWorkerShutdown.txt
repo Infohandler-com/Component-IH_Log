@@ -12,6 +12,7 @@ C_BOOLEAN($0)
   //   Created by: DB (04/28/2017)
   // ----------------------------------------------------
 
+C_LONGINT($vl_processNumber)
 $vl_processNumber:=Process number(Worker_GetProcessName )
 
 If ($vl_processNumber<1)

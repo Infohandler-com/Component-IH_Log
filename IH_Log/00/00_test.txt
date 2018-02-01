@@ -55,6 +55,7 @@ LogNamed_AppendToFile ("test2";"Some Message #3 for test #2; no Proc#";"noProc#"
   //LogNamed_ShowLogOnDisk 
   //LogNamed_INFO
 
+C_LONGINT($vs)
 $vs:=Milliseconds
 Log_SetUseDateTimeStamp (True)
 Log_SetUseProcessNumber (True)

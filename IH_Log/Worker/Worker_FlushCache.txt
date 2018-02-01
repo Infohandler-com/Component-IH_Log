@@ -12,6 +12,7 @@
 Worker_Init 
 
 If (WP_Cache_count>0)
+C_LONGINT($i)
 For ($i;1;Size of array(WP_Cache_filePaths))
 Worker__AppendToTextFile (WP_Cache_filePaths{$i};WP_Cache_logText{$i})
 End for 

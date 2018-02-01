@@ -28,9 +28,12 @@ $theDelimiter:=","
 End if 
 
 Array_Empty ($vp_arrayPtr)
+
+C_LONGINT($vl_delSize)
 $vl_delSize:=Length($theDelimiter)
 
 If ($vt_srcTxt#"")
+C_LONGINT($pos)
 $pos:=Position($theDelimiter;$vt_srcTxt;*)
 While ($pos>0)
 APPEND TO ARRAY($vp_arrayPtr->;Substring($vt_srcTxt;1;$pos-1))

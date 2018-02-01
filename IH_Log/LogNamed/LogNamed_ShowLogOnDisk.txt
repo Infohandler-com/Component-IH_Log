@@ -6,6 +6,7 @@
   //   Request the worker process do a Show On Disk of the
   //   specified log file.
   //
+C_TEXT($1;$vt_logName)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/29/2017)

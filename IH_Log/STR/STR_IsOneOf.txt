@@ -20,6 +20,7 @@ ASSERT(Count parameters>=2;Current method name+" expects at least 2 paramters.")
 $vb_matchWasFound:=False
 $vt_srcText:=$1
 
+C_LONGINT($i)
 For ($i;2;Count parameters)
 If ($vt_srcText=${$i})
 $vb_matchWasFound:=True

@@ -10,7 +10,7 @@
   //   passed through Date2String on output.
   //
 C_TEXT($1;$vt_logName)
-C_TEXT($2;$vt_folderRootPath)
+C_TEXT($2;$vt_folderPath)
 C_TEXT($3;$vt_dynamicFolderPath)
   // ----------------------------------------------------
   // HISTORY
