@@ -1,4 +1,4 @@
-﻿  //%attributes = {"invisible":true,"lang":"en"} comment added and reserved by 4D.
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
   // STR_IsOneOf (srcTxt; choice1; ... ; choiceN) : match
   // STR_IsOneOf (txt; txt; ... ; txt) : boolean
   // 
