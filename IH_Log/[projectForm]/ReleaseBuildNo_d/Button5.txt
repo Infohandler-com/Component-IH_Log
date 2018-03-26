@@ -3,4 +3,6 @@
 C_POINTER($vp_stringReleaseNo)
 $vp_stringReleaseNo:=OBJECT Get data source(*;"string_releaseNo")
 
+If (Not(Nil($vp_stringReleaseNo)))
 $vp_stringReleaseNo->:="r"+String(Num($vp_stringReleaseNo->)+1)
+End if 

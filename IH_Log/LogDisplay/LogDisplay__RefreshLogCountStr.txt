@@ -11,9 +11,12 @@
 
 
 C_POINTER($vp_logCountStr)
-$vp_logCountStr:=OBJECT Get data source(*;"numLogsStr")
+$vp_logCountStr:=OBJECT Get data source(*;"numLogsStr2")
 
 Case of 
+: (Nil($vp_logCountStr))
+  // DO NOTHING
+
 : (Size of array(at_LogNameTabControl)=0)
 $vp_logCountStr->:="no log"
 

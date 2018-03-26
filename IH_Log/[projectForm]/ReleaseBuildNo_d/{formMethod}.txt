@@ -15,7 +15,12 @@ $vp_stringReleaseNo:=OBJECT Get data source(*;"string_releaseNo")
 C_POINTER($vp_stringBuildNo)
 $vp_stringBuildNo:=OBJECT Get data source(*;"string_buildNo")
 
+Case of 
+: (Nil($vp_stringYear))
+: (Nil($vp_stringReleaseNo))
+: (Nil($vp_stringBuildNo))
+Else 
 BuildNo_SetBuildNo_LogComp ($vp_stringYear->;$vp_stringReleaseNo->;$vp_stringBuildNo->)
-
+End case 
 
 End case 
