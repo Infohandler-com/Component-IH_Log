@@ -6,7 +6,6 @@ Log_SetMaxLinesToCache (100)
 
 Log_INFO ("Test")
 
-
 Log_OpenDisplayWindow 
 Log_INFO ("Test")
 Log_SetUserNameForProcess ("dbeaubien")
