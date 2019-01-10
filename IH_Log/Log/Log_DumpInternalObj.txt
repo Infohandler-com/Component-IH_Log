@@ -1,0 +1,43 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Log_DumpInternalObj ()
+  //
+  // DESCRIPTION
+  //   Dumps to the app log the internal config object.
+  //
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: Dani Beaubien (12/13/2018)
+  // ----------------------------------------------------
+
+If (Process number(Worker_GetProcessName )=Current process)
+
+C_OBJECT(WP_FileObj)
+If (OB Is defined(WP_FileObj))
+Log_INFO ("WP_FileObj = "+JSON Stringify(WP_FileObj;*))
+Else 
+Log_INFO ("OBJECT WP_FileObj is not defined")
+End if 
+
+If (WP_INC_DateTimeStamp)
+Log_INFO ("WP_INC_DateTimeStamp = true")
+Else 
+Log_INFO ("WP_INC_DateTimeStamp = false")
+End if 
+
+If (WP_INC_ProcessNo)
+Log_INFO ("WP_INC_ProcessNo = true")
+Else 
+Log_INFO ("WP_INC_ProcessNo = false")
+End if 
+
+If (WP_LOGAPP_EnableDebugMode)
+Log_INFO ("WP_LOGAPP_EnableDebugMode = true")
+Else 
+Log_INFO ("WP_LOGAPP_EnableDebugMode = false")
+End if 
+
+Log_INFO ("WP_Cache_maxNumLines = "+String(WP_Cache_maxNumLines))
+
+Else 
+CALL WORKER(Worker_GetProcessName ;Current method name)
+End if 
