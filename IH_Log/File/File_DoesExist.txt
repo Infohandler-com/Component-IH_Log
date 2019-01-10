@@ -19,7 +19,6 @@ $File_vb_doesExist:=False
 $File_vt_fullPath:=$1
 
 If ($File_vt_fullPath#"")
-  // make sure that the directory exists that this file is supposed to be in
 Folder_VerifyExistance (Folder_ParentName ($File_vt_fullPath))
 
 If (Test path name($File_vt_fullPath)=Is a document)

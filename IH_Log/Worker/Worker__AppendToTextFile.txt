@@ -22,7 +22,7 @@ $wasDone:=False
   // Create the file if it doesn't exist
 C_TIME($fileRef)
 If (Not(File_DoesExist ($vt_filePath)))
-Folder_DoesExist (File_GetFolderName ($vt_filePath))
+CREATE FOLDER(File_GetFolderName ($vt_filePath);*)
 $fileRef:=Create document($vt_filePath)
 Else 
 $fileRef:=Append document($vt_filePath)

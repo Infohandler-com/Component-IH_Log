@@ -26,18 +26,15 @@ If ($vt_docPath=("@"+Folder separator))
 $vt_docPath:=Substring($vt_docPath;1;Length($vt_docPath)-Length(Folder separator))
 End if 
 
-Case of 
-: ($vt_docPath="")
-$vt_folderPath:=""
-
-Else 
-ARRAY TEXT($at_segments;0)
-Array_ConvertFromTextDelimited (->$at_segments;$vt_docPath;Folder separator)
-If (Size of array($at_segments)=1)
-$vt_folderPath:=""  // $at_segments{1}
-Else 
-$vt_folderPath:=Substring($vt_docPath;1;Length($vt_docPath)-Length($at_segments{Size of array($at_segments)}))
+C_BOOLEAN($hitFolderSeparator)
+C_LONGINT($i)
+For ($i;Length($vt_docPath);1;-1)
+If ($vt_docPath[[$i]]=Folder separator)
+$hitFolderSeparator:=True
 End if 
-End case 
+If ($hitFolderSeparator)
+$vt_folderPath:=$vt_docPath[[$i]]+$vt_folderPath
+End if 
+End for 
 
 $0:=$vt_folderPath
