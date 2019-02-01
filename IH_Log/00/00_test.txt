@@ -1,6 +1,4 @@
 ﻿  //%attributes = {"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-ARRAY TEXT($test;0)
-Array_ConvertFromTextDelimited (->$test;"a;b;c;d";";")
 
 Log_SetMaxLinesToCache (100)
 

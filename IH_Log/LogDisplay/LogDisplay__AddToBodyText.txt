@@ -18,9 +18,16 @@ ASSERT(Count parameters=3)
 $vt_logName:=$2
 WP_Cache_count:=$3
 
+C_TEXT($currentChoice)
+$currentChoice:=at_LogNameTabControl{at_LogNameTabControl}
+
 If (Find in array(at_LogNameTabControl;$1)<0)
 APPEND TO ARRAY(at_LogNameTabControl;$1)
 APPEND TO ARRAY(at_LogNameContent;"")
+
+SORT ARRAY(at_LogNameTabControl;at_LogNameContent;>)
+at_LogNameTabControl:=Find in array(at_LogNameTabControl;$currentChoice)
+
 LogDisplay__RefreshLogCountStr 
 End if 
 
