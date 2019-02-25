@@ -11,4 +11,4 @@
   // ----------------------------------------------------
 
 DELAY PROCESS(Current process;10)  // Slight delay
-CALL PROCESS(Current process)  // Force an "On Outside Call" form event
+POST OUTSIDE CALL(Current process)  // Force an "On Outside Call" form event

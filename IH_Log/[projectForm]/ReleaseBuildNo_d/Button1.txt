@@ -4,18 +4,18 @@ $vo_buildNoObj:=BuildNo_GetBuildNo_LogComp
 
 C_POINTER($vp_stringYear)
 $vp_stringYear:=OBJECT Get data source(*;"string_year")
-If (Not(Nil($vp_stringYear)))
+If (Not(Is nil pointer($vp_stringYear)))
 $vp_stringYear->:=OB Get($vo_buildNoObj;"releaseYear";Is text)
 End if 
 
 C_POINTER($vp_stringReleaseNo)
 $vp_stringReleaseNo:=OBJECT Get data source(*;"string_releaseNo")
-If (Not(Nil($vp_stringReleaseNo)))
+If (Not(Is nil pointer($vp_stringReleaseNo)))
 $vp_stringReleaseNo->:=OB Get($vo_buildNoObj;"releaseNo";Is text)
 End if 
 
 C_POINTER($vp_stringBuildNo)
 $vp_stringBuildNo:=OBJECT Get data source(*;"string_buildNo")
-If (Not(Nil($vp_stringBuildNo)))
+If (Not(Is nil pointer($vp_stringBuildNo)))
 $vp_stringBuildNo->:=OB Get($vo_buildNoObj;"buildNo";Is text)
 End if 

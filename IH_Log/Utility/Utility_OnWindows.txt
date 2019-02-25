@@ -26,7 +26,7 @@ $l_platform:=0
 $l_system:=0
 $l_machine:=0
 
-PLATFORM PROPERTIES($l_platform;$l_system;$l_machine)
+_O_PLATFORM PROPERTIES($l_platform;$l_system;$l_machine)
 $b_onWindows:=($l_platform=Windows)
 
 _SYS_OnWindows:=$b_onWindows

@@ -2,6 +2,6 @@
 C_POINTER($vp_stringBuildNo)
 $vp_stringBuildNo:=OBJECT Get data source(*;"string_buildNo")
 
-If (Not(Nil($vp_stringBuildNo)))
+If (Not(Is nil pointer($vp_stringBuildNo)))
 $vp_stringBuildNo->:=Date2String (Current date;"yyyymmdd")
 End if 

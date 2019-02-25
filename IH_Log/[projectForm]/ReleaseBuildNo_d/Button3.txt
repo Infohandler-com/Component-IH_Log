@@ -2,7 +2,7 @@
 C_POINTER($vp_stringReleaseNo)
 $vp_stringReleaseNo:=OBJECT Get data source(*;"string_releaseNo")
 
-If (Not(Nil($vp_stringReleaseNo)))
+If (Not(Is nil pointer($vp_stringReleaseNo)))
 If ($vp_stringReleaseNo->="r1")
 BEEP
 Else 

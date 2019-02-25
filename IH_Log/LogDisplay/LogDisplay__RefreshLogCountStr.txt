@@ -14,7 +14,7 @@ C_POINTER($vp_logCountStr)
 $vp_logCountStr:=OBJECT Get data source(*;"numLogsStr2")
 
 Case of 
-: (Nil($vp_logCountStr))
+: (Is nil pointer($vp_logCountStr))
   // DO NOTHING
 
 : (Size of array(at_LogNameTabControl)=0)
