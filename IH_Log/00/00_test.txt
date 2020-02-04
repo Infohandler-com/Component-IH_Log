@@ -1,20 +1,17 @@
 ﻿  //%attributes = {"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-
-Log_SetMaxLinesToCache (100)
-
-Log_INFO ("Test")
-
 Log_OpenDisplayWindow 
-Log_INFO ("Test")
-Log_SetUserNameForProcess ("dbeaubien")
-Log_SetMaxLinesToCache (1)
-Log_INFO ("Test")
-Log_INFO ("Test")
-Log_SetUserNameForProcess ("Dani")
-Log_SetMaxLinesToCache (2)
-Log_INFO ("Test")
-Log_INFO ("Test")
-Log_SetMaxLinesToCache (1000)
+
+C_OBJECT($namedObj)
+$namedObj:=LogConfig__GetNamedLog ("AppLog")
+$namedObj:=LogConfig__GetNamedLog ("Test1")
+
+LogConfig_SetMaxLinesToCache (0)
+
+Log_INFO ("Test 1")
+Log_INFO ("Test 2")
+Log_ERR_CRITICAL ("Test 3")
+
+Log_DumpInternalObj 
 
   //Log_FlushCache 
   //Log_ShowLogOnDisk 
@@ -30,12 +27,12 @@ If ($vt_rootFolder=("@.4dbase"+Folder separator))
 $vt_rootFolder:=Folder_ParentName ($vt_rootFolder)
 End if 
 $vt_rootFolder:=$vt_rootFolder+"IH_Log logs"+Folder separator
-LogNamed_SetDefaultFolderToSave ($vt_rootFolder;"yyyy-mm-dd"+Folder separator)
+LogConfig_SetDefaultFolder ($vt_rootFolder;"yyyy-mm-dd"+Folder separator)
 
-LogNamed_SetLogFileName ("test1";"yyyy-mm-dd Test1 Log.txt")
-  //LogNamed_SetFolderToSave ("test1";$vt_rootFolder;"yyyy-mm"+Folder separator)
-LogNamed_SetFolderToSave ("test2";$vt_rootFolder;"yyyy-mm (test2)"+Folder separator)
-LogNamed_SetLogFileName ("test2";"yyyy-mm-dd Test2 Log.txt")
+LogConfig_SetNamedLogFileName ("test1";"yyyy-mm-dd Test1 Log.txt")
+  //LogConfig_SetNamedLogFolder ("test1";$vt_rootFolder;"yyyy-mm"+Folder separator)
+LogConfig_SetNamedLogFolder ("test2";$vt_rootFolder;"yyyy-mm (test2)"+Folder separator)
+LogConfig_SetNamedLogFileName ("test2";"yyyy-mm-dd Test2 Log.txt")
 LogNamed_AppendToFile ("test1";"Some Message for test #1")
 LogNamed_AppendToFile ("test2";"Some Message for test #2")
 
@@ -54,11 +51,11 @@ LogNamed_AppendToFile ("test2";"Some Message #3 for test #2; no Proc#";"noProc#"
 
 C_LONGINT($vs)
 $vs:=Milliseconds
-Log_SetUseDateTimeStamp (True)
-Log_SetUseProcessNumber (True)
-Log_SetFolderToSave (Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator;"yyyy-mm"+Folder separator)
-Log_SetLogFileName ("yyyy-mm-dd EEM Log.txt")
-Log_SetCriticalLogFileName ("EEM Log - ERRORS.txt")
+LogConfig_SetUseDateTimeStamp (True)
+LogConfig_SetUseProcessNumber (True)
+LogConfig_SetAppLogFolder (Folder_ParentName (Folder_ParentName (Structure file))+"IH_Log Tests"+Folder separator;"yyyy-mm"+Folder separator)
+LogConfig_SetAppLogFileName ("yyyy-mm-dd EEM Log.txt")
+LogConfig_SetCriticalLogName ("EEM Log - ERRORS.txt")
 
   //Log_INFO ("some test text1";"component1")
   //Log_WARN ("some test text2")
@@ -71,13 +68,13 @@ Log_OpenDisplayWindow
 Log_DEV ("test")
 
 Log_DEBUG ("Line 1")
-Log_SetDebugMode (True)
+LogConfig_SetDebugMode (True)
 Log_DEBUG ("Line 2")
-Log_SetDebugMode (False)
+LogConfig_SetDebugMode (False)
 Log_DEBUG ("Line 3")
 
 Log_ERR ("-----------------------------")
-Log_SetLoggingLevel ("INFO")
+LogConfig_SetLoggingLevel ("INFO")
 Log_INFO ("some test text4")
 Log_INFO_FORCED ("some test text4")
 Log_WARN ("some test text4")
@@ -91,7 +88,7 @@ Log_WARN ("some test text4")
   //Log_ERR ("some error test text6")
   //Log_ERR_CRITICAL ("some critical error test text6")
 
-  //  //Log_SetLoggingLevel ("INFO")
+  //  //LogConfig_SetLoggingLevel ("INFO")
   //Log_INFO ("some test text6")
 
   //Log_ShutdownWorker 
