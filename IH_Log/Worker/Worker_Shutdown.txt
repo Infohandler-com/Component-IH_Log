@@ -8,13 +8,16 @@
   // HISTORY
   //   Created by: DB (04/28/2017)
   //   Mod: DB (05/21/2017) - Added cache flush
+  //   Mod by: Dani Beaubien (02/03/2020) - Updated to use log config object
   // ----------------------------------------------------
 
 If (isLogWorkerProcess )
 
+C_OBJECT($configObj)
+$configObj:=LogConfig__GetConfigObj 
 
-If (WP_LOGAPP_WinRef#0)
-CALL FORM(WP_LOGAPP_WinRef;"LogDisplay__ForceCloseWindow")
+If ($configObj.loggingWindowRef#0)
+CALL FORM($configObj.loggingWindowRef;"LogDisplay__ForceCloseWindow")
 End if 
 
 Worker_FlushCache 

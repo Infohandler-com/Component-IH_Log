@@ -1,62 +1,61 @@
 ﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // Worker__GetLogFilePathByName (logName; logDate{; criticalErrFile}) : filePath
+  // Worker__GetLogFilePathByName (logName; logDate{; criticalErrFile}) : logFilePath
   // Worker__GetLogFilePathByName (text; date{; text}) : text
   // 
   // DESCRIPTION
   //   Returns the path to the named log based on the
   //   the passed date.
   //
-C_TEXT($1;$vt_logName)
+C_TEXT($1;$logName)
 C_DATE($2;$vd_date)
 C_TEXT($3;$vt_criticalErrFileName)  // OPTIONAL
-C_TEXT($0;$vt_filePath)
+C_TEXT($0;$logFilePath)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (05/03/2017)
+  //   Mod by: Dani Beaubien (02/04/2020) - Updated to use log config object
   // ----------------------------------------------------
 
-ASSERT(Count parameters>=2)
-ASSERT(Count parameters<=3)
-$vt_logName:=$1
+$logFilePath:=""
+If (Asserted((Count parameters=2) | (Count parameters=3)))
+$logName:=$1
 $vd_date:=$2
 If (Count parameters=3)
 $vt_criticalErrFileName:=$3
 End if 
 
-C_OBJECT(WP_FileObj;$appLogDetails)
-If (OB Is defined(WP_FileObj;$vt_logName))
-$appLogDetails:=OB Get(WP_FileObj;$vt_logName;Is object)
+C_OBJECT($configObj)
+C_TEXT($defaultFolderPath;$defaultDynamicFolderLabel)
+$configObj:=LogConfig__GetConfigObj 
+$defaultFolderPath:=$configObj.namedLogs.default_folderPath
+$defaultDynamicFolderLabel:=$configObj.namedLogs.default_dynamicFolderLabel
 
-$vt_filePath:=OB Get($appLogDetails;"rootFolderPath")
-If ($vt_filePath="")
-$vt_filePath:=OB Get(WP_FileObj;"defaultFolderPath")
-If (OB Get(WP_FileObj;"defaultDynamicFolderPath")#"")
-$vt_filePath:=$vt_filePath+Date2String ($vd_date;OB Get(WP_FileObj;"defaultDynamicFolderPath"))
-End if 
-End if 
+C_OBJECT($namedLogObj)
+$namedLogObj:=LogConfig__GetNamedLog ($logName)
+$logFilePath:=$namedLogObj.customFolderPath
 
-If (OB Get($appLogDetails;"dynamicFolderPath")#"")
-$vt_filePath:=$vt_filePath+Date2String ($vd_date;OB Get($appLogDetails;"dynamicFolderPath"))
+If ($logFilePath="")  // if blank, then use the default
+$logFilePath:=$defaultFolderPath
 End if 
 
+  // Add the dynamic portion
+Case of 
+: ($namedLogObj.customDynamicFolderLabel#"")
+$logFilePath:=$logFilePath+Date2String ($vd_date;$namedLogObj.customDynamicFolderLabel)
+
+: ($defaultDynamicFolderLabel#"")
+$logFilePath:=$logFilePath+Date2String ($vd_date;$defaultDynamicFolderLabel)
+
+Else 
+  // do nothing
+End case 
+
+  // Add the file name for the log
 If ($vt_criticalErrFileName="")
-$vt_filePath:=$vt_filePath+OB Get($appLogDetails;"fileName")
+$logFilePath:=$logFilePath+$namedLogObj.fileName
 Else 
-$vt_filePath:=$vt_filePath+$vt_criticalErrFileName
+$logFilePath:=$logFilePath+$vt_criticalErrFileName
 End if 
 
-Else 
-$vt_filePath:=OB Get(WP_FileObj;"defaultFolderPath")
-
-If (OB Get(WP_FileObj;"defaultDynamicFolderPath")#"")
-$vt_filePath:=$vt_filePath+Date2String ($vd_date;OB Get(WP_FileObj;"defaultDynamicFolderPath"))
 End if 
-
-If ($vt_criticalErrFileName="")
-$vt_filePath:=$vt_filePath+$vt_logName+" Log.txt"
-Else 
-$vt_filePath:=$vt_filePath+$vt_criticalErrFileName
-End if 
-End if 
-
-$0:=$vt_filePath
+$0:=$logFilePath

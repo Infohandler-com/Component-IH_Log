@@ -1,0 +1,23 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // Defaults_GetLogFolder () : defaultLogFolder
+  // Defaults_GetLogFolder () : text
+  // 
+  // DESCRIPTION
+  //   Returns the default folder that the logs will be placed in.
+  //   The default is 4D's "Log" folder.
+  //
+C_TEXT($0;$defaultLogFolder)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/27/2017)
+  //   Mod by: Dani Beaubien (02/03/2020) - Renamed method
+  // ----------------------------------------------------
+
+If (Application type#4D Remote mode)
+$defaultLogFolder:=File_GetFolderName (Structure file(*))
+Else 
+$defaultLogFolder:=File_GetFolderName (Application file)
+End if 
+$defaultLogFolder:=$defaultLogFolder+"Logs"+Folder separator
+
+$0:=$defaultLogFolder

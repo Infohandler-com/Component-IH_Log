@@ -30,7 +30,7 @@ End if
 
 
 : (Form event=On Unload)
-Log__SetAppLog_WinRef (0)  // clear the window
+LogConfig__SetAppLog_WinRef (0)  // clear the window
 
 
 : (Form event=On Timer)

@@ -1,17 +1,28 @@
 ﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
-  // Log_SetDebugMode (enableDebugMode) 
-  // Log_SetDebugMode (boolean) 
+  // LogConfig_SetDebugMode (enableDebugMode) 
+  // LogConfig_SetDebugMode (boolean) 
   // 
   // DESCRIPTION
   //   When debug mode is turned on then any "DEBUG" log
   //   message will be outputed to the main application log file.
   //
-C_BOOLEAN($1)
+C_BOOLEAN($1;$enableDebugMode)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (05/01/2017)
+  //   Mod by: Dani Beaubien (02/03/2020) - Updated to use log config object
   // ----------------------------------------------------
 
 If (Asserted(Count parameters=1))
-CALL WORKER(Worker_GetProcessName ;"Worker_SetDebugMode";$1)
+$enableDebugMode:=$1
+
+C_OBJECT($configObj)
+$configObj:=LogConfig__GetConfigObj 
+
+If ($configObj.enableDebugMode#$enableDebugMode)
+Use ($configObj)
+$configObj.enableDebugMode:=$enableDebugMode
+End use 
+End if 
+
 End if 

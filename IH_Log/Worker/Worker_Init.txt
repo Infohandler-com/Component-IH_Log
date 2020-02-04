@@ -8,8 +8,7 @@
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/26/2017)
-  //   Mod: DB (05/01/2017) - Identify the windowRef of log display if already open
-  //   Mod: DB (06/09/2017) - Added WP_Cache_maxNumLines
+  //   Mod by: Dani Beaubien (02/03/2020) - Updated to use log config object
   // ----------------------------------------------------
 
 If (isLogWorkerProcess )
@@ -18,35 +17,8 @@ If (Not(WP_LOG_isInitd))
 WP_LOG_isInitd:=True
 
 C_LONGINT(WP_Cache_count)
-C_LONGINT(WP_Cache_maxNumLines)
-WP_Cache_maxNumLines:=1000  // DEFAULT
 
 ARRAY TEXT(WP_Cache_filePaths;0)
 ARRAY TEXT(WP_Cache_logText;0)
-
-C_BOOLEAN(WP_LOGAPP_EnableDebugMode)
-WP_LOGAPP_EnableDebugMode:=False
-
-C_OBJECT(WP_FileObj;$appLogDetails)
-OB SET($appLogDetails;"rootFolderPath";"")  // if empty, goes to default
-OB SET($appLogDetails;"dynamicFolderPath";"")
-OB SET($appLogDetails;"fileName";"AppLog Log.txt")
-OB SET(WP_FileObj;"AppLog";$appLogDetails)
-OB SET(WP_FileObj;"defaultFolderPath";Worker_GetDefaultLogFolder )
-OB SET(WP_FileObj;"defaultDynamicFolderPath";"")
-
-C_TEXT(WP_LOGAPP_CriticalLogFileName)
-WP_LOGAPP_CriticalLogFileName:="AppLog Log - Critical Errors.txt"
-
-C_LONGINT(WP_LOGAPP_LoggingLevel)
-WP_LOGAPP_LoggingLevel:=0  // Capture everything
-
-C_BOOLEAN(WP_INC_DateTimeStamp)
-C_BOOLEAN(WP_INC_ProcessNo)
-WP_INC_DateTimeStamp:=True
-WP_INC_ProcessNo:=True
-
-C_LONGINT(WP_LOGAPP_WinRef)
-WP_LOGAPP_WinRef:=0
 End if 
 End if 

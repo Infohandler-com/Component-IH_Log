@@ -7,36 +7,14 @@
   // ----------------------------------------------------
   // HISTORY
   //   Created by: Dani Beaubien (12/13/2018)
+  //   Mod by: Dani Beaubien (02/03/2020) - Updated to use log config object
   // ----------------------------------------------------
 
 If (Process number(Worker_GetProcessName )=Current process)
 
-C_OBJECT(WP_FileObj)
-If (OB Is defined(WP_FileObj))
-Log_INFO ("WP_FileObj = "+JSON Stringify(WP_FileObj;*))
-Else 
-Log_INFO ("OBJECT WP_FileObj is not defined")
-End if 
-
-If (WP_INC_DateTimeStamp)
-Log_INFO ("WP_INC_DateTimeStamp = true")
-Else 
-Log_INFO ("WP_INC_DateTimeStamp = false")
-End if 
-
-If (WP_INC_ProcessNo)
-Log_INFO ("WP_INC_ProcessNo = true")
-Else 
-Log_INFO ("WP_INC_ProcessNo = false")
-End if 
-
-If (WP_LOGAPP_EnableDebugMode)
-Log_INFO ("WP_LOGAPP_EnableDebugMode = true")
-Else 
-Log_INFO ("WP_LOGAPP_EnableDebugMode = false")
-End if 
-
-Log_INFO ("WP_Cache_maxNumLines = "+String(WP_Cache_maxNumLines))
+C_OBJECT($configObj)
+$configObj:=LogConfig__GetConfigObj 
+Log_INFO ("Log Configuration Object = "+JSON Stringify($configObj;*))
 
 Else 
 CALL WORKER(Worker_GetProcessName ;Current method name)

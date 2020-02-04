@@ -1,0 +1,26 @@
+﻿  //%attributes = {"invisible":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // LogConfig__SetAppLog_WinRef (winRef)
+  // LogConfig__SetAppLog_WinRef (longint)
+  // 
+  // DESCRIPTION
+  //   Pushes to the worker the winRef for the main appLog dialog.
+  //
+C_LONGINT($1;$logWindowRef)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/29/2017)
+  //   Mod by: Dani Beaubien (02/03/2020) - Updated to use log config object
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters=1))
+$logWindowRef:=$1
+
+C_OBJECT($configObj)
+$configObj:=LogConfig__GetConfigObj 
+
+If ($configObj.loggingWindowRef#$logWindowRef)
+Use ($configObj)
+$configObj.loggingWindowRef:=$logWindowRef
+End use 
+End if 
+End if 

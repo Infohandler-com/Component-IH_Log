@@ -9,6 +9,7 @@ C_TEXT($1;$vt_logName)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/29/2017)
+  //   Mod by: Dani Beaubien (02/03/2020) - Updated to use log config object
   // ----------------------------------------------------
 
 ASSERT(Count parameters=1)
@@ -17,4 +18,9 @@ $vt_logName:=$1
 Worker_Init 
 Worker_FlushCache   // force the disk write
 
-CALL FORM(WP_LOGAPP_WinRef;"File_ShowFileOnDisk";Worker__GetLogFilePathByName ($vt_logName;Current date))
+C_OBJECT($configObj)
+$configObj:=LogConfig__GetConfigObj 
+
+If ($configObj.loggingWindowRef#0)
+CALL FORM($configObj.loggingWindowRef;"File_ShowFileOnDisk";Worker__GetLogFilePathByName ($vt_logName;Current date))
+End if 

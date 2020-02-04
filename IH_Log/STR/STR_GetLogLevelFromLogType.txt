@@ -7,39 +7,39 @@
   //   -1 means undefined type.
   //   Larger #s are higher levels.
   //
-C_TEXT($1;$vt_logType)
-C_LONGINT($2;$vl_logLevel)
+C_TEXT($1;$logType)
+C_LONGINT($2;$logLevel)
   // ----------------------------------------------------
   // HISTORY
   //   Created by: DB (04/26/2017)
   // ----------------------------------------------------
 
-$vl_logLevel:=0
+$logLevel:=0
 If (Asserted(Count parameters=1))
-$vt_logType:=$1
+$logType:=$1
 
 Case of 
-: ($vt_logType="")
-$vl_logLevel:=1000
+: ($logType="")
+$logLevel:=1000
 
-: ($vt_logType="INFO")
-$vl_logLevel:=1
+: ($logType="INFO")
+$logLevel:=1
 
-: ($vt_logType="WARN")
-$vl_logLevel:=2
+: ($logType="WARN")
+$logLevel:=2
 
-: ($vt_logType="ERR")
-$vl_logLevel:=3
+: ($logType="ERR")
+$logLevel:=3
 
-: ($vt_logType="FORCED") | ($vt_logType="DEBUG") | ($vt_logType="DEV")
-$vl_logLevel:=99
+: ($logType="FORCED") | ($logType="DEBUG") | ($logType="DEV")
+$logLevel:=99
 
-: ($vt_logType="CRITICALERR")
-$vl_logLevel:=100
+: ($logType="CRITICALERR")
+$logLevel:=100
 
 Else 
-$vl_logLevel:=-1
+$logLevel:=-1
 End case 
 
 End if 
-$0:=$vl_logLevel
+$0:=$logLevel

@@ -1,0 +1,44 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // LogConfig_SetNamedLogFolder (logName; folderRootPath; {dynamicFolderPath})
+  // LogConfig_SetNamedLogFolder (text; text{; text})
+  // 
+  // DESCRIPTION
+  //   Sets the folder that the logs files are saved to.
+  //   Passing an empty string will reset it back to default.
+  //
+  //   Templated names are supported. The dynamicFolderPath is 
+  //   passed through Date2String on output.
+  //
+C_TEXT($1;$logName)
+C_TEXT($2;$folderRootPath)
+C_TEXT($3;$dynamicFolderPath)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: DB (04/27/2017)
+  //   Mod by: Dani Beaubien (02/04/2020) - Updated to use log config object
+  // ----------------------------------------------------
+
+If (Asserted(Count parameters>=2)) & (Asserted(Count parameters<=3))
+If (Asserted($1#"AppLog"))
+$logName:=$1
+$folderRootPath:=$2
+If (Count parameters=3)
+$dynamicFolderPath:=$3
+End if 
+
+If ($folderRootPath#("@"+Folder separator))
+ASSERT($folderRootPath=("@"+Folder separator);"Expecting a path that ends with the folder separator char. ADDED ONE.")
+$folderRootPath:=$folderRootPath+Folder separator
+End if 
+
+If ($dynamicFolderPath#("@"+Folder separator)) & ($dynamicFolderPath#"")
+ASSERT($dynamicFolderPath=("@"+Folder separator);"Expecting a path that ends with the folder separator char. ADDED ONE.")
+$dynamicFolderPath:=$dynamicFolderPath+Folder separator
+End if 
+
+C_OBJECT($namedObj)
+$namedObj:=LogConfig__GetNamedLog ($logName)
+
+LogConfig__UpdateNamedLog ($logName;$namedObj.fileName;$folderRootPath;$dynamicFolderPath)
+End if 
+End if 
