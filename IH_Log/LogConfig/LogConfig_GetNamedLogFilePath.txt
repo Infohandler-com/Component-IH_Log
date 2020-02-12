@@ -1,0 +1,24 @@
+﻿  //%attributes = {"invisible":true,"shared":true,"preemptive":"capable","lang":"en"} comment added and reserved by 4D.
+  // LogConfig_GetNamedLogFilePath (logName) : filePath
+  // LogConfig_GetNamedLogFilePath (text) : text
+  //
+  // DESCRIPTION
+  //   Returns the path to the AppLog log file.
+  //
+  //   NOTE: The file will not exist if nothing has
+  //   been written to the log yet.
+  //
+C_TEXT($1;$logName)
+C_TEXT($0;$logPath)
+  // ----------------------------------------------------
+  // HISTORY
+  //   Created by: Dani Beaubien (2020-02-12) - Task 6313
+  // ----------------------------------------------------
+
+$logPath:=""
+If (Asserted(Count parameters=1))
+$logName:=$1
+
+$logPath:=Worker__GetLogFilePathByName ($logName;Current date)
+End if 
+$0:=$logPath

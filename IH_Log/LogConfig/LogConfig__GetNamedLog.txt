@@ -20,7 +20,7 @@ C_OBJECT($configObj)
 $configObj:=LogConfig__GetConfigObj 
 
 C_TEXT($logTag)
-$logTag:="log_"+Generate digest($logName;MD5 digest)
+$logTag:="log_"+Generate digest(Lowercase($logName);MD5 digest)
 
 If ($configObj.namedLogs[$logTag]#Null)
 $namedLogObj:=OB Copy($configObj.namedLogs[$logTag])
