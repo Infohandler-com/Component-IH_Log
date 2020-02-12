@@ -16,6 +16,12 @@ Log_DumpInternalObj
   //Log_FlushCache 
   //Log_ShowLogOnDisk 
 
+Log_INFO ("PATH to App Log file: "+LogConfig_GetAppLogFilePath )
+Log_INFO ("PATH to App Log Critical log file: "+LogConfig_GetCriticalLogFilePth )
+Log_INFO ("PATH to Test log file: "+LogConfig_GetNamedLogFilePath ("Test"))
+Log_INFO ("PATH to Test1 log file: "+LogConfig_GetNamedLogFilePath ("Test1"))
+Log_INFO ("PATH to TEST1 log file: "+LogConfig_GetNamedLogFilePath ("TEST1"))
+
   //ABORT
   //ABORT
 Log_OpenDisplayWindow 
