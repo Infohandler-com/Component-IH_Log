@@ -1,0 +1,20 @@
+.default {
+	font-family: Lucida Grande;
+	font-size: 13px;
+}
+
+.default_-_large {
+	font-family: Lucida Grande;
+	font-size: 16px;
+}
+
+.default_-_small {
+	font-family: Lucida Grande;
+	font-size: 10px;
+}
+
+.mono {
+	font-family: Courier;
+	font-size: 12px;
+}
+

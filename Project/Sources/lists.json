@@ -1,0 +1,14 @@
+﻿{
+	"BuildNo": {
+		"lineHeight": 18,
+		"editable": false,
+		"items": [
+			{
+				"text": "{\"releaseYear\":\"2021\",\"releaseNo\":\"r3\",\"buildNo\":\"20211019\",\"versionShort\":\"2021.r3\",\"versionLong\":\"2021.r3 (build 20211019)\"}",
+				"ref": 1,
+				"editable": true,
+				"collapsed": true
+			}
+		]
+	}
+}

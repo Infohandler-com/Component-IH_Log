@@ -1,0 +1,158 @@
+﻿{
+	"windowMinWidth": 500,
+	"windowMinHeight": 150,
+	"width": 500,
+	"height": 300,
+	"markerHeader": 15,
+	"markerBody": 200,
+	"markerBreak": 220,
+	"markerFooter": 240,
+	"events": [
+		"onLoad",
+		"onOutsideCall",
+		"onActivate",
+		"onUnload",
+		"onTimer"
+	],
+	"method": "method.4dm",
+	"pageFormat": {
+		"paperName": "US Letter",
+		"paperWidth": "792pt",
+		"paperHeight": "612pt"
+	},
+	"pages": [
+		null,
+		{
+			"objects": {
+				"TextVar": {
+					"type": "input",
+					"top": 47,
+					"left": 10,
+					"width": 465,
+					"height": 214,
+					"sizingX": "grow",
+					"sizingY": "grow",
+					"dataSource": "TextVar",
+					"class": "mono",
+					"fill": "#FFFFFF",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"scrollbarVertical": "automatic",
+					"scrollbarHorizontal": "automatic",
+					"dragging": "none",
+					"dropping": "none"
+				},
+				"Button1": {
+					"type": "button",
+					"top": 280,
+					"left": 9,
+					"width": 55,
+					"height": 16,
+					"sizingY": "move",
+					"class": "default_-_small",
+					"focusable": false,
+					"text": "Clear",
+					"iconFrames": 4,
+					"style": "bevel",
+					"method": "ObjectMethods/Button1.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"Button2": {
+					"type": "button",
+					"top": 280,
+					"left": 75,
+					"width": 105,
+					"height": 16,
+					"sizingY": "move",
+					"class": "default_-_small",
+					"focusable": false,
+					"text": "Show On Disk",
+					"iconFrames": 4,
+					"style": "bevel",
+					"method": "ObjectMethods/Button2.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"numItemsInCache": {
+					"type": "input",
+					"top": 281,
+					"left": 190,
+					"width": 170,
+					"height": 14,
+					"sizingX": "grow",
+					"sizingY": "move",
+					"dataSource": "WP_Cache_count",
+					"dataSourceTypeHint": "number",
+					"class": "default_-_small",
+					"textAlign": "left",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"numberFormat": "###,##0; ; ",
+					"dragging": "none",
+					"dropping": "none"
+				},
+				"Popup Dropdown List": {
+					"type": "dropdown",
+					"top": 9,
+					"left": 108,
+					"width": 280,
+					"height": 29,
+					"dataSource": "at_LogNameTabControl",
+					"focusable": false,
+					"method": "ObjectMethods/Popup Dropdown List.4dm",
+					"events": [
+						"onDataChange"
+					]
+				},
+				"Button": {
+					"type": "button",
+					"top": 3,
+					"left": 509,
+					"width": 79,
+					"height": 21,
+					"sizingX": "move",
+					"action": "cancel",
+					"shortcutKey": "w",
+					"shortcutAccel": true,
+					"text": "Cmd-W",
+					"focusable": false,
+					"events": [
+						"onClick"
+					]
+				},
+				"Text": {
+					"type": "text",
+					"top": 15,
+					"left": 8,
+					"width": 96,
+					"height": 17,
+					"textAlign": "right",
+					"text": "Display Log:"
+				},
+				"numLogsStr": {
+					"type": "input",
+					"top": 16,
+					"left": 393,
+					"width": 90,
+					"height": 14,
+					"class": "default_-_small",
+					"fontStyle": "italic",
+					"focusable": false,
+					"fill": "transparent",
+					"borderStyle": "none",
+					"enterable": false,
+					"contextMenu": "none",
+					"dragging": "none",
+					"dropping": "none"
+				}
+			}
+		}
+	]
+}

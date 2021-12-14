@@ -1,0 +1,20 @@
+.default {
+	font-family: Segoe UI;
+	font-size: 12px;
+}
+
+.default_-_large {
+	font-family: Segoe UI;
+	font-size: 14px;
+}
+
+.default_-_small {
+	font-family: Segoe UI;
+	font-size: 10px;
+}
+
+.mono {
+	font-family: Courier;
+	font-size: 10px;
+}
+

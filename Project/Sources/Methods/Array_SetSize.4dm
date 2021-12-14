@@ -1,0 +1,30 @@
+//%attributes = {"invisible":true,"preemptive":"capable"}
+// (PM) Array_SetSize
+// Changes the size of one or multiple arrays
+// $1 = Size
+// $2 etc. = Pointers to arrays
+
+C_LONGINT:C283($1; $size; $param; $currentSize)
+C_POINTER:C301(${2}; $array)
+
+C_TEXT:C284($vt_prevOnErr)
+$vt_prevOnErr:=Method called on error:C704
+
+ON ERR CALL:C155("OnErr_GENERIC_Minimal")
+OnErr_ClearError
+
+$size:=$1
+For ($param; 2; Count parameters:C259)
+	
+	$array:=${$param}
+	$currentSize:=Size of array:C274($array->)
+	Case of 
+		: ($currentSize<$size)
+			INSERT IN ARRAY:C227($array->; $currentSize+1; $size-$currentSize)
+		: ($currentSize>$size)
+			DELETE FROM ARRAY:C228($array->; $size+1; $currentSize-$size)
+	End case 
+	
+End for 
+
+ON ERR CALL:C155($vt_prevOnErr)
