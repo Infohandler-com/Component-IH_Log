@@ -37,11 +37,12 @@
 					"fill": "#FFFFFF",
 					"borderStyle": "none",
 					"enterable": false,
-					"contextMenu": "none",
+					"contextMenu": "automatic",
 					"scrollbarVertical": "automatic",
 					"scrollbarHorizontal": "automatic",
 					"dragging": "none",
-					"dropping": "none"
+					"dropping": "none",
+					"focusable": false
 				},
 				"Button1": {
 					"type": "button",
@@ -154,5 +155,9 @@
 				}
 			}
 		}
-	]
+	],
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	}
 }

@@ -4,7 +4,7 @@
 		"editable": false,
 		"items": [
 			{
-				"text": "{\"releaseYear\":\"2021\",\"releaseNo\":\"r3\",\"buildNo\":\"20211019\",\"versionShort\":\"2021.r3\",\"versionLong\":\"2021.r3 (build 20211019)\"}",
+				"text": "{\"releaseYear\":\"2022\",\"releaseNo\":\"r1\",\"buildNo\":\"20220110\",\"versionShort\":\"2022.r1\",\"versionLong\":\"2022.r1 (build 20220110)\"}",
 				"ref": 1,
 				"editable": true,
 				"collapsed": true
