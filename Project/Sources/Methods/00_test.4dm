@@ -1,6 +1,12 @@
 //%attributes = {"preemptive":"capable"}
-ALERT:C41(Command name:C538(999))
+//ALERT(Command name(999))
 Log_OpenDisplayWindow
+Log_INFO("Test 1")
+Log_INFO("Test 2")
+Log_INFO("Test 1")
+Log_INFO("Test 2")
+Log_ERR_CRITICAL("Test 3")
+
 
 C_OBJECT:C1216($namedObj)
 $namedObj:=LogConfig__GetNamedLog("AppLog")
