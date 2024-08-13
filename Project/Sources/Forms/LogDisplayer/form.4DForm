@@ -1,4 +1,4 @@
-﻿{
+{
 	"windowMinWidth": 500,
 	"windowMinHeight": 150,
 	"width": 500,
@@ -42,7 +42,9 @@
 					"scrollbarHorizontal": "automatic",
 					"dragging": "none",
 					"dropping": "none",
-					"focusable": false
+					"focusable": true,
+					"fontSize": 14,
+					"showSelection": true
 				},
 				"Button1": {
 					"type": "button",
@@ -82,12 +84,12 @@
 					"type": "input",
 					"top": 281,
 					"left": 190,
-					"width": 170,
+					"width": 290,
 					"height": 14,
 					"sizingX": "grow",
 					"sizingY": "move",
-					"dataSource": "WP_Cache_count",
-					"dataSourceTypeHint": "number",
+					"dataSource": "Choose:C955(WP_Cache_count=0; \"\"; String:C10(WP_Cache_count)+\" unsaved line(s)\")",
+					"dataSourceTypeHint": "text",
 					"class": "default_-_small",
 					"textAlign": "left",
 					"focusable": false,
@@ -95,7 +97,6 @@
 					"borderStyle": "none",
 					"enterable": false,
 					"contextMenu": "none",
-					"numberFormat": "###,##0; ; ",
 					"dragging": "none",
 					"dropping": "none"
 				},
@@ -151,7 +152,8 @@
 					"enterable": false,
 					"contextMenu": "none",
 					"dragging": "none",
-					"dropping": "none"
+					"dropping": "none",
+					"dataSource": "Form:C1466.numLogsStr"
 				}
 			}
 		}
@@ -159,5 +161,13 @@
 	"$4d": {
 		"version": "1",
 		"kind": "form"
+	},
+	"geometryStamp": 12,
+	"editor": {
+		"activeView": "View 1",
+		"defaultView": "View 1",
+		"views": {
+			"View 1": {}
+		}
 	}
 }
