@@ -244,3 +244,6 @@ C_TEXT:C284(LogConfig_GetNamedLogFilePath; $1)
 
 //LogConfig_GetCriticalLogFilePth
 C_TEXT:C284(LogConfig_GetCriticalLogFilePth; $0)
+
+//LogConfig_IsDebugEnabled
+C_BOOLEAN:C305(LogConfig_IsDebugEnabled; $0)
