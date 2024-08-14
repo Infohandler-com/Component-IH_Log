@@ -6,7 +6,7 @@ Log_INFO("Test 2")
 Log_INFO("Test 1")
 Log_INFO("Test 2")
 Log_ERR_CRITICAL("Test 3")
-
+LogConfig_IsDebugEnabled
 
 C_OBJECT:C1216($namedObj)
 $namedObj:=LogConfig__GetNamedLog("AppLog")
