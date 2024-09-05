@@ -1,0 +1,291 @@
+{
+	"_method_": {
+		"LogConfig_SetAppLogFileName": {
+			"Syntax": "**LogConfig_SetAppLogFileName**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_WARN": {
+			"Syntax": "**Log_WARN**( *message* : Text; *component* : Text )",
+			"Params": [
+				[
+					"message",
+					"Text",
+					"->"
+				],
+				[
+					"component",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"LogConfig_SetAppLogFolder": {
+			"Syntax": "**LogConfig_SetAppLogFolder**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"LogConfig_SetNamedLogFileName": {
+			"Syntax": "**LogConfig_SetNamedLogFileName**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_ShowLogOnDisk": {
+			"Syntax": "**Log_ShowLogOnDisk**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"LogConfig_SetMaxLinesToCache": {
+			"Syntax": "**LogConfig_SetMaxLinesToCache**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_DEBUG": {
+			"Syntax": "**Log_DEBUG**( *message* : Text; *component* : Text )",
+			"Params": [
+				[
+					"message",
+					"Text",
+					"->"
+				],
+				[
+					"component",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"LogConfig_IsDebugEnabled": {
+			"Syntax": "**LogConfig_IsDebugEnabled**()->isEnabled : Boolean",
+			"Params": [
+				[
+					"isEnabled",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"LogConfig_SetDefaultFolder": {
+			"Syntax": "**LogConfig_SetDefaultFolder**( *folderRootPath* : Text; *optional_dynamicFolderPath* : Text )",
+			"Params": [
+				[
+					"folderRootPath",
+					"Text",
+					"->"
+				],
+				[
+					"optional_dynamicFolderPath",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"Log_INFO_FORCED": {
+			"Syntax": "**Log_INFO_FORCED**( *message* : Text; *component* : Text )",
+			"Params": [
+				[
+					"message",
+					"Text",
+					"->"
+				],
+				[
+					"component",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"LogNamed_ShowLogOnDisk": {
+			"Syntax": "**LogNamed_ShowLogOnDisk**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"LogConfig_SetNamedLogFolder": {
+			"Syntax": "**LogConfig_SetNamedLogFolder**( *logName* : Text; *folderRootPath* : Text; *optional_dynamicFolderPath* : Text )",
+			"Params": [
+				[
+					"logName",
+					"Text",
+					"->"
+				],
+				[
+					"folderRootPath",
+					"Text",
+					"->"
+				],
+				[
+					"optional_dynamicFolderPath",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"LogNamed_AppendToFile": {
+			"Syntax": "**LogNamed_AppendToFile**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_DEV": {
+			"Syntax": "**Log_DEV**( *message* : Text; *component* : Text )",
+			"Params": [
+				[
+					"message",
+					"Text",
+					"->"
+				],
+				[
+					"component",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"Log_ERR_CRITICAL": {
+			"Syntax": "**Log_ERR_CRITICAL**( *message* : Text; *component* : Text )",
+			"Params": [
+				[
+					"message",
+					"Text",
+					"->"
+				],
+				[
+					"component",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"LogConfig_GetNamedLogFilePath": {
+			"Syntax": "**LogConfig_GetNamedLogFilePath**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"LogConfig_SetDebugMode": {
+			"Syntax": "**LogConfig_SetDebugMode**( *enableDebugMode* : Boolean )",
+			"Params": [
+				[
+					"enableDebugMode",
+					"Boolean",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"Log_isWorkerShutdown": {
+			"Syntax": "**Log_isWorkerShutdown**()->isShutdown : Boolean",
+			"Params": [
+				[
+					"isShutdown",
+					"Boolean",
+					"<-"
+				]
+			],
+			"Summary": ""
+		},
+		"LogConfig_SetUseProcessNumber": {
+			"Syntax": "**LogConfig_SetUseProcessNumber**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"BuildNo_GetBuildNo_LogComp": {
+			"Syntax": "**BuildNo_GetBuildNo_LogComp**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"LogConfig_GetAppLogFilePath": {
+			"Syntax": "**LogConfig_GetAppLogFilePath**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_OpenDisplayWindow": {
+			"Syntax": "**Log_OpenDisplayWindow**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_ShutdownWorker": {
+			"Syntax": "**Log_ShutdownWorker**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_SetUserNameForProcess": {
+			"Syntax": "**Log_SetUserNameForProcess**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_ERR": {
+			"Syntax": "**Log_ERR**( *message* : Text; *component* : Text )",
+			"Params": [
+				[
+					"message",
+					"Text",
+					"->"
+				],
+				[
+					"component",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"LogConfig_SetLoggingLevel": {
+			"Syntax": "**LogConfig_SetLoggingLevel**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_INFO": {
+			"Syntax": "**Log_INFO**( *message* : Text; *component* : Text )",
+			"Params": [
+				[
+					"message",
+					"Text",
+					"->"
+				],
+				[
+					"component",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"LogConfig_SetCriticalLogName": {
+			"Syntax": "**LogConfig_SetCriticalLogName**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_FlushCache": {
+			"Syntax": "**Log_FlushCache**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"LogConfig_SetUseDateTimeStamp": {
+			"Syntax": "**LogConfig_SetUseDateTimeStamp**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"LogNamed_AppendToFile_Quiet": {
+			"Syntax": "**LogNamed_AppendToFile_Quiet**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"LogConfig_GetCriticalLogFilePth": {
+			"Syntax": "**LogConfig_GetCriticalLogFilePth**()",
+			"Params": [],
+			"Summary": ""
+		},
+		"Log_DumpInternalObj": {
+			"Syntax": "**Log_DumpInternalObj**()",
+			"Params": [],
+			"Summary": ""
+		}
+	}
+}
