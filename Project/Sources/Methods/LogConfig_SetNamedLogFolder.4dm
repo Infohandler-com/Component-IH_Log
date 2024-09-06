@@ -1,6 +1,5 @@
 //%attributes = {"invisible":true,"shared":true,"preemptive":"capable"}
 // LogConfig_SetNamedLogFolder (logName; folderRootPath; {dynamicFolderPath})
-// LogConfig_SetNamedLogFolder (text; text{; text})
 // 
 // DESCRIPTION
 //   Sets the folder that the logs files are saved to.
@@ -9,36 +8,23 @@
 //   Templated names are supported. The dynamicFolderPath is 
 //   passed through Date2String on output.
 //
-C_TEXT:C284($1; $logName)
-C_TEXT:C284($2; $folderRootPath)
-C_TEXT:C284($3; $dynamicFolderPath)
+#DECLARE($logName : Text; $folderRootPath : Text; $optional_dynamicFolderPath : Text)
 // ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/27/2017)
-//   Mod by: Dani Beaubien (02/04/2020) - Updated to use log config object
-// ----------------------------------------------------
+ASSERT:C1129((Count parameters:C259>=2) & (Count parameters:C259<=3))
+ASSERT:C1129($logName#"AppLog"; "Wrong function. Use 'LogConfig_SetDefaultFolder' method instead.")
 
-If (Asserted:C1132(Count parameters:C259>=2)) & (Asserted:C1132(Count parameters:C259<=3))
-	If (Asserted:C1132($1#"AppLog"))
-		$logName:=$1
-		$folderRootPath:=$2
-		If (Count parameters:C259=3)
-			$dynamicFolderPath:=$3
-		End if 
-		
-		If ($folderRootPath#("@"+Folder separator:K24:12))
-			ASSERT:C1129($folderRootPath=("@"+Folder separator:K24:12); "Expecting a path that ends with the folder separator char. ADDED ONE.")
-			$folderRootPath:=$folderRootPath+Folder separator:K24:12
-		End if 
-		
-		If ($dynamicFolderPath#("@"+Folder separator:K24:12)) & ($dynamicFolderPath#"")
-			ASSERT:C1129($dynamicFolderPath=("@"+Folder separator:K24:12); "Expecting a path that ends with the folder separator char. ADDED ONE.")
-			$dynamicFolderPath:=$dynamicFolderPath+Folder separator:K24:12
-		End if 
-		
-		C_OBJECT:C1216($namedObj)
-		$namedObj:=LogConfig__GetNamedLog($logName)
-		
-		LogConfig__UpdateNamedLog($logName; $namedObj.fileName; $folderRootPath; $dynamicFolderPath)
-	End if 
+If ($folderRootPath#("@"+Folder separator:K24:12))
+	ASSERT:C1129($folderRootPath=("@"+Folder separator:K24:12); "Expecting a path that ends with the folder separator char. ADDED ONE.")
+	$folderRootPath:=$folderRootPath+Folder separator:K24:12
 End if 
+
+If ($optional_dynamicFolderPath#("@"+Folder separator:K24:12)) & ($optional_dynamicFolderPath#"")
+	ASSERT:C1129($optional_dynamicFolderPath=("@"+Folder separator:K24:12); "Expecting a path that ends with the folder separator char. ADDED ONE.")
+	$optional_dynamicFolderPath:=$optional_dynamicFolderPath+Folder separator:K24:12
+End if 
+
+var $namedObjConfig : Object
+$namedObjConfig:=LogConfig__GetNamedLog($logName)
+
+LogConfig__UpdateNamedLog($logName; $namedObjConfig.fileName\
+; $folderRootPath; $optional_dynamicFolderPath)
