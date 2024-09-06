@@ -11,6 +11,7 @@ If (Not:C34(Is compiled mode:C492)) & (Structure file:C489(*)=Structure file:C48
 	$vt_rootFolder:=$vt_rootFolder+"IH_Log logs"+Folder separator:K24:12
 	LogConfig_SetDefaultFolder($vt_rootFolder; "yyyy-mm-dd"+Folder separator:K24:12)
 	
+	LogConfig_SetNamedLogFolder("custom named test"; $vt_rootFolder; "yyyy-mm"+Folder separator:K24:12)
 	
 	C_LONGINT:C283($Window_lref)
 	$Window_lref:=Open form window:C675("ReleaseBuildNo_d"; Regular window:K27:1; 420; 250)

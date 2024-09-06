@@ -1,8 +1,8 @@
 ﻿{
 	"author": "Dani Beaubien",
 	"copyrights": "Copyright 2024 Infohandler.com",
-	"version": "2024.r2 (build 20240814)",
-	"buildDate": "2024-08-14",
+	"version": "2024.r3 (build 20240905)",
+	"buildDate": "2024-09-05",
 	"url": "http://infohandler.com",
 	"manifestFormatVersion": "1.0",
 	"buildWith4DVersion": "v20.4 final (build 101324)",
@@ -25,6 +25,7 @@
 		"LogConfig_GetAppLogFilePath",
 		"LogConfig_GetCriticalLogFilePth",
 		"LogConfig_GetNamedLogFilePath",
+		"LogConfig_IsDebugEnabled",
 		"LogConfig_SetAppLogFileName",
 		"LogConfig_SetAppLogFolder",
 		"LogConfig_SetCriticalLogName",
