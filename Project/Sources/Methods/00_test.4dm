@@ -4,7 +4,7 @@ Log_OpenDisplayWindow
 Log_INFO("Test 1")
 Log_INFO("Test 2")
 Log_INFO("Test 1")
-Log_INFO("Test 2")
+Log_INFO("Test 2"; "component")
 Log_ERR_CRITICAL("Test 3")
 LogNamed_AppendToFile("custom named test"; "This is a test")
 LogConfig_IsDebugEnabled
