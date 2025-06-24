@@ -27,7 +27,7 @@ If (WP_UserNameForProcess#"") & (Not:C34(STR_IsOneOf("noTimeStamp"; $optional_cm
 	$message:="["+WP_UserNameForProcess+"] "+$message
 End if 
 
-CALL WORKER:C1389(Worker_GetProcessName; "Worker_AppendToFile"\
+CALL WORKER:C1389(Worker_GetProcessName; Formula:C1597(Worker_AppendToFile).source\
 ; $log_name\
 ; Current date:C33; Current time:C178; Current process:C322\
 ; $log_type; $message; $optional_cmd1; $optional_cmd2; $optional_cmd3)

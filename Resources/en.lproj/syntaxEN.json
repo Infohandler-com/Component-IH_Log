@@ -277,6 +277,17 @@
 			"Params": [],
 			"Summary": ""
 		},
+		"LogConfig_SetEndOfLine": {
+			"Syntax": "**LogConfig_SetEndOfLine**( *eol_to_use* : Text )",
+			"Params": [
+				[
+					"eol_to_use",
+					"Text",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
 		"LogConfig_GetCriticalLogFilePth": {
 			"Syntax": "**LogConfig_GetCriticalLogFilePth**()",
 			"Params": [],

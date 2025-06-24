@@ -247,3 +247,6 @@ C_TEXT:C284(LogConfig_GetCriticalLogFilePth; $0)
 
 //LogConfig_IsDebugEnabled
 C_BOOLEAN:C305(LogConfig_IsDebugEnabled; $0)
+
+//LogConfig_SetEndOfLine
+C_TEXT:C284(LogConfig_SetEndOfLine; $1)
