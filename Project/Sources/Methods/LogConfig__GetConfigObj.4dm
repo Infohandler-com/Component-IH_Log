@@ -37,6 +37,7 @@ Case of
 				_log_Config.logFolder_root:=Defaults_GetLogFolder  // default for all logs
 			End if 
 			_log_Config.namedLogs:=$logDetailsObj
+			_log_Config.eol:=Char:C90(Carriage return:K15:38)  // support custom end-of-line characters
 		End use 
 		
 		Use (Storage:C1525)
