@@ -5,20 +5,19 @@
 //   Writes any cached log text to disk
 //
 // ----------------------------------------------------
-// HISTORY
-//   Created by: DB (05/21/2017)
-// ----------------------------------------------------
 
 Worker_Init
 
-If (WP_Cache_count>0)
-	C_LONGINT:C283($i)
-	For ($i; 1; Size of array:C274(WP_Cache_filePaths))
-		Worker__AppendToTextFile(WP_Cache_filePaths{$i}; WP_Cache_logText{$i})
-	End for 
-	
-	// Reset the cache
-	DELETE FROM ARRAY:C228(WP_Cache_filePaths; 1; Size of array:C274(WP_Cache_filePaths))
-	DELETE FROM ARRAY:C228(WP_Cache_logText; 1; Size of array:C274(WP_Cache_logText))
-	WP_Cache_count:=0
+If (WP_Cache_count=0)
+	return 
 End if 
+
+var $i : Integer
+For ($i; Size of array:C274(WP_Cache_filePaths); 1; -1)
+	If (Worker__AppendToTextFile(WP_Cache_filePaths{$i}; WP_Cache_logText{$i}))
+		DELETE FROM ARRAY:C228(WP_Cache_filePaths; $i; 1)
+		DELETE FROM ARRAY:C228(WP_Cache_logText; $i; 1)
+	End if 
+End for 
+
+WP_Cache_count:=Size of array:C274(WP_Cache_filePaths)
