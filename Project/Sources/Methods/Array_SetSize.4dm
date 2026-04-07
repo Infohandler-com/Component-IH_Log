@@ -4,16 +4,16 @@
 // $1 = Size
 // $2 etc. = Pointers to arrays
 
-C_LONGINT:C283($1; $size; $param; $currentSize)
-C_POINTER:C301(${2}; $array)
+#DECLARE($size : Integer)
+var ${2}; $array : Pointer  // TODO: Convert to variadic declaration in 21 LTS
+var $param; $currentSize : Integer
 
-C_TEXT:C284($vt_prevOnErr)
+var $vt_prevOnErr : Text
 $vt_prevOnErr:=Method called on error:C704
 
 ON ERR CALL:C155("OnErr_GENERIC_Minimal")
 OnErr_ClearError
 
-$size:=$1
 For ($param; 2; Count parameters:C259)
 	
 	$array:=${$param}

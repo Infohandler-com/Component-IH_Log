@@ -9,12 +9,7 @@
 // Example:
 //  CALL WORKER(1;"LogDisplay__BringToFront";Process number("Log_AppLog"))
 //
-C_LONGINT:C283($1)  // process Nubmer
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (05/12/2017)
-// ----------------------------------------------------
-
+#DECLARE($process_number : Integer)
 ASSERT:C1129(Count parameters:C259=1)
 
-BRING TO FRONT:C326($1)
+BRING TO FRONT:C326($process_number)

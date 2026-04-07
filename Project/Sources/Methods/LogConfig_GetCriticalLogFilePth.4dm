@@ -8,13 +8,9 @@
 //   NOTE: The file will not exist if nothing has
 //   been written to the log yet.
 //
-C_TEXT:C284($0)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: Dani Beaubien (2020-02-12) - Task 6313
-// ----------------------------------------------------
+#DECLARE() : Text
 
-C_OBJECT:C1216($configObj)
+var $configObj : Object
 $configObj:=LogConfig__GetConfigObj
 
-$0:=Worker__GetLogFilePathByName("AppLog"; Current date:C33; $configObj.filename_criticalErrorLog)
+return Worker__GetLogFilePathByName("AppLog"; Current date:C33; $configObj.filename_criticalErrorLog)

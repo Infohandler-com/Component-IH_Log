@@ -6,20 +6,9 @@
 //   Removes any and all elements in the array
 //
 // PARAMETERS:
-C_POINTER:C301($1; $arrayPtr)
-// RETURNS:
-//   none
-// ----------------------------------------------------
-// CALLED BY
-//   
-// ----------------------------------------------------
-// HISTORY
-//    Created by: DB (09/19/04)
-// ----------------------------------------------------
+#DECLARE($arrayPtr : Pointer)
 
 If (Asserted:C1132(Count parameters:C259=1))
-	$arrayPtr:=$1
-	
 	C_TEXT:C284($vt_prevOnErr)
 	$vt_prevOnErr:=Method called on error:C704
 	

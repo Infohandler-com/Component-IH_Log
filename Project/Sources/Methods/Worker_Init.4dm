@@ -12,11 +12,11 @@
 // ----------------------------------------------------
 
 If (isLogWorkerProcess)
-	C_BOOLEAN:C305(WP_LOG_isInitd)
+	var WP_LOG_isInitd : Boolean
 	If (Not:C34(WP_LOG_isInitd))
 		WP_LOG_isInitd:=True:C214
 		
-		C_LONGINT:C283(WP_Cache_count)
+		var WP_Cache_count : Integer
 		
 		ARRAY TEXT:C222(WP_Cache_filePaths; 0)
 		ARRAY TEXT:C222(WP_Cache_logText; 0)

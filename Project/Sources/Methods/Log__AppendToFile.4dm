@@ -11,11 +11,8 @@
 ; $optional_cmd1 : Text\
 ; $optional_cmd2 : Text\
 ; $optional_cmd3 : Text)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/26/2017)
-// ----------------------------------------------------
-ASSERT:C1129((Count parameters:C259>=3) & (Count parameters:C259<=7))
+
+ASSERT:C1129((Count parameters:C259>=3) && (Count parameters:C259<=7))
 ASSERT:C1129(STR_IsOneOf($log_type; ""; "INFO"; "WARN"; "FORCED"; "ERR"; "CRITICALERR"; "DEBUG"; "DEV"))
 
 If ($optional_component#"")
@@ -23,7 +20,7 @@ If ($optional_component#"")
 End if 
 
 var WP_UserNameForProcess : Text
-If (WP_UserNameForProcess#"") & (Not:C34(STR_IsOneOf("noTimeStamp"; $optional_cmd1; $optional_cmd2; $optional_cmd3)))
+If (WP_UserNameForProcess#"") && (Not:C34(STR_IsOneOf("noTimeStamp"; $optional_cmd1; $optional_cmd2; $optional_cmd3)))
 	$message:="["+WP_UserNameForProcess+"] "+$message
 End if 
 

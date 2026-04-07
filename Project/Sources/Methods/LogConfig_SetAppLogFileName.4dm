@@ -9,18 +9,11 @@
 //   Templated names are supported. The file name is passed through
 //   Date2String on output.
 //
-C_TEXT:C284($1; $applicationLogFileName)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/28/2017)
-// ----------------------------------------------------
+#DECLARE($applicationLogFileName : Text)
 
 If (Asserted:C1132(Count parameters:C259=1))
-	$applicationLogFileName:=$1
-	
-	C_OBJECT:C1216($namedLogObj)
+	var $namedLogObj : Object
 	$namedLogObj:=LogConfig__GetNamedLog("AppLog")
 	
 	LogConfig__UpdateNamedLog("AppLog"; $applicationLogFileName; $namedLogObj.customFolderPath; $namedLogObj.customDynamicFolderLabel)
 End if 
-

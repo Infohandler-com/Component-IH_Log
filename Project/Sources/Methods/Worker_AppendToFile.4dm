@@ -4,51 +4,30 @@
 // DESCRIPTION
 //   Appends the provided text to the specified app log.
 //
-C_TEXT:C284($1; $logName)
-C_DATE:C307($2; $vd_date)
-C_TIME:C306($3; $vh_time)
-C_LONGINT:C283($4; $vl_processNo)
-C_TEXT:C284($5; $logType)
-C_TEXT:C284($6; $vt_text2Append)
-C_TEXT:C284($7; $cmd1)  // special commands
-C_TEXT:C284($8; $cmd2)  // special commands
-C_TEXT:C284($9; $cmd3)  // special commands
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/26/2017)
-//   Mod by: Dani Beaubien (02/03/2020) - Updated to use log config object
-// ----------------------------------------------------
+#DECLARE($logName : Text; $vd_date : Date; $vh_time : Time; $vl_processNo : Integer; $logType : Text; $vt_text2Append : Text; $cmd1 : Text; $cmd2 : Text; $cmd3 : Text)
+
 If (Not:C34(isLogWorkerProcess))
 	return 
 End if 
 
 ASSERT:C1129(Count parameters:C259=9)
-$logName:=$1
-$vd_date:=$2
-$vh_time:=$3
-$vl_processNo:=$4
-$logType:=$5
-$vt_text2Append:=$6
-$cmd1:=$7
-$cmd2:=$8
-$cmd3:=$9
 
-C_OBJECT:C1216($configObj)
+var $configObj : Object
 $configObj:=LogConfig__GetConfigObj
 
 If ($logType="CRITICALERR")  // push to regular log as well.
-	Worker_AppendToFile($1; $2; $3; $4; "FORCED"; "[CRITICALERR] "+$vt_text2Append; $7; $8; $9)
+	Worker_AppendToFile($logName; $vd_date; $vh_time; $vl_processNo; "FORCED"; "[CRITICALERR] "+$vt_text2Append; $cmd1; $cmd2; $cmd3)
 End if 
 
-If (($logType#"DEBUG") | $configObj.enableDebugMode)
-	C_LONGINT:C283($vl_logLevel)
+If (($logType#"DEBUG") || $configObj.enableDebugMode)
+	var $vl_logLevel : Integer
 	$vl_logLevel:=STR_GetLogLevelFromLogType($logType)
 	
 	If (Asserted:C1132($vl_logLevel>0))
 		Worker_Init
 		
 		If ($vl_logLevel>=$configObj.loggingLevel)
-			C_BOOLEAN:C305($incTS; $incProcNo; $suppressDisplay)
+			var $incTS; $incProcNo; $suppressDisplay : Boolean
 			$incTS:=$configObj.showDateTimeStamp
 			$incProcNo:=$configObj.showProcessNumber
 			$suppressDisplay:=False:C215
@@ -63,11 +42,11 @@ If (($logType#"DEBUG") | $configObj.enableDebugMode)
 			End if 
 			
 			// Prepend the date/time and process no if indicated
-			C_TEXT:C284($vt_preText)
+			var $vt_preText : Text
 			Case of 
-				: ($incTS & $incProcNo)
+				: ($incTS && $incProcNo)
 					$vt_preText:=STR_GenerateTimeStampString($vd_date; $vh_time)
-					$vt_preText:=$vt_preText+" [p"+String:C10($vl_processNo; "000")+"]: "
+					$vt_preText+=" [p"+String:C10($vl_processNo; "000")+"]: "
 					
 				: ($incTS)
 					$vt_preText:=STR_GenerateTimeStampString($vd_date; $vh_time)+": "
@@ -80,14 +59,14 @@ If (($logType#"DEBUG") | $configObj.enableDebugMode)
 			End case 
 			
 			If (Not:C34(STR_IsOneOf($logType; ""; "INFO"; "FORCED")))
-				$vt_preText:=$vt_preText+"["+$logType+"] "
+				$vt_preText+="["+$logType+"] "
 			End if 
 			If (Storage:C1525.logConfig.eol#"\r")  // support custom end-of-line characters
 				$vt_text2Append:=Replace string:C233($vt_text2Append; "\r"; Storage:C1525.logConfig.eol)
 			End if 
 			$vt_text2Append:=$vt_preText+$vt_text2Append+Storage:C1525.logConfig.eol
 			
-			C_TEXT:C284($vt_pathToLogFile; $criticalErrorLogFileName)
+			var $vt_pathToLogFile; $criticalErrorLogFileName : Text
 			If ($vl_logLevel=100)  // handle the critical error logging
 				$criticalErrorLogFileName:=$configObj.filename_criticalErrorLog
 				$vt_pathToLogFile:=Worker__GetLogFilePathByName($logName; $vd_date; $criticalErrorLogFileName)
@@ -96,14 +75,14 @@ If (($logType#"DEBUG") | $configObj.enableDebugMode)
 				$vt_pathToLogFile:=Worker__GetLogFilePathByName($logName; $vd_date)
 			End if 
 			
-			C_BOOLEAN:C305($OK)
+			var $OK : Boolean
 			Worker_AddToLogCache($vt_pathToLogFile; $vt_text2Append)
 			If (WP_Cache_count>$configObj.numberOfLogsToCacheBeforeFlush)
 				Worker_FlushCache
 			End if 
 			
 			
-			If ($configObj.loggingWindowRef#0) & (Not:C34($suppressDisplay))
+			If ($configObj.loggingWindowRef#0) && (Not:C34($suppressDisplay))
 				CALL FORM:C1391($configObj.loggingWindowRef; "LogDisplay__AddToBodyText"; $logName; $vt_text2Append; WP_Cache_count)
 			End if 
 			

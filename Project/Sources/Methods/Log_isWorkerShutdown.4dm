@@ -6,6 +6,5 @@
 //   is currently not running
 //
 #DECLARE()->$isShutdown : Boolean
-// ----------------------------------------------------
 
 $isShutdown:=(Process number:C372(Worker_GetProcessName)<1)

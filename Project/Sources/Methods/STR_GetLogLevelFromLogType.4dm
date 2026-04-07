@@ -7,16 +7,9 @@
 //   -1 means undefined type.
 //   Larger #s are higher levels.
 //
-C_TEXT:C284($1; $logType)
-C_LONGINT:C283($2; $logLevel)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/26/2017)
-// ----------------------------------------------------
+#DECLARE($logType : Text)->$logLevel : Integer
 
-$logLevel:=0
 If (Asserted:C1132(Count parameters:C259=1))
-	$logType:=$1
 	
 	Case of 
 		: ($logType="")
@@ -31,7 +24,7 @@ If (Asserted:C1132(Count parameters:C259=1))
 		: ($logType="ERR")
 			$logLevel:=3
 			
-		: ($logType="FORCED") | ($logType="DEBUG") | ($logType="DEV")
+		: ($logType="FORCED") || ($logType="DEBUG") || ($logType="DEV")
 			$logLevel:=99
 			
 		: ($logType="CRITICALERR")
@@ -42,4 +35,3 @@ If (Asserted:C1132(Count parameters:C259=1))
 	End case 
 	
 End if 
-$0:=$logLevel
