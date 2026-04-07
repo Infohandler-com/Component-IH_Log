@@ -9,6 +9,11 @@
 
 var _SYS_OnWindows; _SYS_OnWindowCheckDone : Boolean
 
+If (_SYS_OnWindowCheckDone)
+	$b_onWindows:=_SYS_OnWindows
+	return 
+End if 
+
 If (Not:C34(_SYS_OnWindowCheckDone))
 	_SYS_OnWindowCheckDone:=True:C214
 	
