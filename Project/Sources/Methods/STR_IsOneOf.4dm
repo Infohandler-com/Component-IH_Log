@@ -10,7 +10,7 @@
 #DECLARE($vt_srcText : Text)->$vb_matchWasFound : Boolean
 var ${2} : Text  // TODO: Convert to variadic declaration in 21 LTS
 
-ASSERT:C1129(Count parameters:C259>=2; Current method name:C684+" expects at least 2 paramters.")
+ASSERT:C1129(Count parameters:C259>=2; Current method name:C684+" expects at least 2 parameters.")
 
 var $i : Integer
 For ($i; 2; Count parameters:C259)
