@@ -8,13 +8,6 @@
 // PARAMETERS:
 //   none
 // RETURNS:
-C_BOOLEAN:C305($0)
-// ----------------------------------------------------
-// CALLED BY
-//   
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (10/25/07)
-// ----------------------------------------------------
+#DECLARE() : Boolean
 
-$0:=Not:C34(Utility_OnWindows)
+return Not:C34(Utility_OnWindows)

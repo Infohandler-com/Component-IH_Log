@@ -8,10 +8,6 @@
 //   NOTE: The file will not exist if nothing has
 //   been written to the log yet.
 //
-C_TEXT:C284($0)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: Dani Beaubien (2020-02-12) - Task 6313
-// ----------------------------------------------------
+#DECLARE() : Text
 
-$0:=Worker__GetLogFilePathByName("AppLog"; Current date:C33)
+return Worker__GetLogFilePathByName("AppLog"; Current date:C33)

@@ -8,21 +8,15 @@
 //   Levels in increasing restrictions are: 
 //     "INFO", "WARN", "ERR", "FORCED"/"DEBUG"/"DEV" and "CRITICALERR"
 //
-C_TEXT:C284($1; $logType)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/26/2017)
-//   Mod by: Dani Beaubien (02/03/2020) - Updated to use log config object
-// ----------------------------------------------------
+#DECLARE($logType : Text)
 
 If (Asserted:C1132(Count parameters:C259=1))
-	$logType:=$1
 	
-	C_LONGINT:C283($logLevel)
+	var $logLevel : Integer
 	$logLevel:=STR_GetLogLevelFromLogType($logType)
 	
 	If (Asserted:C1132($logLevel>0; "unsupported log level"))
-		C_OBJECT:C1216($configObj)
+		var $configObj : Object
 		$configObj:=LogConfig__GetConfigObj
 		
 		If ($configObj.loggingLevel#$logLevel)

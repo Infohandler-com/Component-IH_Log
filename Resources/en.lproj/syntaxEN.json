@@ -1,8 +1,14 @@
 {
 	"_method_": {
 		"LogConfig_SetAppLogFileName": {
-			"Syntax": "**LogConfig_SetAppLogFileName**()",
-			"Params": [],
+			"Syntax": "**LogConfig_SetAppLogFileName**( *applicationLogFileName* : Text )",
+			"Params": [
+				[
+					"applicationLogFileName",
+					"Text",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_WARN": {
@@ -22,13 +28,35 @@
 			"Summary": ""
 		},
 		"LogConfig_SetAppLogFolder": {
-			"Syntax": "**LogConfig_SetAppLogFolder**()",
-			"Params": [],
+			"Syntax": "**LogConfig_SetAppLogFolder**( *folderRootPath* : Text; *dynamicFolderPath* : Text )",
+			"Params": [
+				[
+					"folderRootPath",
+					"Text",
+					"->"
+				],
+				[
+					"dynamicFolderPath",
+					"Text",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"LogConfig_SetNamedLogFileName": {
-			"Syntax": "**LogConfig_SetNamedLogFileName**()",
-			"Params": [],
+			"Syntax": "**LogConfig_SetNamedLogFileName**( *logName* : Text; *logFileName* : Text )",
+			"Params": [
+				[
+					"logName",
+					"Text",
+					"->"
+				],
+				[
+					"logFileName",
+					"Text",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_ShowLogOnDisk": {
@@ -37,8 +65,25 @@
 			"Summary": ""
 		},
 		"LogConfig_SetMaxLinesToCache": {
-			"Syntax": "**LogConfig_SetMaxLinesToCache**()",
-			"Params": [],
+			"Syntax": "**LogConfig_SetMaxLinesToCache**( *numLinesToCache* : Integer )",
+			"Params": [
+				[
+					"numLinesToCache",
+					"Integer",
+					"->"
+				]
+			],
+			"Summary": ""
+		},
+		"IHLog__UnitTests": {
+			"Syntax": "**IHLog__UnitTests**( *action* : Text )",
+			"Params": [
+				[
+					"action",
+					"Text",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_DEBUG": {
@@ -101,8 +146,14 @@
 			"Summary": ""
 		},
 		"LogNamed_ShowLogOnDisk": {
-			"Syntax": "**LogNamed_ShowLogOnDisk**()",
-			"Params": [],
+			"Syntax": "**LogNamed_ShowLogOnDisk**( *vt_logName* : Text )",
+			"Params": [
+				[
+					"vt_logName",
+					"Text",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"LogConfig_SetNamedLogFolder": {
@@ -127,8 +178,34 @@
 			"Summary": ""
 		},
 		"LogNamed_AppendToFile": {
-			"Syntax": "**LogNamed_AppendToFile**()",
-			"Params": [],
+			"Syntax": "**LogNamed_AppendToFile**( *log_name* : Text; *text_to_append* : Text; *cmd1* : Text; *cmd2* : Text; *cmd3* : Text )",
+			"Params": [
+				[
+					"log_name",
+					"Text",
+					"->"
+				],
+				[
+					"text_to_append",
+					"Text",
+					"->"
+				],
+				[
+					"cmd1",
+					"Text",
+					"->"
+				],
+				[
+					"cmd2",
+					"Text",
+					"->"
+				],
+				[
+					"cmd3",
+					"Text",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_DEV": {
@@ -164,8 +241,19 @@
 			"Summary": ""
 		},
 		"LogConfig_GetNamedLogFilePath": {
-			"Syntax": "**LogConfig_GetNamedLogFilePath**()",
-			"Params": [],
+			"Syntax": "**LogConfig_GetNamedLogFilePath**( *logName* : Text )->logPath : Text",
+			"Params": [
+				[
+					"logName",
+					"Text",
+					"->"
+				],
+				[
+					"logPath",
+					"Text",
+					"<-"
+				]
+			],
 			"Summary": ""
 		},
 		"LogConfig_SetDebugMode": {
@@ -191,18 +279,36 @@
 			"Summary": ""
 		},
 		"LogConfig_SetUseProcessNumber": {
-			"Syntax": "**LogConfig_SetUseProcessNumber**()",
-			"Params": [],
+			"Syntax": "**LogConfig_SetUseProcessNumber**( *useProcessNumber* : Boolean )",
+			"Params": [
+				[
+					"useProcessNumber",
+					"Boolean",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"BuildNo_GetBuildNo_LogComp": {
-			"Syntax": "**BuildNo_GetBuildNo_LogComp**()",
-			"Params": [],
+			"Syntax": "**BuildNo_GetBuildNo_LogComp**()->vo_buildNoObj : Object",
+			"Params": [
+				[
+					"vo_buildNoObj",
+					"Object",
+					"<-"
+				]
+			],
 			"Summary": ""
 		},
 		"LogConfig_GetAppLogFilePath": {
-			"Syntax": "**LogConfig_GetAppLogFilePath**()",
-			"Params": [],
+			"Syntax": "**LogConfig_GetAppLogFilePath**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_OpenDisplayWindow": {
@@ -216,8 +322,14 @@
 			"Summary": ""
 		},
 		"Log_SetUserNameForProcess": {
-			"Syntax": "**Log_SetUserNameForProcess**()",
-			"Params": [],
+			"Syntax": "**Log_SetUserNameForProcess**( *WP_UserNameForProcess* : Text )",
+			"Params": [
+				[
+					"WP_UserNameForProcess",
+					"Text",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_ERR": {
@@ -237,8 +349,14 @@
 			"Summary": ""
 		},
 		"LogConfig_SetLoggingLevel": {
-			"Syntax": "**LogConfig_SetLoggingLevel**()",
-			"Params": [],
+			"Syntax": "**LogConfig_SetLoggingLevel**( *logType* : Text )",
+			"Params": [
+				[
+					"logType",
+					"Text",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_INFO": {
@@ -258,8 +376,14 @@
 			"Summary": ""
 		},
 		"LogConfig_SetCriticalLogName": {
-			"Syntax": "**LogConfig_SetCriticalLogName**()",
-			"Params": [],
+			"Syntax": "**LogConfig_SetCriticalLogName**( *criticalErrorLogFileName* : Text )",
+			"Params": [
+				[
+					"criticalErrorLogFileName",
+					"Text",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_FlushCache": {
@@ -268,13 +392,40 @@
 			"Summary": ""
 		},
 		"LogConfig_SetUseDateTimeStamp": {
-			"Syntax": "**LogConfig_SetUseDateTimeStamp**()",
-			"Params": [],
+			"Syntax": "**LogConfig_SetUseDateTimeStamp**( *useDateTimeStamp* : Boolean )",
+			"Params": [
+				[
+					"useDateTimeStamp",
+					"Boolean",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"LogNamed_AppendToFile_Quiet": {
-			"Syntax": "**LogNamed_AppendToFile_Quiet**()",
-			"Params": [],
+			"Syntax": "**LogNamed_AppendToFile_Quiet**( *log_name* : Text; *text_to_append* : Text; *cmd1* : Text; *cmd2* : Text )",
+			"Params": [
+				[
+					"log_name",
+					"Text",
+					"->"
+				],
+				[
+					"text_to_append",
+					"Text",
+					"->"
+				],
+				[
+					"cmd1",
+					"Text",
+					"->"
+				],
+				[
+					"cmd2",
+					"Text",
+					"->"
+				]
+			],
 			"Summary": ""
 		},
 		"LogConfig_SetEndOfLine": {
@@ -289,8 +440,14 @@
 			"Summary": ""
 		},
 		"LogConfig_GetCriticalLogFilePth": {
-			"Syntax": "**LogConfig_GetCriticalLogFilePth**()",
-			"Params": [],
+			"Syntax": "**LogConfig_GetCriticalLogFilePth**() : Text",
+			"Params": [
+				[
+					"",
+					"Text",
+					"<-"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_DumpInternalObj": {

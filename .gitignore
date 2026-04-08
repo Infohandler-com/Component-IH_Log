@@ -32,3 +32,6 @@ ehthumbs.db
 Thumbs.db
 IH_Log logs
 Libraries/lib4d-arm64.dylib
+
+# AI Chat History
+*.specstory

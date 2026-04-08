@@ -5,25 +5,20 @@
 // DESCRIPTION
 //   Does a "SHOW ON DISK" of the filePath.
 //
-C_TEXT:C284($1; $filePath)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/29/2017)
-// ----------------------------------------------------
+#DECLARE($filePath : Text)
 
 If (Asserted:C1132(Count parameters:C259=1))
-	$filePath:=$1
 	
-	C_BOOLEAN:C305($fileDoesExist)
+	var $fileDoesExist : Boolean
 	$fileDoesExist:=File_DoesExist($filePath)
 	
-	If (Not:C34($fileDoesExist)) & ($filePath="@ Log.txt")  // Try it with different extension
+	If (Not:C34($fileDoesExist)) && ($filePath="@ Log.txt")  // Try it with different extension
 		$filePath:=Replace string:C233($filePath; " log.txt"; ".txt")
 		$fileDoesExist:=File_DoesExist($filePath)
 	End if 
 	
 	Case of 
-		: ($fileDoesExist) & (Folder_DoesExist($filePath))
+		: ($fileDoesExist) && (Folder_DoesExist($filePath))
 			SHOW ON DISK:C922($filePath; *)
 			
 		: ($fileDoesExist)

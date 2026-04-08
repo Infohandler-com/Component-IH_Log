@@ -3,6 +3,6 @@
 //   The simplest error handler
 // Modified by: Dani Beaubien (9/9/13) - Enhanced the information that is coming out
 
-C_LONGINT:C283(gError)
+var gError : Integer
 gError:=Error
 

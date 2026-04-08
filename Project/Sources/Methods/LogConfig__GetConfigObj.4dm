@@ -10,7 +10,7 @@
 //   Created by: Dani Beaubien (02/03/2020)
 //   Mod by: Dani Beaubien (07/11/2022) - Reworked order of the shared object creation
 // ----------------------------------------------------
-
+#DECLARE() : Object
 var _log_Config : Object
 Case of 
 	: (Storage:C1525.logConfig=Null:C1517)
@@ -54,4 +54,4 @@ Case of
 		// do nothing since _log_Config already defined
 End case 
 
-$0:=_log_Config
+return _log_Config

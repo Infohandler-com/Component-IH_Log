@@ -6,7 +6,6 @@
 //   named log.
 //
 #DECLARE($logName : Text)->$namedLogObj : Object
-// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=1)
 
 var $configObj : Object
