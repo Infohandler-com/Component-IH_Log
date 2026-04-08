@@ -248,3 +248,37 @@ C_TIME:C306(STR_GenerateTimeStampString; $2)
 C_POINTER:C301(Array_ConvertFromTextDelimited; $1)
 C_TEXT:C284(Array_ConvertFromTextDelimited; $2)
 C_TEXT:C284(Array_ConvertFromTextDelimited; $3)
+
+//UnitTest_RunTestCase
+C_TEXT:C284(UnitTest_RunTestCase; $1)
+
+//UnitTest_AddTestCase
+C_TEXT:C284(UnitTest_AddTestCase; $1)
+
+//UnitTest_LogMessage
+C_TEXT:C284(UnitTest_LogMessage; $1)
+
+//IHLog__UnitTests
+C_TEXT:C284(IHLog__UnitTests; $1)
+
+//UnitTest__Stopwatch
+C_TEXT:C284(UnitTest__Stopwatch; $1)
+
+//UnitTest_SaveStats
+C_TEXT:C284(UnitTest_SaveStats; $1)
+
+//Worker__UnitTests
+C_TEXT:C284(Worker__UnitTests; $1)
+
+//UnitTest_RunTest
+C_TEXT:C284(UnitTest_RunTest; $1)
+
+//UnitTest_Assert
+C_BOOLEAN:C305(UnitTest_Assert; $1)
+C_TEXT:C284(UnitTest_Assert; $2)
+
+//UnitTest_Init
+C_TEXT:C284(UnitTest_Init; $1)
+
+//UnitTest_SaveLog
+C_TEXT:C284(UnitTest_SaveLog; $1)
