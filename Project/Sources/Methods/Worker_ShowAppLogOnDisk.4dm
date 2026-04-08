@@ -5,20 +5,13 @@
 //   Request the worker process do a Show On Disk of the
 //   main app log file.
 //
-C_TEXT:C284($1; $vt_logName)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/29/2017)
-//   Mod by: Dani Beaubien (02/03/2020) - Updated to use log config object
-// ----------------------------------------------------
-
+#DECLARE($vt_logName : Text)
 ASSERT:C1129(Count parameters:C259=1)
-$vt_logName:=$1
 
 Worker_Init
 Worker_FlushCache  // force the disk write
 
-C_OBJECT:C1216($configObj)
+var $configObj : Object
 $configObj:=LogConfig__GetConfigObj
 
 If ($configObj.loggingWindowRef#0)

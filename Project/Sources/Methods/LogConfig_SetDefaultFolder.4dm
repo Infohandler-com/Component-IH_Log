@@ -10,16 +10,16 @@
 //
 #DECLARE($folderRootPath : Text; $optional_dynamicFolderPath : Text)
 // ----------------------------------------------------
-ASSERT:C1129((Count parameters:C259>=1) & (Count parameters:C259<=2))
+ASSERT:C1129((Count parameters:C259>=1) && (Count parameters:C259<=2))
 
 If ($folderRootPath#("@"+Folder separator:K24:12))
 	ASSERT:C1129($folderRootPath=("@"+Folder separator:K24:12); "Expecting a path that ends with the folder separator char. ADDED ONE.")
 	$folderRootPath:=$folderRootPath+Folder separator:K24:12
 End if 
 
-If ($optional_dynamicFolderPath#("@"+Folder separator:K24:12)) & ($optional_dynamicFolderPath#"")
+If ($optional_dynamicFolderPath#("@"+Folder separator:K24:12)) && ($optional_dynamicFolderPath#"")
 	ASSERT:C1129($optional_dynamicFolderPath=("@"+Folder separator:K24:12); "Expecting a path that ends with the folder separator char. ADDED ONE.")
-	$optional_dynamicFolderPath:=$optional_dynamicFolderPath+Folder separator:K24:12
+	$optional_dynamicFolderPath+=Folder separator:K24:12
 End if 
 
 

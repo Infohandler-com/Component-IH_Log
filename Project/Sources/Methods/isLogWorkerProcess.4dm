@@ -6,14 +6,10 @@
 //   Returns true if the current process is the log worker
 //   process.
 //
-C_BOOLEAN:C305($0)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/26/2017)
-// ----------------------------------------------------
+#DECLARE()->$is_log_worker : Boolean
 
 If (Process number:C372(Worker_GetProcessName)=Current process:C322)
-	$0:=True:C214
+	$is_log_worker:=True:C214
 Else 
-	$0:=False:C215
+	$is_log_worker:=False:C215
 End if 

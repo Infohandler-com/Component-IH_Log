@@ -6,31 +6,16 @@
 //   Returns the path to the named log based on the
 //   the passed date.
 //
-C_TEXT:C284($1; $logName)
-C_DATE:C307($2; $vd_date)
-C_TEXT:C284($3; $vt_criticalErrFileName)  // OPTIONAL
-C_TEXT:C284($0; $logFilePath)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (05/03/2017)
-//   Mod by: Dani Beaubien (02/04/2020) - Updated to use log config object
-// ----------------------------------------------------
+#DECLARE($logName : Text; $vd_date : Date; $vt_criticalErrFileName : Text)->$logFilePath : Text
 
-$logFilePath:=""
-If (Asserted:C1132((Count parameters:C259=2) | (Count parameters:C259=3)))
-	$logName:=$1
-	$vd_date:=$2
-	If (Count parameters:C259=3)
-		$vt_criticalErrFileName:=$3
-	End if 
-	
-	C_OBJECT:C1216($configObj)
-	C_TEXT:C284($defaultFolderPath; $defaultDynamicFolderLabel)
+If (Asserted:C1132((Count parameters:C259=2) || (Count parameters:C259=3)))
+	var $configObj : Object
+	var $defaultFolderPath; $defaultDynamicFolderLabel : Text
 	$configObj:=LogConfig__GetConfigObj
 	$defaultFolderPath:=$configObj.namedLogs.default_folderPath
 	$defaultDynamicFolderLabel:=$configObj.namedLogs.default_dynamicFolderLabel
 	
-	C_OBJECT:C1216($namedLogObj)
+	var $namedLogObj : Object
 	$namedLogObj:=LogConfig__GetNamedLog($logName)
 	$logFilePath:=$namedLogObj.customFolderPath
 	
@@ -58,4 +43,3 @@ If (Asserted:C1132((Count parameters:C259=2) | (Count parameters:C259=3)))
 	End if 
 	
 End if 
-$0:=$logFilePath

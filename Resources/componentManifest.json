@@ -1,13 +1,14 @@
 ﻿{
 	"author": "Dani Beaubien",
-	"copyrights": "Copyright 2025 Infohandler.com",
-	"version": "2025.r2 (build 20250714)",
-	"buildDate": "2025-07-14",
+	"copyrights": "Copyright 2026 Infohandler.com",
+	"version": "2026.r2 (build 20260407)",
+	"buildDate": "2026-04-08",
 	"url": "http://infohandler.com",
 	"manifestFormatVersion": "1.0",
-	"buildWith4DVersion": "v20.6 final (build 101680)",
+	"buildWith4DVersion": "v20.8 final (build 102029)",
 	"methodList": [
 		"BuildNo_GetBuildNo_LogComp",
+		"IHLog__UnitTests",
 		"Log_DEBUG",
 		"Log_DEV",
 		"Log_DumpInternalObj",
@@ -40,6 +41,12 @@
 		"LogConfig_SetUseProcessNumber",
 		"LogNamed_AppendToFile",
 		"LogNamed_AppendToFile_Quiet",
-		"LogNamed_ShowLogOnDisk"
+		"LogNamed_ShowLogOnDisk",
+		"UnitTest_AddTestCase",
+		"UnitTest_Assert",
+		"UnitTest_Init",
+		"UnitTest_RunTest",
+		"UnitTest_Setup_IHLog",
+		"UnitTest_ShowDialog"
 	]
 }

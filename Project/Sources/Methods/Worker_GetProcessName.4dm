@@ -5,10 +5,6 @@
 // DESCRIPTION
 //   Returns the name of the worker process for this component.
 //
-C_TEXT:C284($0)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/26/2017)
-// ----------------------------------------------------
+#DECLARE() : Text
 
-$0:="W_Logger"
+return "W_Logger"

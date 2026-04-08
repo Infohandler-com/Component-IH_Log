@@ -13,7 +13,7 @@
 
 If (isLogWorkerProcess)
 	
-	C_OBJECT:C1216($configObj)
+	var $configObj : Object
 	$configObj:=LogConfig__GetConfigObj
 	
 	If ($configObj.loggingWindowRef#0)

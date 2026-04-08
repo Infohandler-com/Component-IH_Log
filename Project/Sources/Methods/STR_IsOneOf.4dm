@@ -7,25 +7,15 @@
 //   parameters. Use this method to see if the value is part of a
 //   certain list.
 //
-C_TEXT:C284($1; $vt_srcText)
-C_TEXT:C284(${2})  // values to match against
-C_BOOLEAN:C305($0; $vb_matchWasFound)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (11/05/09)
-// ----------------------------------------------------
+#DECLARE($vt_srcText : Text)->$vb_matchWasFound : Boolean
+var ${2} : Text  // TODO: Convert to variadic declaration in 21 LTS
 
-ASSERT:C1129(Count parameters:C259>=2; Current method name:C684+" expects at least 2 paramters.")
+ASSERT:C1129(Count parameters:C259>=2; Current method name:C684+" expects at least 2 parameters.")
 
-$vb_matchWasFound:=False:C215
-$vt_srcText:=$1
-
-C_LONGINT:C283($i)
+var $i : Integer
 For ($i; 2; Count parameters:C259)
 	If ($vt_srcText=${$i})
 		$vb_matchWasFound:=True:C214
-		$i:=10000  // break the loop
+		break
 	End if 
 End for 
-
-$0:=$vb_matchWasFound

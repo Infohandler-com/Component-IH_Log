@@ -2,7 +2,6 @@
 // LogConfig_IsDebugEnabled () : isEnabled 
 // 
 #DECLARE()->$isEnabled : Boolean
-// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=0)
 
 var $configObj : Object

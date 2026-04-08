@@ -1,4 +1,4 @@
 //%attributes = {"invisible":true,"preemptive":"capable"}
 
-C_LONGINT:C283(gError)
+var gError : Integer
 gError:=0

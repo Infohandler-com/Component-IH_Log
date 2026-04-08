@@ -5,17 +5,11 @@
 // DESCRIPTION
 //   If True, the log app messages will include the process number.
 //
-C_BOOLEAN:C305($1; $useProcessNumber)
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/26/2017)
-//   Mod by: Dani Beaubien (02/03/2020) - Updated to use log config object
-// ----------------------------------------------------
+#DECLARE($useProcessNumber : Boolean)
 
 If (Asserted:C1132(Count parameters:C259=1))
-	$useProcessNumber:=$1
 	
-	C_OBJECT:C1216($configObj)
+	var $configObj : Object
 	$configObj:=LogConfig__GetConfigObj
 	
 	If ($configObj.showProcessNumber#$useProcessNumber)
