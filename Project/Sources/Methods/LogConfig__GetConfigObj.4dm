@@ -6,12 +6,9 @@
 //   object from global 4D Storage.
 //
 // ----------------------------------------------------
-// HISTORY
-//   Created by: Dani Beaubien (02/03/2020)
-//   Mod by: Dani Beaubien (07/11/2022) - Reworked order of the shared object creation
-// ----------------------------------------------------
 #DECLARE() : Object
 var _log_Config : Object
+
 Case of 
 	: (Storage:C1525.logConfig=Null:C1517)
 		var $logDetailsObj : Object
@@ -31,11 +28,10 @@ Case of
 			_log_Config.showDateTimeStamp:=True:C214
 			_log_Config.loggingWindowRef:=0
 			
-			If (True:C214)  // REMOVE USAGE OF THESE (use what is in namedLogs instead)
-				_log_Config.filename_criticalErrorLog:="AppLog - Critical Errors Log.txt"
-				_log_Config.filename_applicationLog:="AppLog Log.txt"
-				_log_Config.logFolder_root:=Defaults_GetLogFolder  // default for all logs
-			End if 
+			// REMOVE USAGE OF THESE (use what is in namedLogs instead)
+			_log_Config.filename_criticalErrorLog:="AppLog - Critical Errors Log.txt"
+			_log_Config.filename_applicationLog:="AppLog Log.txt"
+			_log_Config.logFolder_root:=Defaults_GetLogFolder  // default for all logs
 			_log_Config.namedLogs:=$logDetailsObj
 			_log_Config.eol:=Char:C90(Carriage return:K15:38)  // support custom end-of-line characters
 		End use 

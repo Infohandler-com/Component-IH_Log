@@ -8,8 +8,5 @@
 //   to test when the working process has closed.
 //
 // ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/28/2017)
-// ----------------------------------------------------
 
 CALL WORKER:C1389(Worker_GetProcessName; "Worker_Shutdown")

@@ -4,7 +4,7 @@
 // 
 // DESCRIPTION
 //   Returns the name of the worker process for this component.
-//
+// ----------------------------------------------------
 #DECLARE() : Text
 
 return "W_Logger"

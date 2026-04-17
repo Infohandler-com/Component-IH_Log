@@ -5,9 +5,6 @@
 //   Opens the main log window.
 //
 // ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/29/2017)
-// ----------------------------------------------------
 
 If (Process number:C372("Log_AppLog")<1)
 	var $proc_id : Integer

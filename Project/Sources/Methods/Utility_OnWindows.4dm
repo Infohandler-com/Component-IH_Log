@@ -4,7 +4,7 @@
 //
 // DESCRIPTION
 //   Are we running on Windows?
-//
+// ----------------------------------------------------
 #DECLARE()->$b_onWindows : Boolean
 
 var _SYS_OnWindows; _SYS_OnWindowCheckDone : Boolean

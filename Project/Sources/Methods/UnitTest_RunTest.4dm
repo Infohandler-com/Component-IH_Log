@@ -2,10 +2,10 @@
 // (PM) UnitTest_RunTest
 // Runs a single test for the current testcase
 // $1 = Test name
-
+// ----------------------------------------------------
 #DECLARE($testname : Text)
-var $testcase : Text
 var $index; $start; $stop : Integer
+var $testcase : Text
 
 $testcase:=UnitTest_CurrentTestCase
 

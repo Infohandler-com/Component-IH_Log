@@ -5,7 +5,6 @@
 //   Writes any cached log text to disk
 //
 // ----------------------------------------------------
-
 Worker_Init
 
 If (WP_Cache_count=0)

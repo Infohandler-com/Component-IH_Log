@@ -3,9 +3,8 @@
 // 
 // DESCRIPTION
 //   Appends the provided text to the specified app log.
-//
+// ----------------------------------------------------
 #DECLARE($logName : Text; $vd_date : Date; $vh_time : Time; $vl_processNo : Integer; $logType : Text; $vt_text2Append : Text; $cmd1 : Text; $cmd2 : Text; $cmd3 : Text)
-
 If (Not:C34(isLogWorkerProcess))
 	return 
 End if 

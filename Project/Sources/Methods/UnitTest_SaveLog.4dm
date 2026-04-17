@@ -2,7 +2,7 @@
 // (PM) UnitTest_SaveLog
 // Saves the log of the unit test to a disk file
 // $1 = Filename
-
+// ----------------------------------------------------
 #DECLARE($filename : Text)
 var $doc : Time
 

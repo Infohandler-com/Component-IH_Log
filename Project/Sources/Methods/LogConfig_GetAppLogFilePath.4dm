@@ -9,5 +9,6 @@
 //   been written to the log yet.
 //
 #DECLARE() : Text
+// ----------------------------------------------------
 
 return Worker__GetLogFilePathByName("AppLog"; Current date:C33)

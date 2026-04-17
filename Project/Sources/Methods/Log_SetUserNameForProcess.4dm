@@ -7,8 +7,8 @@
 //   of each logged line.
 //
 #DECLARE($WP_UserNameForProcess : Text)
-var WP_UserNameForProcess : Text
+// ----------------------------------------------------
+ASSERT:C1129(Count parameters:C259=1)
 
-If (Asserted:C1132(Count parameters:C259=1))
-	WP_UserNameForProcess:=$WP_UserNameForProcess
-End if 
+var WP_UserNameForProcess : Text
+WP_UserNameForProcess:=$WP_UserNameForProcess

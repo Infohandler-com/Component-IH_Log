@@ -7,8 +7,5 @@
 //   main app log file.
 //
 // ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/29/2017)
-// ----------------------------------------------------
 
 CALL WORKER:C1389(Worker_GetProcessName; "Worker_ShowAppLogOnDisk"; "AppLog")

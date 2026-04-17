@@ -9,7 +9,7 @@ Log_ERR_CRITICAL("Test 3")
 LogNamed_AppendToFile("custom named test"; "This is a test")
 LogConfig_IsDebugEnabled
 
-C_OBJECT:C1216($namedObj)
+var $namedObj : Object
 $namedObj:=LogConfig__GetNamedLog("AppLog")
 $namedObj:=LogConfig__GetNamedLog("Test1")
 
@@ -35,7 +35,7 @@ Log_INFO("PATH to TEST1 log file: "+LogConfig_GetNamedLogFilePath("TEST1"))
 Log_OpenDisplayWindow
 
 // Set a defaul that is not inside the component dbase folder
-C_TEXT:C284($vt_rootFolder)
+var $vt_rootFolder : Text
 $vt_rootFolder:=Folder_ParentName(Structure file:C489)
 If ($vt_rootFolder=("@.4dbase"+Folder separator:K24:12))
 	$vt_rootFolder:=Folder_ParentName($vt_rootFolder)
@@ -63,7 +63,7 @@ LogNamed_AppendToFile("test2"; "Some Message #3 for test #2; no Proc#"; "noProc#
 //LogNamed_ShowLogOnDisk 
 //LogNamed_INFO
 
-C_LONGINT:C283($vs)
+var $vs : Integer
 $vs:=Milliseconds:C459
 LogConfig_SetUseDateTimeStamp(True:C214)
 LogConfig_SetUseProcessNumber(True:C214)

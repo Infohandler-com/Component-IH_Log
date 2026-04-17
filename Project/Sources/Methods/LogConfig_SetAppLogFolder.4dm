@@ -9,19 +9,18 @@
 //   Templated names are supported. The dynamicFolderPath is 
 //   passed through Date2String on output.
 //
-#DECLARE($folderRootPath : Text; $dynamicFolderPath : Text)
+#DECLARE($folder_root_path : Text; $dynamic_folder_path : Text)
+// ----------------------------------------------------
+ASSERT:C1129((Asserted:C1132(Count parameters:C259>=1)) && (Asserted:C1132(Count parameters:C259<=2)))
 
-If (Asserted:C1132(Count parameters:C259>=1)) && (Asserted:C1132(Count parameters:C259<=2))
-	
-	If ($folderRootPath#("@"+Folder separator:K24:12))
-		ASSERT:C1129($folderRootPath=("@"+Folder separator:K24:12); "Expecting a path that ends with the folder separator char. ADDED ONE.")
-		$folderRootPath:=$folderRootPath+Folder separator:K24:12
-	End if 
-	
-	If ($dynamicFolderPath#("@"+Folder separator:K24:12)) && ($dynamicFolderPath#"")
-		ASSERT:C1129($dynamicFolderPath=("@"+Folder separator:K24:12); "Expecting a path that ends with the folder separator char. ADDED ONE.")
-		$dynamicFolderPath+=Folder separator:K24:12
-	End if 
-	
-	LogConfig__UpdateNamedLog("AppLog"; ""; $folderRootPath; $dynamicFolderPath)
+If ($folder_root_path#("@"+Folder separator:K24:12))
+	ASSERT:C1129($folder_root_path=("@"+Folder separator:K24:12); "Expecting a path that ends with the folder separator char. ADDED ONE.")
+	$folder_root_path:=$folder_root_path+Folder separator:K24:12
 End if 
+
+If ($dynamic_folder_path#("@"+Folder separator:K24:12)) && ($dynamic_folder_path#"")
+	ASSERT:C1129($dynamic_folder_path=("@"+Folder separator:K24:12); "Expecting a path that ends with the folder separator char. ADDED ONE.")
+	$dynamic_folder_path+=Folder separator:K24:12
+End if 
+
+LogConfig__UpdateNamedLog("AppLog"; ""; $folder_root_path; $dynamic_folder_path)

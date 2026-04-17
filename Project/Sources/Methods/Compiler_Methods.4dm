@@ -1,8 +1,14 @@
 //%attributes = {"invisible":true}
 
 
+//UnitTest_RunTestCase
+C_TEXT:C284(UnitTest_RunTestCase; $1)
+
 //LogConfig_SetAppLogFileName
 C_TEXT:C284(LogConfig_SetAppLogFileName; $1)
+
+//UnitTest_AddTestCase
+C_TEXT:C284(UnitTest_AddTestCase; $1)
 
 //Log_WARN
 C_TEXT:C284(Log_WARN; $1)
@@ -12,6 +18,9 @@ C_TEXT:C284(Log_WARN; $2)
 C_BOOLEAN:C305(Worker__AppendToTextFile; $0)
 C_TEXT:C284(Worker__AppendToTextFile; $1)
 C_TEXT:C284(Worker__AppendToTextFile; $2)
+
+//UnitTest_LogMessage
+C_TEXT:C284(UnitTest_LogMessage; $1)
 
 //LogConfig_SetAppLogFolder
 C_TEXT:C284(LogConfig_SetAppLogFolder; $1)
@@ -26,6 +35,9 @@ C_LONGINT:C283(LogConfig_SetMaxLinesToCache; $1)
 
 //LogConfig__GetConfigObj
 C_OBJECT:C1216(LogConfig__GetConfigObj; $0)
+
+//IHLog__UnitTests
+C_TEXT:C284(IHLog__UnitTests; $1)
 
 //Log_DEBUG
 C_TEXT:C284(Log_DEBUG; $1)
@@ -82,6 +94,12 @@ C_TEXT:C284(Worker_AppendToFile; $9)
 C_TEXT:C284(Log_INFO_FORCED; $1)
 C_TEXT:C284(Log_INFO_FORCED; $2)
 
+//UnitTest__Stopwatch
+C_TEXT:C284(UnitTest__Stopwatch; $1)
+
+//UnitTest_SaveStats
+C_TEXT:C284(UnitTest_SaveStats; $1)
+
 //LogConfig__GetNamedLog
 C_OBJECT:C1216(LogConfig__GetNamedLog; $0)
 C_TEXT:C284(LogConfig__GetNamedLog; $1)
@@ -105,6 +123,9 @@ C_TEXT:C284(File_GetFolderName; $1)
 
 //File_ShowFileOnDisk
 C_TEXT:C284(File_ShowFileOnDisk; $1)
+
+//Worker__UnitTests
+C_TEXT:C284(Worker__UnitTests; $1)
 
 //LogConfig_SetNamedLogFolder
 C_TEXT:C284(LogConfig_SetNamedLogFolder; $1)
@@ -188,6 +209,9 @@ C_TEXT:C284(BuildNo_SetBuildNo_LogComp; $1)
 C_TEXT:C284(BuildNo_SetBuildNo_LogComp; $2)
 C_TEXT:C284(BuildNo_SetBuildNo_LogComp; $3)
 
+//UnitTest_RunTest
+C_TEXT:C284(UnitTest_RunTest; $1)
+
 //Log_SetUserNameForProcess
 C_TEXT:C284(Log_SetUserNameForProcess; $1)
 
@@ -204,9 +228,16 @@ C_BOOLEAN:C305(isLogWorkerProcess; $0)
 //LogConfig_SetLoggingLevel
 C_TEXT:C284(LogConfig_SetLoggingLevel; $1)
 
+//UnitTest_Assert
+C_BOOLEAN:C305(UnitTest_Assert; $1)
+C_TEXT:C284(UnitTest_Assert; $2)
+
 //Log_INFO
 C_TEXT:C284(Log_INFO; $1)
 C_TEXT:C284(Log_INFO; $2)
+
+//UnitTest_Init
+C_TEXT:C284(UnitTest_Init; $1)
 
 //LogConfig_SetCriticalLogName
 C_TEXT:C284(LogConfig_SetCriticalLogName; $1)
@@ -223,6 +254,9 @@ C_TEXT:C284(Worker__GetLogFilePathByName; $3)
 
 //LogConfig_SetUseDateTimeStamp
 C_BOOLEAN:C305(LogConfig_SetUseDateTimeStamp; $1)
+
+//UnitTest_SaveLog
+C_TEXT:C284(UnitTest_SaveLog; $1)
 
 //LogNamed_AppendToFile_Quiet
 C_TEXT:C284(LogNamed_AppendToFile_Quiet; $1)
@@ -248,37 +282,3 @@ C_TIME:C306(STR_GenerateTimeStampString; $2)
 C_POINTER:C301(Array_ConvertFromTextDelimited; $1)
 C_TEXT:C284(Array_ConvertFromTextDelimited; $2)
 C_TEXT:C284(Array_ConvertFromTextDelimited; $3)
-
-//UnitTest_RunTestCase
-C_TEXT:C284(UnitTest_RunTestCase; $1)
-
-//UnitTest_AddTestCase
-C_TEXT:C284(UnitTest_AddTestCase; $1)
-
-//UnitTest_LogMessage
-C_TEXT:C284(UnitTest_LogMessage; $1)
-
-//IHLog__UnitTests
-C_TEXT:C284(IHLog__UnitTests; $1)
-
-//UnitTest__Stopwatch
-C_TEXT:C284(UnitTest__Stopwatch; $1)
-
-//UnitTest_SaveStats
-C_TEXT:C284(UnitTest_SaveStats; $1)
-
-//Worker__UnitTests
-C_TEXT:C284(Worker__UnitTests; $1)
-
-//UnitTest_RunTest
-C_TEXT:C284(UnitTest_RunTest; $1)
-
-//UnitTest_Assert
-C_BOOLEAN:C305(UnitTest_Assert; $1)
-C_TEXT:C284(UnitTest_Assert; $2)
-
-//UnitTest_Init
-C_TEXT:C284(UnitTest_Init; $1)
-
-//UnitTest_SaveLog
-C_TEXT:C284(UnitTest_SaveLog; $1)

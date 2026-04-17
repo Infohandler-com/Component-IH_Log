@@ -26,6 +26,7 @@
 //   2000/03/21   DB   Modified to include the new header formating
 // ===============================================================
 #DECLARE($date2Convert : Date; $dateString : Text) : Text
+// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=2)
 
 var $Day; $Month; $Year; $WeekDay : Integer

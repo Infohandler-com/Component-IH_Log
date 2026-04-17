@@ -8,22 +8,20 @@
 //   Levels in increasing restrictions are: 
 //     "INFO", "WARN", "ERR", "FORCED"/"DEBUG"/"DEV" and "CRITICALERR"
 //
-#DECLARE($logType : Text)
+#DECLARE($log_type : Text)
+// ----------------------------------------------------
+ASSERT:C1129(Count parameters:C259=1)
 
-If (Asserted:C1132(Count parameters:C259=1))
-	
-	var $logLevel : Integer
-	$logLevel:=STR_GetLogLevelFromLogType($logType)
-	
-	If (Asserted:C1132($logLevel>0; "unsupported log level"))
-		var $configObj : Object
-		$configObj:=LogConfig__GetConfigObj
-		
-		If ($configObj.loggingLevel#$logLevel)
-			Use ($configObj)
-				$configObj.loggingLevel:=$logLevel
-			End use 
-		End if 
-	End if 
-	
+var $log_level : Integer
+$log_level:=STR_GetLogLevelFromLogType($log_type)
+
+ASSERT:C1129($log_level>0; "unsupported log level")
+
+var $log_configuration : Object
+$log_configuration:=LogConfig__GetConfigObj
+
+If ($log_configuration.loggingLevel#$log_level)
+	Use ($log_configuration)
+		$log_configuration.loggingLevel:=$log_level
+	End use 
 End if 

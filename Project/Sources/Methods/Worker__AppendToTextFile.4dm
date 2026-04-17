@@ -7,7 +7,6 @@
 #DECLARE($file_platformPath : Text; $text_to_append : Text)->$was_done : Boolean
 // ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=2)
-$was_done:=False:C215
 
 var $log_file : 4D:C1709.File
 $log_file:=File:C1566($file_platformPath; fk platform path:K87:2)
@@ -26,7 +25,7 @@ OnErr_ClearError
 
 var $handler : 4D:C1709.FileHandle
 $handler:=$log_file.open("append")
-If ($handler#Null:C1517) & (gError=0)
+If ($handler#Null:C1517) && (gError=0)
 	$handler.writeText($text_to_append)
 	$handler:=Null:C1517  // forces the resource to be released
 	$was_done:=True:C214

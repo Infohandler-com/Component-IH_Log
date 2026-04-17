@@ -6,17 +6,15 @@
 //   Sets the file name that is used for the critical error log.
 //   Providing a blank name returns the file name back to default.
 //
-#DECLARE($criticalErrorLogFileName : Text)
+#DECLARE($critical_error_log_file_name : Text)
+// ----------------------------------------------------
+ASSERT:C1129(Count parameters:C259=1)
 
-If (Asserted:C1132(Count parameters:C259=1))
-	
-	var $configObj : Object
-	$configObj:=LogConfig__GetConfigObj
-	
-	If ($configObj.filename_criticalErrorLog#$criticalErrorLogFileName)
-		Use ($configObj)
-			$configObj.filename_criticalErrorLog:=$criticalErrorLogFileName
-		End use 
-	End if 
-	
+var $log_configuration : Object
+$log_configuration:=LogConfig__GetConfigObj
+
+If ($log_configuration.filename_criticalErrorLog#$critical_error_log_file_name)
+	Use ($log_configuration)
+		$log_configuration.filename_criticalErrorLog:=$critical_error_log_file_name
+	End use 
 End if 
