@@ -7,31 +7,29 @@
 //   -1 means undefined type.
 //   Larger #s are higher levels.
 //
-#DECLARE($logType : Text)->$logLevel : Integer
+#DECLARE($log_type : Text)->$log_level : Integer
+// ----------------------------------------------------
+ASSERT:C1129(Count parameters:C259=1)
 
-If (Asserted:C1132(Count parameters:C259=1))
-	
-	Case of 
-		: ($logType="")
-			$logLevel:=1000
-			
-		: ($logType="INFO")
-			$logLevel:=1
-			
-		: ($logType="WARN")
-			$logLevel:=2
-			
-		: ($logType="ERR")
-			$logLevel:=3
-			
-		: ($logType="FORCED") || ($logType="DEBUG") || ($logType="DEV")
-			$logLevel:=99
-			
-		: ($logType="CRITICALERR")
-			$logLevel:=100
-			
-		Else 
-			$logLevel:=-1
-	End case 
-	
-End if 
+Case of 
+	: ($log_type="")
+		$log_level:=1000
+		
+	: ($log_type="INFO")
+		$log_level:=1
+		
+	: ($log_type="WARN")
+		$log_level:=2
+		
+	: ($log_type="ERR")
+		$log_level:=3
+		
+	: ($log_type="FORCED") || ($log_type="DEBUG") || ($log_type="DEV")
+		$log_level:=99
+		
+	: ($log_type="CRITICALERR")
+		$log_level:=100
+		
+	Else 
+		$log_level:=-1
+End case 

@@ -1,10 +1,11 @@
 //%attributes = {"invisible":true,"shared":true,"preemptive":"capable"}
 // LogConfig_IsDebugEnabled () : isEnabled 
 // 
-#DECLARE()->$isEnabled : Boolean
+#DECLARE()->$is_debug_enabled : Boolean
+// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=0)
 
-var $configObj : Object
-$configObj:=LogConfig__GetConfigObj
+var $log_config : Object
+$log_config:=LogConfig__GetConfigObj
 
-$isEnabled:=$configObj.enableDebugMode
+$is_debug_enabled:=$log_config.enableDebugMode

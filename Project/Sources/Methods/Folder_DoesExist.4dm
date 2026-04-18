@@ -10,14 +10,12 @@
 // RETURNS:
 //   $0: does exist
 // ----------------------------------------------------
-// MODIFICATION HISTORY:
-//   Added: DB (7/17/03 @ 15:46:39)
+#DECLARE($folder_full_path : Text)->$does_folder_exist : Boolean
 // ----------------------------------------------------
-#DECLARE($Folder_vt_fullPath : Text)->$Folder_vb_doesExist : Boolean
 ASSERT:C1129(Count parameters:C259=1)
 
-If ($Folder_vt_fullPath#"")
-	If (Test path name:C476($Folder_vt_fullPath)=Is a folder:K24:2)
-		$Folder_vb_doesExist:=True:C214
+If ($folder_full_path#"")
+	If (Test path name:C476($folder_full_path)=Is a folder:K24:2)
+		$does_folder_exist:=True:C214
 	End if 
 End if 

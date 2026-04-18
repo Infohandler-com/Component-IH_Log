@@ -4,8 +4,9 @@
 // $1 = Size
 // $2 etc. = Pointers to arrays
 
-#DECLARE($size : Integer)
-var ${2}; $array : Pointer  // TODO: Convert to variadic declaration in 21 LTS
+#DECLARE($size : Integer;  ...  : Pointer)
+
+var $array : Pointer
 var $param; $currentSize : Integer
 
 var $vt_prevOnErr : Text

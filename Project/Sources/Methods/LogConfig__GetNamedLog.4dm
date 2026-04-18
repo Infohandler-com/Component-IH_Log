@@ -6,6 +6,7 @@
 //   named log.
 //
 #DECLARE($logName : Text)->$namedLogObj : Object
+// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=1)
 
 var $configObj : Object
@@ -18,7 +19,7 @@ If ($configObj.namedLogs[$logTag]#Null:C1517)
 	$namedLogObj:=OB Copy:C1225($configObj.namedLogs[$logTag])
 	
 Else 
-	$namedLogObj:=New object:C1471
+	$namedLogObj:={}
 	$namedLogObj.name:=$logName
 	$namedLogObj.fileName:=$logName+" Log.txt"
 	$namedLogObj.customFolderPath:=""  // "" means use default

@@ -6,6 +6,7 @@
 //   Adds to the body text on the window.
 //
 #DECLARE($vt_logName : Text; $label : Text; $wp_cache_count : Integer)
+// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=3)
 
 var WP_Cache_count : Integer

@@ -11,7 +11,7 @@
 ; $optional_cmd1 : Text\
 ; $optional_cmd2 : Text\
 ; $optional_cmd3 : Text)
-
+// ----------------------------------------------------
 ASSERT:C1129((Count parameters:C259>=3) && (Count parameters:C259<=7))
 ASSERT:C1129(STR_IsOneOf($log_type; ""; "INFO"; "WARN"; "FORCED"; "ERR"; "CRITICALERR"; "DEBUG"; "DEV"))
 

@@ -6,9 +6,9 @@
 //   Generates a time stampstring.
 //   Example "04/26/2017 17:54:49"
 //
-#DECLARE($vd_date : Date; $vh_time : Time)->$vt_timeStampString : Text
+#DECLARE($date : Date; $time : Time)->$timestamp : Text
+// ----------------------------------------------------
+ASSERT:C1129(Count parameters:C259=2)
 
-If (Asserted:C1132(Count parameters:C259=2))
-	$vt_timeStampString:=Date2String($vd_date; "MM/DD/YYYY ")
-	$vt_timeStampString+=String:C10($vh_time; HH MM SS:K7:1)
-End if 
+$timestamp:=Date2String($date; "MM/DD/YYYY ")
+$timestamp+=String:C10($time; HH MM SS:K7:1)

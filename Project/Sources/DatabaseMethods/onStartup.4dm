@@ -1,9 +1,9 @@
 
 // Must be non compiled and not as a component
-If (Not:C34(Is compiled mode:C492)) & (Structure file:C489(*)=Structure file:C489)
+If (Not:C34(Is compiled mode:C492)) && (Structure file:C489(*)=Structure file:C489)
 	
 	// Set a default that is not inside the component dbase folder
-	C_TEXT:C284($vt_rootFolder)
+	var $vt_rootFolder : Text
 	$vt_rootFolder:=Folder_ParentName(Structure file:C489)
 	If (Structure file:C489="@.4DProject")
 		$vt_rootFolder:=Folder_ParentName($vt_rootFolder)
@@ -13,11 +13,11 @@ If (Not:C34(Is compiled mode:C492)) & (Structure file:C489(*)=Structure file:C48
 	
 	LogConfig_SetNamedLogFolder("custom named test"; $vt_rootFolder; "yyyy-mm"+Folder separator:K24:12)
 	
-	C_LONGINT:C283($Window_lref)
-	$Window_lref:=Open form window:C675("ReleaseBuildNo_d"; Regular window:K27:1; 420; 250)
-	BRING TO FRONT:C326($Window_lref)
+	var $win_ref : Integer
+	$win_ref:=Open form window:C675("ReleaseBuildNo_d"; Regular window:K27:1; 420; 250)
+	BRING TO FRONT:C326($win_ref)
 	DIALOG:C40("ReleaseBuildNo_d")
-	CLOSE WINDOW:C154
+	CLOSE WINDOW:C154($win_ref)
 	
 	
 	ARRAY TEXT:C222($at_components; 0)

@@ -7,22 +7,23 @@
 //   in the passed text array.  The delimiter defaults to "," if not supplied.
 //
 #DECLARE($vp_arrayPtr : Pointer; $vt_srcTxt : Text; $theDelimiter : Text)
+// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259>=2)
 ASSERT:C1129(Count parameters:C259<=3)
 
-C_TEXT:C284($vt_onErrorMethod)
+var $vt_onErrorMethod : Text
 OnErr_ClearError
 $vt_onErrorMethod:=Method called on error:C704
 ON ERR CALL:C155("OnErr_GENERIC")
 
-If (Asserted:C1132((Count parameters:C259=2) | (Count parameters:C259=3)))
+If (Asserted:C1132((Count parameters:C259=2) || (Count parameters:C259=3)))
 	If (Count parameters:C259<3)
 		$theDelimiter:=","
 	End if 
 	
 	ARRAY TEXT:C222($vp_arrayPtr->; 0)
 	
-	C_LONGINT:C283($vl_delSize; $pos)
+	var $vl_delSize; $pos : Integer
 	$vl_delSize:=Length:C16($theDelimiter)
 	
 	If ($vt_srcTxt#"")
@@ -34,8 +35,7 @@ If (Asserted:C1132((Count parameters:C259=2) | (Count parameters:C259=3)))
 			$pos:=Position:C15($theDelimiter; $vt_srcTxt; *)
 		End while 
 		
-		//   Mod: DB (09/25/2012) - Add the an element for the last line.
-		APPEND TO ARRAY:C911($vp_arrayPtr->; $vt_srcTxt)
+		APPEND TO ARRAY:C911($vp_arrayPtr->; $vt_srcTxt)  //   Mod: DB (09/25/2012) - Add the an element for the last line.
 	End if 
 End if 
 

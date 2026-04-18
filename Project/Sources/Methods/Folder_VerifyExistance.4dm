@@ -11,14 +11,12 @@
 // RETURNS:
 //   none
 // ----------------------------------------------------
-// MODIFICATION HISTORY:
-//   Added: DB (7/17/03 @ 15:28:57)
+#DECLARE($folder_full_path : Text)
 // ----------------------------------------------------
-#DECLARE($Folder_vt_fullPath : Text)
 ASSERT:C1129(Count parameters:C259=1)
 
-If ($Folder_vt_fullPath#"")
-	If (Not:C34(Folder_DoesExist($Folder_vt_fullPath)))
-		CREATE FOLDER:C475($Folder_vt_fullPath; *)
+If ($folder_full_path#"")
+	If (Not:C34(Folder_DoesExist($folder_full_path)))
+		CREATE FOLDER:C475($folder_full_path; *)
 	End if 
 End if 

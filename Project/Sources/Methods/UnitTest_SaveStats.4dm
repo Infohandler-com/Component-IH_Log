@@ -2,13 +2,13 @@
 // (PM) UnitTest_SaveStats
 // Saves the statistics of the unittest to a disk file
 // $1 = Filename
+// ----------------------------------------------------
+#DECLARE($file_name : Text)
 
-#DECLARE($filename : Text)
-
-var $doc : Time
 var $index : Integer
+var $doc : Time
 
-$doc:=Create document:C266($filename)
+$doc:=Create document:C266($file_name)
 
 If (OK=1)
 	

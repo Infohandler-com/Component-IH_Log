@@ -1,6 +1,6 @@
 
-C_TEXT:C284(TextVar)
-C_LONGINT:C283(WP_Cache_count)
+var WP_Cache_count : Integer
+var TextVar : Text
 
 Case of 
 	: (Form event code:C388=On Load:K2:1)

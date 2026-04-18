@@ -6,13 +6,14 @@
 //   Returns true if the file exists. It will create any directories if
 //   are missing.
 //
-#DECLARE($File_vt_fullPath : Text)->$File_vb_doesExist : Boolean
+#DECLARE($file_full_path : Text)->$does_file_exist : Boolean
+// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=1)
 
-If ($File_vt_fullPath#"")
-	Folder_VerifyExistance(Folder_ParentName($File_vt_fullPath))
+If ($file_full_path#"")
+	Folder_VerifyExistance(Folder_ParentName($file_full_path))
 	
-	If (Test path name:C476($File_vt_fullPath)=Is a document:K24:1)
-		$File_vb_doesExist:=True:C214
+	If (Test path name:C476($file_full_path)=Is a document:K24:1)
+		$does_file_exist:=True:C214
 	End if 
 End if 

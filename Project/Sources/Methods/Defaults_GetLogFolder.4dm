@@ -13,4 +13,4 @@ If (Application type:C494#4D Remote mode:K5:5)
 Else 
 	$defaultLogFolder:=File_GetFolderName(Application file:C491)
 End if 
-$defaultLogFolder:=$defaultLogFolder+"Logs"+Folder separator:K24:12
+$defaultLogFolder+="Logs"+Folder separator:K24:12
