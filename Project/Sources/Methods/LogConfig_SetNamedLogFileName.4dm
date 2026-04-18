@@ -9,15 +9,11 @@
 //   Templated names are supported. The file name is passed through
 //   Date2String on output.
 //
-#DECLARE($logName : Text; $logFileName : Text)
+#DECLARE($log_name : Text; $log_file_name : Text)
+// ----------------------------------------------------
+ASSERT:C1129((Count parameters:C259=2) && ($log_name#"AppLog"))
 
-If (Asserted:C1132(Count parameters:C259=2))
-	
-	If (Asserted:C1132($logName#"AppLog"))
-		var $namedObj : Object
-		$namedObj:=LogConfig__GetNamedLog($logName)
-		
-		LogConfig__UpdateNamedLog($logName; $logFileName; $namedObj.customFolderPath; $namedObj.customDynamicFolderLabel)
-	End if 
-End if 
+var $named_log_configuration : Object
+$named_log_configuration:=LogConfig__GetNamedLog($log_name)
 
+LogConfig__UpdateNamedLog($log_name; $log_file_name; $named_log_configuration.customFolderPath; $named_log_configuration.customDynamicFolderLabel)

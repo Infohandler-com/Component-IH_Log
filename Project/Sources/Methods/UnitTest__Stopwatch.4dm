@@ -2,7 +2,7 @@
 //(PM) UnitTest__Stopwatch
 // Controls the stopwatch functions for the unit tests
 // $1 = Action
-
+// ----------------------------------------------------
 #DECLARE($action : Text)
 
 var $totalDuration; $index : Integer
@@ -23,9 +23,9 @@ Case of
 		// Count the totals
 		For ($index; 1; Size of array:C274(UnitTest_StatsTestCase))
 			$totalDuration:=$totalDuration+UnitTest_StatsDuration{$index}
-			UnitTest_TotalTests:=UnitTest_TotalTests+UnitTest_StatsTotal{$index}
-			UnitTest_TotalPassed:=UnitTest_TotalPassed+UnitTest_StatsPassed{$index}
-			UnitTest_TotalFailed:=UnitTest_TotalFailed+UnitTest_StatsFailed{$index}
+			UnitTest_TotalTests+=UnitTest_StatsTotal{$index}
+			UnitTest_TotalPassed+=UnitTest_StatsPassed{$index}
+			UnitTest_TotalFailed+=UnitTest_StatsFailed{$index}
 		End for 
 		
 		// Count the relative duration (excluding the overhead of the unittests framework)

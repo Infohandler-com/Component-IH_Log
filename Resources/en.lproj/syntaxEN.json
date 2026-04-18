@@ -1,10 +1,10 @@
 {
 	"_method_": {
 		"LogConfig_SetAppLogFileName": {
-			"Syntax": "**LogConfig_SetAppLogFileName**( *applicationLogFileName* : Text )",
+			"Syntax": "**LogConfig_SetAppLogFileName**( *application_log_file_name* : Text )",
 			"Params": [
 				[
-					"applicationLogFileName",
+					"application_log_file_name",
 					"Text",
 					"->"
 				]
@@ -28,15 +28,15 @@
 			"Summary": ""
 		},
 		"LogConfig_SetAppLogFolder": {
-			"Syntax": "**LogConfig_SetAppLogFolder**( *folderRootPath* : Text; *dynamicFolderPath* : Text )",
+			"Syntax": "**LogConfig_SetAppLogFolder**( *folder_root_path* : Text; *dynamic_folder_path* : Text )",
 			"Params": [
 				[
-					"folderRootPath",
+					"folder_root_path",
 					"Text",
 					"->"
 				],
 				[
-					"dynamicFolderPath",
+					"dynamic_folder_path",
 					"Text",
 					"->"
 				]
@@ -44,15 +44,15 @@
 			"Summary": ""
 		},
 		"LogConfig_SetNamedLogFileName": {
-			"Syntax": "**LogConfig_SetNamedLogFileName**( *logName* : Text; *logFileName* : Text )",
+			"Syntax": "**LogConfig_SetNamedLogFileName**( *log_name* : Text; *log_file_name* : Text )",
 			"Params": [
 				[
-					"logName",
+					"log_name",
 					"Text",
 					"->"
 				],
 				[
-					"logFileName",
+					"log_file_name",
 					"Text",
 					"->"
 				]
@@ -60,15 +60,21 @@
 			"Summary": ""
 		},
 		"Log_ShowLogOnDisk": {
-			"Syntax": "**Log_ShowLogOnDisk**()",
-			"Params": [],
+			"Syntax": "**Log_ShowLogOnDisk**() : Variant",
+			"Params": [
+				[
+					"",
+					"Variant",
+					"<-"
+				]
+			],
 			"Summary": ""
 		},
 		"LogConfig_SetMaxLinesToCache": {
-			"Syntax": "**LogConfig_SetMaxLinesToCache**( *numLinesToCache* : Integer )",
+			"Syntax": "**LogConfig_SetMaxLinesToCache**( *number_of_lines_to_cache* : Integer )",
 			"Params": [
 				[
-					"numLinesToCache",
+					"number_of_lines_to_cache",
 					"Integer",
 					"->"
 				]
@@ -103,10 +109,10 @@
 			"Summary": ""
 		},
 		"LogConfig_IsDebugEnabled": {
-			"Syntax": "**LogConfig_IsDebugEnabled**()->isEnabled : Boolean",
+			"Syntax": "**LogConfig_IsDebugEnabled**()->is_debug_enabled : Boolean",
 			"Params": [
 				[
-					"isEnabled",
+					"is_debug_enabled",
 					"Boolean",
 					"<-"
 				]
@@ -146,10 +152,10 @@
 			"Summary": ""
 		},
 		"LogNamed_ShowLogOnDisk": {
-			"Syntax": "**LogNamed_ShowLogOnDisk**( *vt_logName* : Text )",
+			"Syntax": "**LogNamed_ShowLogOnDisk**( *log_name* : Text )",
 			"Params": [
 				[
-					"vt_logName",
+					"log_name",
 					"Text",
 					"->"
 				]
@@ -157,20 +163,20 @@
 			"Summary": ""
 		},
 		"LogConfig_SetNamedLogFolder": {
-			"Syntax": "**LogConfig_SetNamedLogFolder**( *logName* : Text; *folderRootPath* : Text; *optional_dynamicFolderPath* : Text )",
+			"Syntax": "**LogConfig_SetNamedLogFolder**( *log_name* : Text; *folder_root_path* : Text; *dynamic_folder_path_opt* : Text )",
 			"Params": [
 				[
-					"logName",
+					"log_name",
 					"Text",
 					"->"
 				],
 				[
-					"folderRootPath",
+					"folder_root_path",
 					"Text",
 					"->"
 				],
 				[
-					"optional_dynamicFolderPath",
+					"dynamic_folder_path_opt",
 					"Text",
 					"->"
 				]
@@ -241,15 +247,15 @@
 			"Summary": ""
 		},
 		"LogConfig_GetNamedLogFilePath": {
-			"Syntax": "**LogConfig_GetNamedLogFilePath**( *logName* : Text )->logPath : Text",
+			"Syntax": "**LogConfig_GetNamedLogFilePath**( *log_name* : Text )->log_path : Text",
 			"Params": [
 				[
-					"logName",
+					"log_name",
 					"Text",
 					"->"
 				],
 				[
-					"logPath",
+					"log_path",
 					"Text",
 					"<-"
 				]
@@ -257,10 +263,10 @@
 			"Summary": ""
 		},
 		"LogConfig_SetDebugMode": {
-			"Syntax": "**LogConfig_SetDebugMode**( *enableDebugMode* : Boolean )",
+			"Syntax": "**LogConfig_SetDebugMode**( *enable_debug_mode* : Boolean )",
 			"Params": [
 				[
-					"enableDebugMode",
+					"enable_debug_mode",
 					"Boolean",
 					"->"
 				]
@@ -279,10 +285,10 @@
 			"Summary": ""
 		},
 		"LogConfig_SetUseProcessNumber": {
-			"Syntax": "**LogConfig_SetUseProcessNumber**( *useProcessNumber* : Boolean )",
+			"Syntax": "**LogConfig_SetUseProcessNumber**( *use_process_number* : Boolean )",
 			"Params": [
 				[
-					"useProcessNumber",
+					"use_process_number",
 					"Boolean",
 					"->"
 				]
@@ -312,13 +318,25 @@
 			"Summary": ""
 		},
 		"Log_OpenDisplayWindow": {
-			"Syntax": "**Log_OpenDisplayWindow**()",
-			"Params": [],
+			"Syntax": "**Log_OpenDisplayWindow**() : Variant",
+			"Params": [
+				[
+					"",
+					"Variant",
+					"<-"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_ShutdownWorker": {
-			"Syntax": "**Log_ShutdownWorker**()",
-			"Params": [],
+			"Syntax": "**Log_ShutdownWorker**() : Variant",
+			"Params": [
+				[
+					"",
+					"Variant",
+					"<-"
+				]
+			],
 			"Summary": ""
 		},
 		"Log_SetUserNameForProcess": {
@@ -349,10 +367,10 @@
 			"Summary": ""
 		},
 		"LogConfig_SetLoggingLevel": {
-			"Syntax": "**LogConfig_SetLoggingLevel**( *logType* : Text )",
+			"Syntax": "**LogConfig_SetLoggingLevel**( *log_type* : Text )",
 			"Params": [
 				[
-					"logType",
+					"log_type",
 					"Text",
 					"->"
 				]
@@ -376,10 +394,10 @@
 			"Summary": ""
 		},
 		"LogConfig_SetCriticalLogName": {
-			"Syntax": "**LogConfig_SetCriticalLogName**( *criticalErrorLogFileName* : Text )",
+			"Syntax": "**LogConfig_SetCriticalLogName**( *critical_error_log_file_name* : Text )",
 			"Params": [
 				[
-					"criticalErrorLogFileName",
+					"critical_error_log_file_name",
 					"Text",
 					"->"
 				]
@@ -387,15 +405,21 @@
 			"Summary": ""
 		},
 		"Log_FlushCache": {
-			"Syntax": "**Log_FlushCache**()",
-			"Params": [],
+			"Syntax": "**Log_FlushCache**() : Variant",
+			"Params": [
+				[
+					"",
+					"Variant",
+					"<-"
+				]
+			],
 			"Summary": ""
 		},
 		"LogConfig_SetUseDateTimeStamp": {
-			"Syntax": "**LogConfig_SetUseDateTimeStamp**( *useDateTimeStamp* : Boolean )",
+			"Syntax": "**LogConfig_SetUseDateTimeStamp**( *use_date_time_stamp* : Boolean )",
 			"Params": [
 				[
-					"useDateTimeStamp",
+					"use_date_time_stamp",
 					"Boolean",
 					"->"
 				]
@@ -451,8 +475,14 @@
 			"Summary": ""
 		},
 		"Log_DumpInternalObj": {
-			"Syntax": "**Log_DumpInternalObj**()",
-			"Params": [],
+			"Syntax": "**Log_DumpInternalObj**() : Variant",
+			"Params": [
+				[
+					"",
+					"Variant",
+					"<-"
+				]
+			],
 			"Summary": ""
 		}
 	}

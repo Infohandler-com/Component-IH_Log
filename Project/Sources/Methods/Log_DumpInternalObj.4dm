@@ -12,7 +12,7 @@
 
 If (Process number:C372(Worker_GetProcessName)=Current process:C322)
 	
-	C_OBJECT:C1216($configObj)
+	var $configObj : Object
 	$configObj:=LogConfig__GetConfigObj
 	Log_INFO("Log Configuration Object = "+JSON Stringify:C1217($configObj; *))
 	

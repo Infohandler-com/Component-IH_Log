@@ -9,20 +9,21 @@
 //   NOTE: Cannot be run in a pre-emptive process.
 //   NOTE: Private to the component
 //
-#DECLARE($vt_stringYear : Text; $vt_stringReleaseNo : Text; $vt_stringBuildNo : Text)
+#DECLARE($string_year : Text; $string_release_number : Text; $string_build_number : Text)
+// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=3)
 
 // Construct the bulid No obj
-C_OBJECT:C1216($vo_buildNoObj)
-$vo_buildNoObj:=JSON Parse:C1218("{}")
-OB SET:C1220($vo_buildNoObj; "releaseYear"; $vt_stringYear)
-OB SET:C1220($vo_buildNoObj; "releaseNo"; $vt_stringReleaseNo)
-OB SET:C1220($vo_buildNoObj; "buildNo"; $vt_stringBuildNo)
-OB SET:C1220($vo_buildNoObj; "versionShort"; $vt_stringYear+"."+$vt_stringReleaseNo)
-OB SET:C1220($vo_buildNoObj; "versionLong"; $vt_stringYear+"."+$vt_stringReleaseNo+" (build "+$vt_stringBuildNo+")")
+var $build_number_object : Object
+$build_number_object:=JSON Parse:C1218("{}")
+OB SET:C1220($build_number_object; "releaseYear"; $string_year)
+OB SET:C1220($build_number_object; "releaseNo"; $string_release_number)
+OB SET:C1220($build_number_object; "buildNo"; $string_build_number)
+OB SET:C1220($build_number_object; "versionShort"; $string_year+"."+$string_release_number)
+OB SET:C1220($build_number_object; "versionLong"; $string_year+"."+$string_release_number+" (build "+$string_build_number+")")
 
 ARRAY TEXT:C222($at_buildNo; 1)
-$at_buildNo{1}:=JSON Stringify:C1217($vo_buildNoObj)
+$at_buildNo{1}:=JSON Stringify:C1217($build_number_object)
 
 // Save it into the structure
 ARRAY TO LIST:C287($at_buildNo; "BuildNo")

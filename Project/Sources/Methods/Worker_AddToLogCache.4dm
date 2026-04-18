@@ -4,8 +4,9 @@
 // 
 // DESCRIPTION
 //   Appends the information to the cache of items to write to disk.
-//
+// ----------------------------------------------------
 #DECLARE($vt_filePath : Text; $vt_text2Append : Text)
+// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=2)
 
 Worker_Init

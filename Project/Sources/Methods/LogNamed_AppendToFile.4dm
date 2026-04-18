@@ -9,7 +9,7 @@
 //   - noProc#
 //
 #DECLARE($log_name : Text; $text_to_append : Text; $cmd1 : Text; $cmd2 : Text; $cmd3 : Text)
+// ----------------------------------------------------
+ASSERT:C1129((Count parameters:C259>=2) && (Count parameters:C259<=5))
 
-If (Asserted:C1132(Count parameters:C259>=2)) && (Asserted:C1132(Count parameters:C259<=5))
-	Log__AppendToFile(""; $log_name; $text_to_append; ""; $cmd1; $cmd2; $cmd3)
-End if 
+Log__AppendToFile(""; $log_name; $text_to_append; ""; $cmd1; $cmd2; $cmd3)

@@ -6,21 +6,20 @@
 //   Removes any and all elements in the array
 //
 // PARAMETERS:
-#DECLARE($arrayPtr : Pointer)
+#DECLARE($array : Pointer)
+// ----------------------------------------------------
+ASSERT:C1129(Count parameters:C259=1)
 
-If (Asserted:C1132(Count parameters:C259=1))
-	C_TEXT:C284($vt_prevOnErr)
-	$vt_prevOnErr:=Method called on error:C704
-	
-	ON ERR CALL:C155("OnErr_GENERIC_Minimal")
-	OnErr_ClearError
-	
-	C_LONGINT:C283($pos)
-	$pos:=Size of array:C274($arrayPtr->)
-	If ($pos>0)
-		DELETE FROM ARRAY:C228($arrayPtr->; 1; $pos)
-	End if 
-	
-	ON ERR CALL:C155($vt_prevOnErr)
-End if   // ASSERT
+var $previous_on_error : Text
+$previous_on_error:=Method called on error:C704
 
+ON ERR CALL:C155("OnErr_GENERIC_Minimal")
+OnErr_ClearError
+
+var $pos : Integer
+$pos:=Size of array:C274($array->)
+If ($pos>0)
+	DELETE FROM ARRAY:C228($array->; 1; $pos)
+End if 
+
+ON ERR CALL:C155($previous_on_error)

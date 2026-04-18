@@ -3,10 +3,6 @@
 // 
 // DESCRIPTION
 //   Creates and sets the menu bar.
-//
-// ----------------------------------------------------
-// HISTORY
-//   Created by: DB (04/29/2017)
 // ----------------------------------------------------
 
 var $_Menu_MenuBar_s; $_Menu_FileMenu_s; $_Menu_EditMenu_s : Text

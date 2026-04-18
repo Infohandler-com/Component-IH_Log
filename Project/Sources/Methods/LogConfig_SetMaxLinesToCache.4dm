@@ -8,21 +8,19 @@
 //   A value of 0 will force the logs to write immediately.
 //   The value must be between 0 and 5000.
 //
-#DECLARE($numLinesToCache : Integer)
+#DECLARE($number_of_lines_to_cache : Integer)
+// ----------------------------------------------------
+ASSERT:C1129(Count parameters:C259=1)
 
-If (Asserted:C1132(Count parameters:C259=1))
+If ($number_of_lines_to_cache>=0) && ($number_of_lines_to_cache<=5000)
 	
-	If ($numLinesToCache>=0) && ($numLinesToCache<=5000)
-		
-		var $configObj : Object
-		$configObj:=LogConfig__GetConfigObj
-		
-		If ($configObj.numberOfLogsToCacheBeforeFlush#$numLinesToCache)
-			Use ($configObj)
-				$configObj.numberOfLogsToCacheBeforeFlush:=$numLinesToCache
-			End use 
-		End if 
-		
+	var $log_configuration : Object
+	$log_configuration:=LogConfig__GetConfigObj
+	
+	If ($log_configuration.numberOfLogsToCacheBeforeFlush#$number_of_lines_to_cache)
+		Use ($log_configuration)
+			$log_configuration.numberOfLogsToCacheBeforeFlush:=$number_of_lines_to_cache
+		End use 
 	End if 
 	
 End if 

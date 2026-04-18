@@ -5,16 +5,15 @@
 // DESCRIPTION
 //   If True, the log app messages will include a date/time stamp.
 //
-#DECLARE($useDateTimeStamp : Boolean)
+#DECLARE($use_date_time_stamp : Boolean)
+// ----------------------------------------------------
+ASSERT:C1129(Count parameters:C259=1)
 
-If (Asserted:C1132(Count parameters:C259=1))
-	
-	var $configObj : Object
-	$configObj:=LogConfig__GetConfigObj
-	
-	If ($configObj.showDateTimeStamp#$useDateTimeStamp)
-		Use ($configObj)
-			$configObj.showDateTimeStamp:=$useDateTimeStamp
-		End use 
-	End if 
+var $log_configuration : Object
+$log_configuration:=LogConfig__GetConfigObj
+
+If ($log_configuration.showDateTimeStamp#$use_date_time_stamp)
+	Use ($log_configuration)
+		$log_configuration.showDateTimeStamp:=$use_date_time_stamp
+	End use 
 End if 

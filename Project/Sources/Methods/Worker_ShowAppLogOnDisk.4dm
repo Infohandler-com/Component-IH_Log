@@ -4,8 +4,9 @@
 // DESCRIPTION
 //   Request the worker process do a Show On Disk of the
 //   main app log file.
-//
+// ----------------------------------------------------
 #DECLARE($vt_logName : Text)
+// ----------------------------------------------------
 ASSERT:C1129(Count parameters:C259=1)
 
 Worker_Init

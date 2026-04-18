@@ -5,14 +5,13 @@
 // DESCRIPTION
 //   Given the path to a document, returns the document itself.
 //
-#DECLARE($filePath : Text)->$fileName : Text
+#DECLARE($file_path : Text)->$file_name : Text
+// ----------------------------------------------------
+ASSERT:C1129(Count parameters:C259=1)
 
-If (Asserted:C1132(Count parameters:C259=1))
-	var $pathParts : Collection
-	$pathParts:=Split string:C1554($filePath; Folder separator:K24:12)
-	
-	If ($pathParts.length>0)
-		$fileName:=$pathParts.pop()
-	End if 
-	
+var $path_parts : Collection
+$path_parts:=Split string:C1554($file_path; Folder separator:K24:12)
+
+If ($path_parts.length>0)
+	$file_name:=$path_parts.pop()
 End if 

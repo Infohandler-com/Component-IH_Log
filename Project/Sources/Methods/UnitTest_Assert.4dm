@@ -3,7 +3,7 @@
 // Keeps track of passed or failed assertions and logs any errors found
 // $1 = Condition
 // $2 = Failure message (optional)
-
+// ----------------------------------------------------
 #DECLARE($condition : Boolean; $message : Text)
 var $index : Integer
 
